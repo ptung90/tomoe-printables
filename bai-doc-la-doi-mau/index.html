@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài đọc: Cây rụng lá và cây thường xanh – Tiểu học TOMOE</title>
+<link rel="icon" href="../assets/logo-tomoe-t.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2a2a; --muted:#5b6b6a; --line:#cfdcd6; --brand:#2f7d8a; --bg:#eef3f1;
+    --leaf:#3f8a3a; --autumn:#c8641a; --ever:#2e6b4a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+
+  /* ---------- Điều khiển (ẩn khi in) ---------- */
+  .controls{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(0,0,0,.05);padding:10px 16px}
+  .controls .inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  .controls h1{font-size:17px;margin:0 8px 0 0;display:flex;align-items:center;gap:8px}
+  .controls h1 img{height:22px}
+  .ctl{display:flex;align-items:center;gap:6px;font-size:14px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--brand);color:#fff}
+  .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--brand);background:#fff;color:var(--brand);
+    padding:7px 14px;border-radius:999px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn:hover{filter:brightness(.95)}
+  .spacer{flex:1}
+
+  /* ---------- Trang A4 ---------- */
+  .sheets{padding:20px 0 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;
+    padding:10mm 14mm 0 14mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  .page.hide{display:none}
+  .logo{position:absolute;top:8mm;right:13mm;height:13mm}
+  .kicker{font-size:3.3mm;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:700;
+    padding-right:20mm;min-height:5mm}
+  .body{margin-top:2mm}
+  .page:not(:first-child) .body{margin-top:5mm}
+  .title{font-size:8mm;font-weight:700;margin:1mm 0 0;line-height:1.15;padding-right:18mm}
+  .title.sm{font-size:7mm}
+  .kicker .ken{display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;color:var(--muted);font-size:3.6mm;margin-top:.6mm}
+  .sub{font-size:4.4mm;font-style:italic;color:var(--muted);margin-top:.6mm}
+  .nameline{display:flex;gap:6mm;margin:3.5mm 0 1mm;font-size:4.1mm;align-items:flex-end}
+  .nameline span{display:flex;align-items:flex-end;gap:2mm}
+  .nameline .dots{border-bottom:.35mm dotted #777;height:5mm}
+
+  p{font-size:4.15mm;line-height:1.55;margin:0 0 2.2mm;text-align:justify;hyphens:none}
+  p.lead{font-size:4.2mm;background:#fbf4e6;border-left:1.2mm solid #e9a53b;padding:2.4mm 4mm;border-radius:0 2mm 2mm 0;margin:3mm 0}
+  .p2 p.lead{background:#eaf4ee;border-left-color:var(--ever)}
+  b.kw{color:var(--autumn)}
+  .en{color:var(--muted);font-style:italic;font-size:.92em}
+  h2{font-size:5mm;margin:4mm 0 1.6mm;display:flex;align-items:center;gap:2.4mm;color:#1d3b3a}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:6.6mm;height:6.6mm;border-radius:50%;
+    background:var(--autumn);color:#fff;font-size:3.8mm;flex:none}
+  .p2 h2 .n{background:var(--ever)}
+  .p2 b.kw{color:var(--ever)}
+  .part{display:flex;align-items:center;gap:3mm;font-size:5.6mm;font-weight:700;color:#fff;background:var(--autumn);
+    border-radius:2.5mm;padding:2.2mm 4mm;margin:3.5mm 0 1mm}
+  .p2 .part{background:var(--ever)}
+  .part .chip{background:#fff;color:var(--autumn);font-size:3.4mm;padding:.8mm 2.6mm;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+  .p2 .part .chip{color:var(--ever)}
+
+  figure{margin:2.4mm 0 3mm}
+  figure svg{display:block}
+  figcaption{font-size:3.3mm;color:var(--muted);font-style:italic;margin-top:1.2mm;text-align:center}
+
+  .box{border-radius:2.5mm;padding:2.6mm 4mm 1mm;margin:3mm 0;border:.35mm solid}
+  .box .bt{font-weight:700;font-size:3.8mm;margin-bottom:1mm;text-transform:uppercase;letter-spacing:.04em}
+  .box p{font-size:3.95mm;margin-bottom:1.6mm}
+  .box.know{background:#fff8e5;border-color:#f0d58a}
+  .box.know .bt{color:#a0700b}
+  .box.know .bt::before{content:"💡 "}
+  .box.vn{background:#eef6fb;border-color:#b9d8ec}
+  .box.vn .bt{color:#2b6a95}
+  .box.vn .bt::before{content:"📍 "}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .two .box{margin:2mm 0}
+  .two .box p{text-align:left}
+
+  .sum{border:.35mm dashed var(--autumn);border-radius:2.5mm;padding:2.6mm 3mm 3mm;margin-top:3mm}
+  .sum .bt{font-weight:700;font-size:3.8mm;color:var(--autumn);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2mm}
+  .flow{display:flex;align-items:center;justify-content:space-between;gap:1mm}
+  .flow span{flex:1;text-align:center;font-size:3.4mm;line-height:1.3;font-weight:600;background:#fdf0e2;border-radius:2mm;padding:2mm 1mm;min-height:13mm;display:flex;flex-direction:column;justify-content:center}
+  .flow span small{font-weight:400;font-size:2.9mm;color:var(--muted)}
+  .flow i{font-style:normal;color:var(--autumn);font-weight:700;font-size:4.5mm;flex:none}
+
+  table.cmp{width:100%;border-collapse:collapse;font-size:3.8mm;margin-top:3mm}
+  table.cmp th,table.cmp td{border:.3mm solid #b9c9c3;padding:1.8mm 2.4mm;text-align:left;vertical-align:top}
+  table.cmp th{font-size:4mm}
+  table.cmp th.d{background:#fdf0e2;color:var(--autumn)}
+  table.cmp th.e{background:#e3f1e8;color:var(--ever)}
+  table.cmp td:first-child{font-weight:700;width:27mm;white-space:nowrap;background:#f6f8f7}
+
+  /* phiếu câu hỏi */
+  ol.qs{margin:3mm 0 0;padding-left:6mm;font-size:4.15mm}
+  ol.qs>li{margin-bottom:3.4mm;padding-left:1mm}
+  ol.qs>li>b{display:block;line-height:1.45}
+  .lines div{border-bottom:.3mm dotted #888;height:9.5mm}
+  ol.tf{margin:1.5mm 0 0;padding-left:6mm}
+  ol.tf li{line-height:1.3;margin:1.6mm 0;padding-left:1mm}
+  ol.tf li::marker{font-weight:600}
+  ol.tf li span{display:inline-block;width:150mm}
+  ol.tf .sq{display:inline-block;width:8mm;height:8mm;border:.4mm solid #333;border-radius:1.2mm;vertical-align:middle}
+  ol.qs svg{display:block;margin-top:2mm}
+
+  ol.ans{padding-left:6mm;font-size:4.1mm;line-height:1.55;margin:4mm 0}
+  ol.ans li{margin-bottom:2.4mm}
+
+  .foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;
+    font-size:3.2mm;color:var(--muted);border-top:.25mm solid var(--line);padding-top:1.6mm}
+
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .controls{display:none!important}
+    .sheets{padding:0;gap:0;display:block}
+    .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+    .page.last{break-after:auto;page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media screen and (max-width:820px){
+    .sheets{align-items:flex-start;overflow-x:auto;padding-left:12px;padding-right:12px}
+  }
+
+  /* bản 2 trang */
+  .row{display:flex;gap:5mm;align-items:flex-start;margin-top:1mm}
+  .row>div{flex:1}
+  .row figure{flex:none;margin:0}
+  ul.keys{list-style:none;padding:0;margin:2mm 0}
+  ul.keys li{display:flex;gap:2.6mm;align-items:flex-start;font-size:4.15mm;line-height:1.5;margin-bottom:1.6mm}
+  ul.keys .n{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:50%;
+    background:var(--ever);color:#fff;font-size:3.5mm;font-weight:700;flex:none;margin-top:.2mm}
+  .p2 b.kw,.p2 ul.keys b{color:var(--ever)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+ <symbol id="maple" viewBox="0 0 100 100">
+  <line x1="50" y1="78" x2="50" y2="97" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="50,4 57,21 67,15 65,31 84,24 78,39 95,43 80,52 85,61 66,61 70,74 55,65 51,82 49,82 45,65 30,74 34,61 15,61 20,52 5,43 22,39 16,24 35,31 33,15 43,21" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M50,74 L50,12 M50,60 L84,44 M50,60 L16,44 M50,66 L68,70 M50,66 L32,70" fill="none" stroke="#00000030" stroke-width="1.6"/>
+ </symbol>
+ <symbol id="oleaf" viewBox="0 0 70 100">
+  <path d="M35,86 L35,98" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M35,4 C60,18 66,52 35,86 C4,52 10,18 35,4 Z" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M35,9 L35,86 M35,30 L50,21 M35,30 L20,21 M35,48 L54,37 M35,48 L16,37 M35,66 L50,57 M35,66 L20,57"
+        fill="none" stroke="#00000030" stroke-width="1.3"/>
+ </symbol>
+ <symbol id="bundle" viewBox="0 0 24 24">
+  <path d="M12,24 Q8,12 3,2 M12,24 L12,0 M12,24 Q16,12 21,2" fill="none" stroke="#cfe7f3" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M12,24 Q8,12 3,2 M12,24 L12,0 M12,24 Q16,12 21,2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="10.6" y="20" width="2.8" height="4" rx="1" fill="#8a6a45"/>
+ </symbol>
+<marker id="ah-dark" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a85c2"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a1e"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f8a3a"/></marker><marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78909c"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d8a"/></marker>
+ <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <rect width="1.6" height="1.6" fill="#f6dfb4"/><line x1="0" y1="0" x2="0" y2="1.6" stroke="#c48a45" stroke-width="0.5"/>
+ </pattern>
+ <clipPath id="zoomclip"><circle cx="122" cy="36" r="30"/></clipPath>
+</defs></svg>
+<div class="controls"><div class="inner">
+  <h1><img src="../assets/logo-tomoe-t.svg" alt="">Bài đọc: Cây rụng lá và cây thường xanh</h1>
+  <div class="ctl"><span class="seg" id="q"><button data-v="1">Kèm phiếu câu hỏi</button><button data-v="0">Chỉ bài đọc</button></span></div>
+  <div class="ctl"><span class="seg" id="ans"><button data-v="0">Không in đáp án</button><button data-v="1">Kèm đáp án</button></span></div>
+  <span class="spacer"></span>
+  <button class="btn primary" onclick="window.print()">🖨 In / Lưu PDF</button>
+</div></div>
+<div class="sheets" id="sheets">
+<section class="page read"><img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm"><div class="body">
+<h1 class="title">Cây rụng lá và cây thường xanh</h1>
+<div class="sub">Deciduous trees and evergreen trees</div>
+<div class="nameline"><span>Họ và tên:<span class="dots" style="width:92mm"></span></span><span>Ngày:<span class="dots" style="width:36mm"></span></span></div>
+<div class="part"><span class="chip">Phần 1</span>Vì sao lá cây đổi màu vào mùa thu?</div>
+<p>Chiếc lá giống như một căn bếp nhỏ. Lá dùng <b>ánh nắng</b>, <b>nước và chất khoáng</b> do rễ hút lên,
+cùng <b>khí carbon dioxide</b> trong không khí để làm ra <b>thức ăn cho cây</b>. Việc này gọi là
+<b class="kw">quang hợp</b>. Để làm được việc đó, lá cần <b class="kw">diệp lục</b>
+<span class="en">(chlorophyll)</span>, một chất màu xanh. Lá có màu xanh là nhờ diệp lục.</p>
+<p>Trong lá còn có những chất màu <b>vàng</b> và <b>cam</b>, nhưng mùa hè, màu xanh của diệp lục che kín
+chúng. Sang thu, ngày ngắn lại, trời lạnh dần, cây <b>ngừng làm diệp lục</b>. Màu xanh phai đi, và màu vàng,
+cam vốn có sẵn trong lá bây giờ mới hiện ra.</p>
+<figure><svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 50" width="182mm" height="50mm" style="font-family:'Be Vietnam Pro',system-ui,sans-serif"><rect x="0" y="0" width="84" height="50" rx="3" fill="#eef6e8"/><text x="42" y="6.5" font-size="3.8" text-anchor="middle" fill="#1f2a2a" font-weight="700" >Mùa hè</text><use href="#oleaf" x="10" y="10" width="24" height="34.29" fill="#4f9a4a" stroke="#2f6b2e"/><text x="62" y="11.5" font-size="2.9" text-anchor="middle" fill="#5b6b6a" font-weight="400" >Lượng chất màu trong lá</text><line x1="44" y1="43" x2="80" y2="43" stroke="#37474f" stroke-width="0.5"/><rect x="47" y="17" width="13" height="26" rx="1" fill="#4f9a4a"/><rect x="64" y="31" width="13" height="12" rx="1" fill="#f2b22e"/><text x="53.5" y="47.4" font-size="3" text-anchor="middle" fill="#1f2a2a" font-weight="400" >xanh</text><text x="70.5" y="47.4" font-size="3" text-anchor="middle" fill="#1f2a2a" font-weight="400" >vàng, cam</text><line x1="86.5" y1="26" x2="95.5" y2="26" stroke="#37474f" stroke-width="0.9" stroke-linecap="round" marker-end="url(#ah-dark)"/><rect x="98" y="0" width="84" height="50" rx="3" fill="#fdf1df"/><text x="140" y="6.5" font-size="3.8" text-anchor="middle" fill="#1f2a2a" font-weight="700" >Mùa thu</text><use href="#oleaf" x="108" y="10" width="24" height="34.29" fill="#f0b030" stroke="#6b5a2e"/><text x="160" y="11.5" font-size="2.9" text-anchor="middle" fill="#5b6b6a" font-weight="400" >Lượng chất màu trong lá</text><line x1="142" y1="43" x2="178" y2="43" stroke="#37474f" stroke-width="0.5"/><rect x="145" y="40.5" width="13" height="2.5" rx="1" fill="#4f9a4a"/><rect x="162" y="31" width="13" height="12" rx="1" fill="#f2b22e"/><text x="151.5" y="47.4" font-size="3" text-anchor="middle" fill="#1f2a2a" font-weight="400" >xanh</text><text x="168.5" y="47.4" font-size="3" text-anchor="middle" fill="#1f2a2a" font-weight="400" >vàng, cam</text><text x="168.5" y="25" font-size="2.9" text-anchor="middle" fill="#b0610a" font-weight="700" >vẫn còn</text><text x="168.5" y="28.6" font-size="2.9" text-anchor="middle" fill="#b0610a" font-weight="700" >nguyên!</text><text x="151.5" y="38.5" font-size="2.8" text-anchor="middle" fill="#2f6b2e" font-weight="700" >gần hết</text></svg><figcaption>Màu vàng, cam không phải mới có. Chúng có sẵn từ mùa hè, chỉ bị màu xanh che mất.</figcaption></figure>
+<p>Một số cây, như cây phong <span class="en">(maple)</span>, còn làm ra màu <b>đỏ</b> và <b>tím</b> mới,
+từ thức ăn cho cây còn bị giữ lại trong lá. Khi mọi màu phai hết, lá chỉ còn màu nâu, khô và giòn.</p>
+<figure><svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 28" width="182mm" height="28mm" style="font-family:'Be Vietnam Pro',system-ui,sans-serif"><use href="#maple" x="-9.5" y="-9.5" width="19" height="19" fill="#4f9a4a" stroke="#00000055" transform="translate(15.0,10.5) rotate(0)"/><text x="15.0" y="26" font-size="3.2" text-anchor="middle" fill="#1f2a2a" font-weight="600" >xanh</text><line x1="26.0" y1="10.5" x2="34.0" y2="10.5" stroke="#37474f" stroke-width="0.6" stroke-linecap="round" marker-end="url(#ah-dark)"/><use href="#maple" x="-9.5" y="-9.5" width="19" height="19" fill="#a7bf3b" stroke="#00000055" transform="translate(45.4,10.5) rotate(0)"/><text x="45.4" y="26" font-size="3.2" text-anchor="middle" fill="#1f2a2a" font-weight="600" >ngả vàng</text><line x1="56.4" y1="10.5" x2="64.4" y2="10.5" stroke="#37474f" stroke-width="0.6" stroke-linecap="round" marker-end="url(#ah-dark)"/><use href="#maple" x="-9.5" y="-9.5" width="19" height="19" fill="#f2c230" stroke="#00000055" transform="translate(75.8,10.5) rotate(0)"/><text x="75.8" y="26" font-size="3.2" text-anchor="middle" fill="#1f2a2a" font-weight="600" >vàng</text><line x1="86.8" y1="10.5" x2="94.8" y2="10.5" stroke="#37474f" stroke-width="0.6" stroke-linecap="round" marker-end="url(#ah-dark)"/><use href="#maple" x="-9.5" y="-9.5" width="19" height="19" fill="#ee8a2a" stroke="#00000055" transform="translate(106.19999999999999,10.5) rotate(0)"/><text x="106.19999999999999" y="26" font-size="3.2" text-anchor="middle" fill="#1f2a2a" font-weight="600" >cam</text><line x1="117.19999999999999" y1="10.5" x2="125.19999999999999" y2="10.5" stroke="#37474f" stroke-width="0.6" stroke-linecap="round" marker-end="url(#ah-dark)"/><use href="#maple" x="-9.5" y="-9.5" width="19" height="19" fill="#d2462f" stroke="#00000055" transform="translate(136.6,10.5) rotate(0)"/><text x="136.6" y="26" font-size="3.2" text-anchor="middle" fill="#1f2a2a" font-weight="600" >đỏ</text><line x1="147.6" y1="10.5" x2="155.6" y2="10.5" stroke="#37474f" stroke-width="0.6" stroke-linecap="round" marker-end="url(#ah-dark)"/><use href="#maple" x="-9.5" y="-9.5" width="19" height="19" fill="#8a5a35" stroke="#00000055" transform="translate(167.0,10.5) rotate(22)"/><text x="167.0" y="26" font-size="3.2" text-anchor="middle" fill="#1f2a2a" font-weight="600" >nâu, khô</text></svg><figcaption>Một chiếc lá phong đổi màu từ cuối hè đến cuối thu.</figcaption></figure>
+<div class="row"><div>
+<p>Mùa đông, đất lạnh cóng nên rễ khó hút nước, còn lá rộng và mỏng lại làm hơi nước thoát ra rất nhanh.
+Vì vậy, ở chỗ cuống lá nối với cành, cây tạo ra một lớp tế bào gọi là <b class="kw">tầng rời</b>. Lớp này
+như cánh cửa đóng lại: nước không vào lá được nữa, và lá rụng. Mùa xuân, cây mọc lá non mới.</p>
+<p>Những cây rụng hết lá vào một mùa như vậy gọi là <b class="kw">cây rụng lá</b>
+<span class="en">(deciduous)</span>, ví dụ cây phong, cây bàng.</p>
+</div><figure><svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 60" width="74mm" height="60mm" style="font-family:'Be Vietnam Pro',system-ui,sans-serif"><rect x="0" y="0" width="74" height="60" rx="3" fill="#fbf6ec"/><clipPath id="zc2"><circle cx="50" cy="36" r="21"/></clipPath><path d="M2,17 Q20,12.5 36,12" fill="none" stroke="#7a5233" stroke-width="3" stroke-linecap="round"/><use href="#maple" x="-10.0" y="-10.0" width="20" height="20" fill="#ee8a2a" stroke="#00000055" transform="translate(25.6,21.6) rotate(135)"/><circle cx="19" cy="15" r="4.2" fill="none" stroke="#2f7d8a" stroke-width="0.6" stroke-dasharray="1.2 0.8"/><line x1="22.6" y1="12.8" x2="36" y2="18" stroke="#2f7d8a" stroke-width="0.35" stroke-dasharray="1 0.8"/><line x1="21" y1="18.6" x2="31" y2="44" stroke="#2f7d8a" stroke-width="0.35" stroke-dasharray="1 0.8"/><g clip-path="url(#zc2)"><circle cx="50" cy="36" r="21" fill="#fffaf0"/><rect x="28" y="14" width="44" height="12" fill="#9a6a43"/><rect x="43.5" y="26" width="13" height="32" fill="#e9963f"/><rect x="43.5" y="26.3" width="13" height="4.4" fill="url(#hatch)" stroke="#b07a3a" stroke-width="0.35"/></g><circle cx="50" cy="36" r="21" fill="none" stroke="#2f7d8a" stroke-width="0.7"/><line x1="50" y1="16" x2="50" y2="25.4" stroke="#3a85c2" stroke-width="1.1" stroke-linecap="round" marker-end="url(#ah-blue)"/><text x="52" y="20.4" font-size="2.6" text-anchor="start" fill="#fff" font-weight="700" >nước</text><g stroke="#d32f2f" stroke-width="1" stroke-linecap="round"><line x1="47.4" y1="35" x2="52.6" y2="40.2"/><line x1="52.6" y1="35" x2="47.4" y2="40.2"/></g><text x="58" y="8.4" font-size="3.1" text-anchor="start" fill="#1f2a2a" font-weight="700" >Cành</text><line x1="61" y1="9.5" x2="61" y2="17" stroke="#37474f" stroke-width="0.3"/><text x="3" y="47" font-size="3.2" text-anchor="start" fill="#9a5b12" font-weight="700" >Tầng rời</text><text x="3" y="50.8" font-size="2.7" text-anchor="start" fill="#9a5b12" font-weight="400" >(cửa đóng lại)</text><line x1="17" y1="44.6" x2="43.5" y2="28.5" stroke="#37474f" stroke-width="0.3"/><text x="3" y="57" font-size="3.2" text-anchor="start" fill="#1f2a2a" font-weight="700" >Cuống lá</text><line x1="16.5" y1="55.8" x2="44" y2="50" stroke="#37474f" stroke-width="0.3"/></svg><figcaption>Tầng rời chặn nước đi vào lá.</figcaption></figure></div>
+</div><div class="foot"><span>Tiểu học TOMOE · Bài đọc: Cây rụng lá và cây thường xanh</span><span class="pno"></span></div></section><section class="page read p2"><img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm"><div class="kicker"></div><div class="body">
+<div class="part"><span class="chip">Phần 2</span>Vì sao có những cây không đổi màu?</div>
+<p>Giữa mùa đông, khi cây rụng lá chỉ còn trơ cành, những cây thông, tùng, bách vẫn xanh. Chúng là
+<b class="kw">cây thường xanh</b> <span class="en">(evergreen)</span>, nghĩa là xanh quanh năm.</p>
+<figure><svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 58" width="160mm" height="51mm" style="margin:0 auto;font-family:'Be Vietnam Pro',system-ui,sans-serif"><rect x="0" y="0" width="88" height="58" rx="3" fill="#e8f1f8"/><path d="M0,49 Q44,43 88,49 L88,55 Q88,58 85,58 L3,58 Q0,58 0,55 Z" fill="#fff" stroke="#c9d6e0" stroke-width="0.4"/><rect x="94" y="0" width="88" height="58" rx="3" fill="#e8f1f8"/><path d="M94,49 Q138,43 182,49 L182,55 Q182,58 179,58 L97,58 Q94,58 94,55 Z" fill="#fff" stroke="#c9d6e0" stroke-width="0.4"/><text x="44" y="7" font-size="3.6" text-anchor="middle" fill="#1f2a2a" font-weight="700" >Cây rụng lá <tspan font-weight="400" font-style="italic" fill="#5b6b6a" font-size="3.1">(deciduous)</tspan></text><text x="138" y="7" font-size="3.6" text-anchor="middle" fill="#1f2a2a" font-weight="700" >Cây thường xanh <tspan font-weight="400" font-style="italic" fill="#5b6b6a" font-size="3.1">(evergreen)</tspan></text><path d="M42,50 L43,31 L45,31 L46,50 Z" fill="#6e4a2f"/><line x1="44" y1="34" x2="30" y2="22" stroke="#6e4a2f" stroke-width="1.9" stroke-linecap="round"/><line x1="30" y1="22" x2="24" y2="15" stroke="#6e4a2f" stroke-width="1.1" stroke-linecap="round"/><line x1="30" y1="22" x2="33" y2="13" stroke="#6e4a2f" stroke-width="1" stroke-linecap="round"/><line x1="44" y1="32" x2="44" y2="16" stroke="#6e4a2f" stroke-width="1.7" stroke-linecap="round"/><line x1="44" y1="16" x2="40" y2="11" stroke="#6e4a2f" stroke-width="0.9" stroke-linecap="round"/><line x1="44" y1="16" x2="48.5" y2="10.5" stroke="#6e4a2f" stroke-width="0.9" stroke-linecap="round"/><line x1="44" y1="31" x2="58" y2="20" stroke="#6e4a2f" stroke-width="1.7" stroke-linecap="round"/><line x1="58" y1="20" x2="64" y2="13" stroke="#6e4a2f" stroke-width="1" stroke-linecap="round"/><line x1="58" y1="20" x2="55.5" y2="12.5" stroke="#6e4a2f" stroke-width="0.9" stroke-linecap="round"/><line x1="44" y1="38" x2="62" y2="31" stroke="#6e4a2f" stroke-width="1.3" stroke-linecap="round"/><line x1="62" y1="31" x2="70" y2="28" stroke="#6e4a2f" stroke-width="0.9" stroke-linecap="round"/><line x1="44" y1="38" x2="26" y2="31" stroke="#6e4a2f" stroke-width="1.3" stroke-linecap="round"/><line x1="26" y1="31" x2="19" y2="28" stroke="#6e4a2f" stroke-width="0.9" stroke-linecap="round"/><line x1="62" y1="31" x2="66" y2="24" stroke="#6e4a2f" stroke-width="0.8" stroke-linecap="round"/><line x1="26" y1="31" x2="22" y2="24" stroke="#6e4a2f" stroke-width="0.8" stroke-linecap="round"/><use href="#maple" x="-2.0" y="-2.0" width="4" height="4" fill="#8a5a35" stroke="#00000040" transform="translate(30,50) rotate(30)"/><use href="#maple" x="-2.0" y="-2.0" width="4" height="4" fill="#8a5a35" stroke="#00000040" transform="translate(58,51) rotate(-40)"/><use href="#maple" x="-2.0" y="-2.0" width="4" height="4" fill="#8a5a35" stroke="#00000040" transform="translate(66,53) rotate(70)"/><rect x="136.48" y="46.35" width="3.04" height="6.6499999999999995" fill="#7a5233"/><path d="M138,26.400000000000002 L152.25,47.300000000000004 Q138,45.02 123.75,47.300000000000004 Z" fill="#2e6b4a" stroke="#1f4d35" stroke-width="0.4" stroke-linejoin="round"/><polyline points="132.015,35.178000000000004 138,26.900000000000002 143.985,35.178000000000004" fill="none" stroke="#fff" stroke-width="1.615" stroke-linecap="round" stroke-linejoin="round"/><path d="M124.95,46.800000000000004 Q138,45.21000000000001 151.05,46.800000000000004" fill="none" stroke="#fff" stroke-width="1.045" stroke-linecap="round"/><path d="M138,17.85 L148.925,36.85 Q138,34.57 127.075,36.85 Z" fill="#2e6b4a" stroke="#1f4d35" stroke-width="0.4" stroke-linejoin="round"/><polyline points="133.4115,25.830000000000002 138,18.35 142.5885,25.830000000000002" fill="none" stroke="#fff" stroke-width="1.615" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.275,36.35 Q138,34.760000000000005 147.72500000000002,36.35" fill="none" stroke="#fff" stroke-width="1.045" stroke-linecap="round"/><path d="M138,11.200000000000003 L145.6,26.400000000000002 Q138,24.12 130.4,26.400000000000002 Z" fill="#2e6b4a" stroke="#1f4d35" stroke-width="0.4" stroke-linejoin="round"/><polyline points="134.808,17.584000000000003 138,11.700000000000003 141.192,17.584000000000003" fill="none" stroke="#fff" stroke-width="1.615" stroke-linecap="round" stroke-linejoin="round"/><path d="M131.6,25.900000000000002 Q138,24.310000000000002 144.4,25.900000000000002" fill="none" stroke="#fff" stroke-width="1.045" stroke-linecap="round"/><line x1="155" y1="37" x2="159" y2="43" stroke="#2f7d8a" stroke-width="0.6" stroke-linecap="round" marker-end="url(#ah-teal)"/><text x="160" y="36" font-size="2.7" text-anchor="start" fill="#2f7d8a" font-weight="600" >tuyết</text><text x="160" y="39.4" font-size="2.7" text-anchor="start" fill="#2f7d8a" font-weight="600" >trượt</text><text x="160" y="42.8" font-size="2.7" text-anchor="start" fill="#2f7d8a" font-weight="600" >xuống</text><circle cx="173.8" cy="23.4" r="0.52" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="33.3" cy="12.0" r="0.70" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="10.9" cy="24.2" r="0.60" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="102.7" cy="29.2" r="0.88" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="50.2" cy="23.5" r="0.89" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="48.5" cy="14.5" r="0.67" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="49.7" cy="29.0" r="0.77" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="50.5" cy="31.7" r="0.65" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="49.1" cy="31.0" r="0.70" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="160.2" cy="25.8" r="0.87" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="122.0" cy="37.0" r="0.78" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="10.5" cy="20.2" r="0.70" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="156.4" cy="19.8" r="0.89" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="45.0" cy="15.6" r="0.64" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="131.7" cy="42.7" r="0.53" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="125.2" cy="21.9" r="0.70" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="103.5" cy="13.2" r="0.61" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="8.9" cy="33.9" r="0.76" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="120.8" cy="23.1" r="0.77" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="79.3" cy="22.1" r="0.74" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="102.7" cy="36.1" r="0.55" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="35.8" cy="41.2" r="0.70" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="39.9" cy="28.7" r="0.85" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="167.1" cy="19.5" r="0.67" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="152.6" cy="22.9" r="0.59" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/><circle cx="18.1" cy="17.9" r="0.59" fill="#fff" stroke="#b8c8d6" stroke-width="0.2"/></svg><figcaption>Mùa đông: cây rụng lá chỉ còn trơ cành, cây thường xanh vẫn giữ lá.</figcaption></figure>
+<ul class="keys">
+<li><span class="n">1</span><div><b>Lá kim nhỏ, hẹp.</b> Hơi nước thoát ra rất ít, nên cây không bị khô.</div></li>
+<li><span class="n">2</span><div><b>Lớp sáp như áo mưa.</b> Lớp sáp dày, bóng giữ nước trong lá và che chở lá khỏi gió lạnh. Trong lá còn có chất giúp lá không bị đông cứng.</div></li>
+<li><span class="n">3</span><div><b>Dáng hình nón.</b> Tuyết rơi lên cây dễ trượt xuống, không đè gãy cành.</div></li>
+</ul>
+<figure><svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 50" width="182mm" height="50mm" style="font-family:'Be Vietnam Pro',system-ui,sans-serif"><rect x="0" y="0" width="88" height="50" rx="3" fill="#f2f8ef"/><rect x="94" y="0" width="88" height="50" rx="3" fill="#eef5f1"/><text x="44" y="6.5" font-size="3.6" text-anchor="middle" fill="#1f2a2a" font-weight="700" >Lá rộng, mỏng</text><text x="138" y="6.5" font-size="3.6" text-anchor="middle" fill="#1f2a2a" font-weight="700" >Lá kim</text><use href="#oleaf" x="22" y="10" width="24" height="34.29" fill="#4f9a4a" stroke="#2f6b2e"/><line x1="25" y1="20" x2="17" y2="15.5" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="24" y1="30" x2="15" y2="32" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="45" y1="20" x2="53" y2="15.5" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="46" y1="30" x2="55" y2="32" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="29" y1="13" x2="25" y2="9.5" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="39" y1="13" x2="43" y2="9.5" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="28" y1="39" x2="21" y2="43" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><line x1="42" y1="39" x2="49" y2="43" stroke="#3a85c2" stroke-width="0.6" stroke-dasharray="1 0.8" marker-end="url(#ah-blue)"/><text x="60" y="24" font-size="3" text-anchor="start" fill="#3a85c2" font-weight="700" >hơi nước</text><text x="60" y="27.8" font-size="3" text-anchor="start" fill="#3a85c2" font-weight="700" >thoát ra</text><text x="60" y="31.6" font-size="3" text-anchor="start" fill="#3a85c2" font-weight="700" >nhiều</text><line x1="102" y1="40" x2="172" y2="18" stroke="#7a5233" stroke-width="1.6" stroke-linecap="round"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(108,38.1) rotate(22)"/><use href="#bundle" x="-5.5" y="-11" width="11" height="11" color="#2e6b4a" transform="translate(111.5,36.9) rotate(160)"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(118,35) rotate(-18)"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(128,31.8) rotate(22)"/><use href="#bundle" x="-5.5" y="-11" width="11" height="11" color="#2e6b4a" transform="translate(131.5,30.6) rotate(160)"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(138,28.7) rotate(-18)"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(148,25.5) rotate(22)"/><use href="#bundle" x="-5.5" y="-11" width="11" height="11" color="#2e6b4a" transform="translate(151.5,24.3) rotate(160)"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(158,22.4) rotate(-18)"/><use href="#bundle" x="-6.5" y="-13" width="13" height="13" color="#2e6b4a" transform="translate(167,19.6) rotate(22)"/><text x="108" y="13" font-size="3" text-anchor="start" fill="#2f7d8a" font-weight="700" >lớp sáp bóng</text><line x1="114" y1="14.4" x2="117" y2="25" stroke="#2f7d8a" stroke-width="0.35"/><text x="152" y="46.5" font-size="3" text-anchor="middle" fill="#3a85c2" font-weight="700" >hơi nước thoát ra ít</text></svg><figcaption>Lá rộng, mỏng làm hơi nước thoát ra nhiều. Lá kim nhỏ, có lớp sáp nên giữ được nước.</figcaption></figure>
+<p>Cây thường xanh <b>vẫn rụng lá</b>, nhưng rụng dần từng ít một. Mỗi lá kim sống khoảng 2 đến 5 năm.
+Lá già rụng dần, lá non mọc ở đầu cành, nên cây luôn còn nhiều lá xanh.</p>
+<div class="box vn"><div class="bt">Ở Việt Nam</div><p>Lâm Đồng có những rừng thông ba lá xanh quanh năm. Nhiều cây lá rộng như xoài, mít cũng là cây thường xanh vì trời ấm, đủ nước.</p></div>
+<table class="cmp">
+<tr><th></th><th class="d">Cây rụng lá <span class="en">(deciduous)</span></th><th class="e">Cây thường xanh <span class="en">(evergreen)</span></th></tr>
+<tr><td>Lá</td><td>to bản, mỏng</td><td>lá kim nhỏ, hẹp; có lớp sáp</td></tr>
+<tr><td>Mùa thu</td><td>lá đổi màu vàng, cam, đỏ</td><td>vẫn xanh</td></tr>
+<tr><td>Mùa đông</td><td>rụng hết lá, cây nghỉ ngơi</td><td>giữ lá, lá già rụng dần</td></tr>
+<tr><td>Ví dụ</td><td>phong, bạch quả, sồi, bàng</td><td>thông, tùng, bách; xoài, mít</td></tr>
+</table>
+</div><div class="foot"><span>Tiểu học TOMOE · Bài đọc: Cây rụng lá và cây thường xanh</span><span class="pno"></span></div></section><section class="page q"><img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm"><div class="kicker">Phiếu câu hỏi · Cây rụng lá và cây thường xanh<span class="ken">Questions · Deciduous trees and evergreen trees</span></div><div class="body">
+<div class="nameline"><span>Họ và tên:<span class="dots" style="width:92mm"></span></span><span>Ngày:<span class="dots" style="width:36mm"></span></span></div>
+<ol class="qs">
+<li><b>Chất nào làm cho lá cây có màu xanh?</b><div class="lines"><div></div></div></li>
+<li><b>Đúng ghi Đ, sai ghi S vào ô trống.</b><ol class="tf" type="a"><li><span>Màu vàng và cam đã có sẵn trong lá từ mùa hè.</span><i class="sq"></i></li><li><span>Vào mùa thu, cây làm thêm thật nhiều diệp lục.</span><i class="sq"></i></li><li><span>Tầng rời chặn không cho nước đi vào lá.</span><i class="sq"></i></li><li><span>Cây thường xanh <i>(evergreen)</i> không bao giờ rụng lá.</span><i class="sq"></i></li><li><span>Cây phong là cây rụng lá <i>(deciduous)</i>.</span><i class="sq"></i></li></ol></li>
+<li><b>Vì sao lá cây phong có thể chuyển sang màu đỏ vào mùa thu?</b><div class="lines"><div></div><div></div></div></li>
+<li><b>Kể hai điều giúp lá thông chịu được mùa đông lạnh giá.</b><div class="lines"><div></div><div></div></div></li>
+<li><b>Cây thường xanh <i>(evergreen)</i> có rụng lá không? Vì sao mình vẫn thấy cây xanh quanh năm?</b><div class="lines"><div></div><div></div></div></li>
+<li><b>Tô màu cho chiếc lá phong qua từng thời điểm.</b><svg class="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 40" width="182mm" height="40mm" style="font-family:'Be Vietnam Pro',system-ui,sans-serif"><use href="#maple" x="-15.0" y="-15.0" width="30" height="30" fill="#fff" stroke="#333" transform="translate(22.75,17) rotate(0)"/><text x="22.75" y="38" font-size="3.3" text-anchor="middle" fill="#1f2a2a" font-weight="600" >Mùa hè</text><use href="#maple" x="-15.0" y="-15.0" width="30" height="30" fill="#fff" stroke="#333" transform="translate(68.25,17) rotate(0)"/><text x="68.25" y="38" font-size="3.3" text-anchor="middle" fill="#1f2a2a" font-weight="600" >Đầu thu</text><use href="#maple" x="-15.0" y="-15.0" width="30" height="30" fill="#fff" stroke="#333" transform="translate(113.75,17) rotate(0)"/><text x="113.75" y="38" font-size="3.3" text-anchor="middle" fill="#1f2a2a" font-weight="600" >Giữa thu</text><use href="#maple" x="-15.0" y="-15.0" width="30" height="30" fill="#fff" stroke="#333" transform="translate(159.25,17) rotate(0)"/><text x="159.25" y="38" font-size="3.3" text-anchor="middle" fill="#1f2a2a" font-weight="600" >Cuối thu</text></svg></li>
+<li><b>Ở nơi em sống, em biết cây nào là cây thường xanh <i>(evergreen)</i>? Cây nào là cây rụng lá <i>(deciduous)</i>?</b><div class="lines"><div></div><div></div></div></li>
+</ol>
+</div><div class="foot"><span>Tiểu học TOMOE · Bài đọc: Cây rụng lá và cây thường xanh</span><span class="pno"></span></div></section><section class="page a"><img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm"><div class="kicker">Dành cho giáo viên</div><div class="body">
+<h1 class="title sm">Đáp án và gợi ý</h1>
+<ol class="ans">
+<li><b>Diệp lục</b> (chlorophyll).</li>
+<li>a. <b>Đ</b> &nbsp;·&nbsp; b. <b>S</b> (cây ngừng làm diệp lục mới) &nbsp;·&nbsp; c. <b>Đ</b> &nbsp;·&nbsp;
+ d. <b>S</b> (cây thường xanh rụng lá già dần dần) &nbsp;·&nbsp; e. <b>Đ</b>.</li>
+<li>Vào mùa thu, cây phong làm ra một chất màu mới, màu đỏ và tím, từ thức ăn cho cây còn bị giữ lại trong lá.
+ Ngày nắng ấm, đêm se lạnh thì lá càng đỏ.</li>
+<li>Chấp nhận hai trong các ý: lá nhỏ, hẹp nên hơi nước thoát ra ít; có lớp sáp dày như áo mưa giữ nước;
+ trong lá có chất giúp lá không bị đông cứng; dáng cây hình nón nên tuyết dễ trượt xuống.</li>
+<li>Có. Cây không rụng hết lá cùng lúc: mỗi lá kim sống khoảng 2–5 năm, lá già rụng dần từng ít một,
+ lá non mọc ra ở đầu cành, nên lúc nào cây cũng còn nhiều lá xanh.</li>
+<li>Gợi ý màu: mùa hè xanh lá; đầu thu xanh pha vàng; giữa thu vàng, cam hoặc đỏ; cuối thu nâu.
+ Chấp nhận các cách tô hợp lý.</li>
+<li>Câu trả lời mở. Ví dụ cây thường xanh (evergreen): thông ba lá, xoài, mít, cà phê. Cây rụng lá (deciduous): bàng, cây
+ trong rừng khộp vào mùa khô.</li>
+</ol>
+<div class="box know"><div class="bt">Gợi ý cho giáo viên</div>
+<p>Có thể cho trẻ làm thí nghiệm <b>tách màu lá</b>: giã nát vài lá xanh, ngâm với một ít cồn trong cốc
+thuỷ tinh. Nhúng một đầu dải giấy lọc (giấy lọc cà phê) vào dung dịch. Sau khoảng 30–60 phút, màu loang lên
+giấy thành các vệt xanh và vàng, cho thấy màu vàng đã có sẵn trong lá xanh. Người lớn làm phần dùng cồn.</p>
+<p>Nếu lớp có cây thông ba lá gần trường, cho trẻ quan sát một bó lá kim bằng kính lúp và so sánh với một
+chiếc lá rộng: sờ lớp sáp, đếm số lá kim trong một bó.</p></div>
+</div><div class="foot"><span>Tiểu học TOMOE · Bài đọc: Cây rụng lá và cây thường xanh</span><span class="pno"></span></div></section>
+</div>
+<script>
+(function(){
+  "use strict";
+  var q=new URLSearchParams(location.search);
+  var st={q:q.get("q")!=="0", a:q.get("a")==="1"};
+  function render(){
+    var pages=[].slice.call(document.querySelectorAll(".page"));
+    pages.forEach(function(p){
+      var hide=(p.classList.contains("q")&&!st.q)||(p.classList.contains("a")&&!st.a);
+      p.classList.toggle("hide",hide);p.classList.remove("last");
+    });
+    var vis=pages.filter(function(p){return !p.classList.contains("hide");});
+    vis.forEach(function(p,i){p.querySelector(".pno").textContent="Trang "+(i+1)+"/"+vis.length;});
+    if(vis.length)vis[vis.length-1].classList.add("last");
+    [].forEach.call(document.querySelectorAll("#q button"),function(b){b.classList.toggle("on",(b.dataset.v==="1")===st.q);});
+    [].forEach.call(document.querySelectorAll("#ans button"),function(b){b.classList.toggle("on",(b.dataset.v==="1")===st.a);});
+    var p=new URLSearchParams();if(!st.q)p.set("q","0");if(st.a)p.set("a","1");
+    try{history.replaceState(null,"",p.toString()?"?"+p.toString():location.pathname);}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll("#q button"),function(b){b.onclick=function(){st.q=b.dataset.v==="1";render();};});
+  [].forEach.call(document.querySelectorAll("#ans button"),function(b){b.onclick=function(){st.a=b.dataset.v==="1";render();};});
+  render();
+})();
+
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

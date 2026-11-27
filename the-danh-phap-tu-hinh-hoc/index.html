@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ danh pháp tủ hình học – Tiểu học TOMOE</title>
+<link rel="icon" href="../assets/logo-tomoe-t.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2a2a;--muted:#5b6b6a;--line:#cfdcd6;--brand:#2f7d8a;--bg:#eef3f1}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+
+  /* ---------- Điều khiển (ẩn khi in) ---------- */
+  .controls{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05);padding:10px 16px}
+  .controls .inner{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center}
+  .controls h1{font-size:17px;margin:0 6px 0 0;display:flex;align-items:center;gap:8px}
+  .controls h1 img{height:22px}
+  .ctl{display:flex;align-items:center;gap:6px;font-size:14px;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--brand);color:#fff}
+  .picks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;width:100%}
+  .picks label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .picks input{width:16px;height:16px;accent-color:var(--brand)}
+  .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--brand);background:#fff;color:var(--brand);padding:7px 14px;border-radius:999px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.on{background:#fff3d6;border-color:#c98a1b;color:#8a5a00}
+  .spacer{flex:1}
+  .hint{width:100%;font-size:13px;color:#8a4b12;background:#fff8ec;border:1px solid #f0d9b5;border-radius:8px;padding:6px 10px}
+  .empty{font-size:15px;color:var(--muted);padding:40px}
+
+  /* ---------- Trang A4 ---------- */
+  .sheets{padding:20px 0 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  .page svg{display:block}
+  .card{position:absolute;border:.3mm dashed #9aa9a5}
+  .side{position:absolute;top:8mm;right:8mm;width:64mm;bottom:12mm}
+  .side .logo{position:absolute;top:0;right:0;height:13mm}
+  .side .kk{font-size:3.2mm;letter-spacing:.05em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-top:16mm}
+  .side .tt{font-size:5.2mm;font-weight:700;line-height:1.2;margin-top:1mm}
+  .side .nt{font-size:3.1mm;color:var(--muted);line-height:1.45;margin-top:2mm}
+  .lab{position:relative;border:.3mm dashed #9aa9a5;width:64mm;height:24mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-top:4mm;padding:0 2mm}
+  .lab b,.strip b{font-size:5mm;line-height:1.15;font-weight:700}
+  .lab span,.strip span{font-size:3.6mm;color:#3b4a49;margin-top:.6mm}
+  .code{position:absolute;font-size:2.4mm;color:#9aa9a5;letter-spacing:.03em}
+  .strip{position:absolute;left:0;right:0;bottom:0;height:15mm;border-top:.3mm solid #c9d6d1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .scale{position:absolute;bottom:2mm;left:0}
+  .scale .tx{font-size:2.9mm;color:var(--muted);line-height:1.35;width:46mm;position:absolute;left:9mm;bottom:0}
+  .foot{position:absolute;left:8mm;right:8mm;bottom:4mm;display:flex;justify-content:space-between;font-size:2.8mm;color:var(--muted)}
+
+  /* trang in thử */
+  .tpage{padding:9mm 10mm 0}
+  .tpage .logo{position:absolute;top:8mm;right:10mm;height:13mm}
+  .tpage .kicker{font-size:3.3mm;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .tpage .title{font-size:7mm;font-weight:700;margin-top:1mm}
+  .tpage .instr{font-size:3.6mm;line-height:1.45;margin-top:2mm;max-width:165mm}
+
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .controls{display:none!important}
+    .sheets{padding:0;gap:0;display:block}
+    .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media screen and (max-width:820px){.sheets{align-items:flex-start;overflow-x:auto;padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+
+<div class="controls"><div class="inner">
+  <h1><img src="../assets/logo-tomoe-t.svg" alt="">Thẻ danh pháp tủ hình học</h1>
+  <div class="ctl">Kiểu hình:
+    <span class="seg" id="sty"><button data-v="fill">Tô đặc</button><button data-v="thick">Viền đậm</button><button data-v="thin">Viền mảnh</button></span>
+  </div>
+  <div class="ctl">
+    <label><input type="checkbox" id="cb-ctl"> Thẻ đầy đủ</label>
+    <label><input type="checkbox" id="cb-pic"> Thẻ hình + nhãn tên</label>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn" id="test">📏 Trang in thử kích thước</button>
+  <button class="btn primary" onclick="window.print()">🖨 In / Lưu PDF</button>
+  <div class="picks" id="picks"></div>
+  <div class="hint">Khi in, chọn <b>Tỉ lệ: 100%</b> (hoặc “Kích thước thực”), <b>không</b> chọn “Vừa với trang”. In xong, đo đoạn thước 10 cm ở mỗi trang: phải đúng 10 cm thì hình mới khít với miếng gỗ.</div>
+</div></div>
+
+<div class="sheets" id="sheets"></div>
+
+<script>
+(function(){
+  "use strict";
+  var TITLE="Thẻ danh pháp tủ hình học";
+  /* =====================================================================
+     KÍCH THƯỚC CÁC MIẾNG GHÉP (đơn vị mm). Sửa số ở đây khi đo lại tủ thật.
+     ===================================================================== */
+  var DRAWERS=[
+    {k:"P",vi:"Khay giới thiệu",en:"Presentation tray"},
+    {k:"T",vi:"Ngăn tam giác",en:"Triangles"},
+    {k:"R",vi:"Ngăn hình vuông và hình chữ nhật",en:"Square and rectangles"},
+    {k:"C",vi:"Ngăn hình tròn",en:"Circles"},
+    {k:"G",vi:"Ngăn đa giác",en:"Polygons"},
+    {k:"Q",vi:"Ngăn tứ giác",en:"Quadrilaterals"},
+    {k:"K",vi:"Ngăn hình cong",en:"Curvilinear figures"}
+  ];
+  function poly(pts){return {t:"poly",pts:pts};}
+  function regular(n,R){
+    var p=[];for(var i=0;i<n;i++){var a=(-90+180/n+i*360/n)*Math.PI/180;p.push([R*Math.cos(a),-R*Math.sin(a)]);}
+    return poly(p);
+  }
+  var EQ=[[0,86.6],[100,86.6],[50,0]];
+  var SHAPES=[
+    {d:"P",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:50},dim:"đường kính 10 cm"},
+    {d:"P",en:"Square",vi:"Hình vuông",g:poly([[0,0],[100,0],[100,100],[0,100]]),dim:"cạnh 10 cm"},
+    {d:"P",en:"Triangle",vi:"Hình tam giác",g:poly(EQ),dim:"tam giác đều, cạnh 10 cm"},
+
+    {d:"T",en:"Equilateral triangle",vi:"Tam giác đều",g:poly(EQ),dim:"cạnh 10 cm"},
+    {d:"T",en:"Right-angled isosceles triangle",vi:"Tam giác vuông cân",g:poly([[0,0],[0,90],[90,90]]),dim:"2 cạnh góc vuông 9 cm"},
+    {d:"T",en:"Acute-angled isosceles triangle",vi:"Tam giác nhọn cân",g:poly([[40,0],[80,100],[0,100]]),dim:"đáy 8 cm, cao 10 cm"},
+    {d:"T",en:"Obtuse-angled isosceles triangle",vi:"Tam giác tù cân",g:poly([[55,0],[110,35],[0,35]]),dim:"đáy 11 cm, cao 3,5 cm"},
+    {d:"T",en:"Right-angled scalene triangle",vi:"Tam giác vuông thường",g:poly([[0,0],[0,100],[60,100]]),dim:"2 cạnh góc vuông 6 cm và 10 cm"},
+    {d:"T",en:"Acute-angled scalene triangle",vi:"Tam giác nhọn thường",g:poly([[35,0],[100,90],[0,90]]),dim:"đáy 10 cm, cao 9 cm"},
+    {d:"T",en:"Obtuse-angled scalene triangle",vi:"Tam giác tù thường",g:poly([[110,0],[80,50],[0,50]]),dim:"đáy 8 cm, cao 5 cm, rộng 11 cm"},
+
+    {d:"R",en:"Square",vi:"Hình vuông",g:poly([[0,0],[100,0],[100,100],[0,100]]),dim:"10 × 10 cm"},
+    {d:"R",en:"Rectangle",vi:"Hình chữ nhật",g:poly([[0,0],[90,0],[90,100],[0,100]]),dim:"9 × 10 cm"},
+    {d:"R",en:"Rectangle",vi:"Hình chữ nhật",g:poly([[0,0],[80,0],[80,100],[0,100]]),dim:"8 × 10 cm"},
+    {d:"R",en:"Rectangle",vi:"Hình chữ nhật",g:poly([[0,0],[70,0],[70,100],[0,100]]),dim:"7 × 10 cm"},
+    {d:"R",en:"Rectangle",vi:"Hình chữ nhật",g:poly([[0,0],[60,0],[60,100],[0,100]]),dim:"6 × 10 cm"},
+    {d:"R",en:"Rectangle",vi:"Hình chữ nhật",g:poly([[0,0],[50,0],[50,100],[0,100]]),dim:"5 × 10 cm"},
+
+    {d:"C",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:50},dim:"đường kính 10 cm"},
+    {d:"C",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:45},dim:"đường kính 9 cm"},
+    {d:"C",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:40},dim:"đường kính 8 cm"},
+    {d:"C",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:35},dim:"đường kính 7 cm"},
+    {d:"C",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:30},dim:"đường kính 6 cm"},
+    {d:"C",en:"Circle",vi:"Hình tròn",g:{t:"circle",r:25},dim:"đường kính 5 cm"},
+
+    {d:"G",en:"Pentagon",vi:"Ngũ giác",g:regular(5,50),dim:"nằm trong đường tròn 10 cm"},
+    {d:"G",en:"Hexagon",vi:"Lục giác",g:regular(6,50),dim:"nằm trong đường tròn 10 cm"},
+    {d:"G",en:"Heptagon",vi:"Thất giác",g:regular(7,50),dim:"nằm trong đường tròn 10 cm"},
+    {d:"G",en:"Octagon",vi:"Bát giác",g:regular(8,50),dim:"nằm trong đường tròn 10 cm"},
+    {d:"G",en:"Nonagon",vi:"Cửu giác",g:regular(9,50),dim:"nằm trong đường tròn 10 cm"},
+    {d:"G",en:"Decagon",vi:"Thập giác",g:regular(10,50),dim:"nằm trong đường tròn 10 cm"},
+
+    {d:"Q",en:"Rhombus",vi:"Hình thoi",g:poly([[35,0],[105,0],[70,60.62],[0,60.62]]),dim:"cạnh 7 cm, góc 60°"},
+    {d:"Q",en:"Parallelogram",vi:"Hình bình hành",g:poly([[30,0],[110,0],[80,60],[0,60]]),dim:"cạnh đáy 8 cm, cao 6 cm"},
+    {d:"Q",en:"Isosceles trapezoid",vi:"Hình thang cân",g:poly([[25,0],[75,0],[100,70],[0,70]]),dim:"đáy 10 cm và 5 cm, cao 7 cm"},
+    {d:"Q",en:"Right trapezoid",vi:"Hình thang vuông",g:poly([[0,0],[50,0],[100,70],[0,70]]),dim:"đáy 10 cm và 5 cm, cao 7 cm"},
+    {d:"Q",en:"Kite",vi:"Hình diều",g:poly([[40,0],[80,35],[40,100],[0,35]]),dim:"rộng 8 cm, cao 10 cm"},
+    {d:"Q",en:"Chevron",vi:"Hình mũi tên (tứ giác lõm)",g:poly([[0,0],[50,40],[100,0],[50,90]]),dim:"rộng 10 cm, cao 9 cm"},
+
+    {d:"K",en:"Curvilinear triangle",vi:"Tam giác cong",g:{t:"path",w:90,h:90,
+      p:"M45 0 A90 90 0 0 1 90 77.94 A90 90 0 0 1 0 77.94 A90 90 0 0 1 45 0 Z"},dim:"rộng 9 cm"},
+    {d:"K",en:"Ellipse",vi:"Hình elip",g:{t:"ellipse",rx:30,ry:50},dim:"10 × 6 cm"},
+    {d:"K",en:"Oval",vi:"Hình trứng",g:{t:"path",w:65,h:100,
+      p:"M0 60 A32.5 60 0 0 1 65 60 A32.5 40 0 0 1 0 60 Z"},dim:"cao 10 cm, rộng 6,5 cm"},
+    {d:"K",en:"Quatrefoil",vi:"Hình bốn lá",g:{t:"path",w:100,h:100,
+      p:"M25 25 A25 25 0 0 1 75 25 A25 25 0 0 1 75 75 A25 25 0 0 1 25 75 A25 25 0 0 1 25 25 Z"},dim:"rộng 10 cm"}
+  ];
+
+  /* ---------- Chuẩn hoá: đưa mỗi hình về khung bắt đầu từ (0,0) ---------- */
+  var cnt={};
+  SHAPES.forEach(function(s){
+    cnt[s.d]=(cnt[s.d]||0)+1;s.code=s.d+cnt[s.d];
+    var g=s.g;
+    if(g.t==="poly"){
+      var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      g.pts.forEach(function(p){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);});
+      g.pts=g.pts.map(function(p){return[p[0]-x0,p[1]-y0];});s.w=x1-x0;s.h=y1-y0;
+    }else if(g.t==="circle"){s.w=s.h=2*g.r;}
+    else if(g.t==="ellipse"){s.w=2*g.rx;s.h=2*g.ry;}
+    else {s.w=g.w;s.h=g.h;}
+  });
+
+  /* ---------- Trạng thái (lưu trên URL) ---------- */
+  var q=new URLSearchParams(location.search);
+  var st={
+    s:["fill","thick","thin"].indexOf(q.get("s"))>=0?q.get("s"):"fill",
+    d:q.get("d")!==null?(parseInt(q.get("d"),10)&127):127,
+    c:q.get("c")!=="0",
+    p:q.get("p")!=="0",
+    t:q.get("t")==="1"
+  };
+  function saveUrl(){
+    var p=new URLSearchParams();p.set("s",st.s);p.set("d",st.d);
+    if(!st.c)p.set("c","0");if(!st.p)p.set("p","0");if(st.t)p.set("t","1");
+    try{history.replaceState(null,"","?"+p.toString());}catch(e){}
+  }
+
+  /* ---------- Vẽ hình ---------- */
+  function f(n){return Math.round(n*1000)/1000;}
+  function geomEl(s,x,y,attr){
+    var g=s.g;
+    if(g.t==="poly")return '<polygon points="'+g.pts.map(function(p){return f(p[0]+x)+","+f(p[1]+y);}).join(" ")+'"'+attr+'/>';
+    if(g.t==="circle")return '<circle cx="'+f(x+g.r)+'" cy="'+f(y+g.r)+'" r="'+g.r+'"'+attr+'/>';
+    if(g.t==="ellipse")return '<ellipse cx="'+f(x+g.rx)+'" cy="'+f(y+g.ry)+'" rx="'+g.rx+'" ry="'+g.ry+'"'+attr+'/>';
+    return '<path transform="translate('+f(x)+' '+f(y)+')" d="'+g.p+'"'+attr+'/>';
+  }
+  var uid=0;
+  // Vẽ hình đúng kích thước; viền nằm hoàn toàn bên trong mép hình (để miếng gỗ khít đúng mép ngoài).
+  function shapeSvg(s,x,y,style){
+    if(style==="fill")return geomEl(s,x,y,' fill="#2f63c9"');
+    var id="cp"+(++uid),sw=style==="thick"?5:1.2;
+    return '<clipPath id="'+id+'">'+geomEl(s,x,y,'')+'</clipPath>'+
+      '<g clip-path="url(#'+id+')">'+geomEl(s,x,y,' fill="#fff" stroke="#2f63c9" stroke-width="'+sw+'" stroke-linejoin="miter" stroke-miterlimit="20"')+'</g>';
+  }
+
+  /* ---------- Bố cục trang ---------- */
+  var MM=1, CW=122, PH=122, SH=15;        // thẻ rộng 122 mm; vùng hình 122 mm; dải tên 15 mm
+  var LX=8, TOP=6;
+  var LOGO='<img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm">';
+  function scaleBar(){
+    return '<div class="scale"><svg width="8mm" height="102mm" viewBox="0 0 8 102">'+
+      '<line x1="4" y1="1" x2="4" y2="101" stroke="#1f2a2a" stroke-width="0.4"/>'+
+      [0,10,20,30,40,50,60,70,80,90,100].map(function(v){var w=v%50===0?3:1.6;return '<line x1="'+(4-w)+'" y1="'+(101-v)+'" x2="'+(4+w)+'" y2="'+(101-v)+'" stroke="#1f2a2a" stroke-width="0.35"/>';}).join("")+
+      '</svg><div class="tx">Thước kiểm tra: đoạn thẳng bên cạnh dài đúng <b>10 cm</b>. In ra mà không đủ 10 cm thì chỉnh tỉ lệ in về 100% rồi in lại.</div></div>';
+  }
+  function foot(r){return '<div class="foot"><span>Tiểu học TOMOE · '+TITLE+'</span><span>'+r+'</span></div>';}
+  function nameHtml(s){return '<b>'+s.en+'</b><span>('+s.vi+')</span>';}
+  function drawerOf(k){return DRAWERS.filter(function(d){return d.k===k;})[0];}
+
+  function cardHtml(s,top,withName){
+    var H=PH+(withName?SH:0);
+    var x=(CW-s.w)/2,y=(PH-s.h)/2;
+    var h='<div class="card" style="left:'+LX+'mm;top:'+top+'mm;width:'+CW+'mm;height:'+H+'mm">';
+    h+='<svg width="'+CW+'mm" height="'+PH+'mm" viewBox="0 0 '+CW+' '+PH+'">'+shapeSvg(s,x,y,st.s)+'</svg>';
+    if(withName)h+='<div class="strip">'+nameHtml(s)+'</div>';
+    h+='<span class="code" style="left:2mm;top:1.5mm">'+s.code+'</span>';
+    return h+'</div>';
+  }
+  function sideHtml(dr,kind,extra){
+    return '<div class="side">'+LOGO+'<div class="kk">'+dr.vi+'</div><div class="tt">'+kind+'</div>'+(extra||'')+scaleBar()+'</div>';
+  }
+
+  function render(){
+    uid=0;
+    var on=DRAWERS.map(function(d,i){return !!(st.d&(1<<i));});
+    var list=SHAPES.filter(function(s){return on[DRAWERS.map(function(d){return d.k;}).indexOf(s.d)];});
+    var html="",pages=[];
+    if(!list.length){html='<div class="empty">Cô hãy chọn ít nhất một ngăn ở phía trên.</div>';}
+    else if(st.t){pages=testPages(list);}
+    else{
+      (function(){
+        var L=list;
+        for(var i=0;i<L.length;i+=2){
+          var pair=L.slice(i,i+2);
+          var dr={vi:pair.map(function(s){return drawerOf(s.d).vi;}).filter(function(v,j,a){return a.indexOf(v)===j;}).join(" · ")};
+          if(st.c){
+            var h=sideHtml(dr,"Thẻ đầy đủ",'<div class="nt">Hình và tên. Dùng làm thẻ kiểm tra. Cắt theo đường nét đứt.</div>');
+            pair.forEach(function(s,j){h+=cardHtml(s,TOP+j*(PH+SH+4),true);});
+            pages.push(h);
+          }
+          if(st.p){
+            var labs='<div class="nt">Thẻ hình và nhãn tên rời. Trẻ đặt miếng gỗ lên thẻ hình, rồi tìm nhãn tên.</div>';
+            pair.forEach(function(s){labs+='<div class="lab">'+nameHtml(s)+'<span class="code" style="right:1.5mm;bottom:1mm">'+s.code+'</span></div>';});
+            var h2=sideHtml(dr,"Thẻ hình · Nhãn tên",labs);
+            pair.forEach(function(s,j){h2+=cardHtml(s,TOP+j*(PH+8),false);});
+            pages.push(h2);
+          }
+        }
+      })();
+      if(!pages.length)html='<div class="empty">Cô hãy chọn “Thẻ đầy đủ” hoặc “Thẻ hình + nhãn tên”.</div>';
+    }
+    pages.forEach(function(p,i){html+='<section class="page">'+p+foot('Trang '+(i+1)+'/'+pages.length)+'</section>';});
+    document.getElementById("sheets").innerHTML=html;
+    [].forEach.call(document.querySelectorAll("#sty button"),function(b){b.classList.toggle("on",b.dataset.v===st.s);});
+    [].forEach.call(document.querySelectorAll("#picks input"),function(c,i){c.checked=on[i];});
+    document.getElementById("cb-ctl").checked=st.c;document.getElementById("cb-pic").checked=st.p;
+    document.getElementById("cb-ctl").disabled=document.getElementById("cb-pic").disabled=st.t;
+    var tb=document.getElementById("test");tb.classList.toggle("on",st.t);tb.textContent=st.t?"✕ Thoát trang in thử":"📏 Trang in thử kích thước";
+    document.title=(st.t?"In thử kích thước – ":"")+TITLE+" – Tiểu học TOMOE";
+    saveUrl();
+  }
+
+  /* ---------- Trang in thử: mỗi số đo là một đoạn thẳng dài đúng bằng số đo ---------- */
+  function side(n){return Math.round(100*Math.sin(Math.PI/n)*10)/10;}
+  var MEAS={
+    P1:[["đường kính",100]],P2:[["cạnh",100]],P3:[["cạnh",100]],
+    T1:[["cạnh",100]],T2:[["cạnh góc vuông",90]],T3:[["đáy",80],["chiều cao",100]],T4:[["đáy",110],["chiều cao",35]],
+    T5:[["cạnh góc vuông ngắn",60],["cạnh góc vuông dài",100]],T6:[["đáy",100],["chiều cao",90]],T7:[["đáy",80],["chiều cao",50]],
+    R1:[["cạnh",100]],R2:[["chiều rộng",90]],R3:[["chiều rộng",80]],R4:[["chiều rộng",70]],R5:[["chiều rộng",60]],R6:[["chiều rộng",50]],
+    C1:[["đường kính",100]],C2:[["đường kính",90]],C3:[["đường kính",80]],C4:[["đường kính",70]],C5:[["đường kính",60]],C6:[["đường kính",50]],
+    G1:[["cạnh",side(5)]],G2:[["cạnh",side(6)]],G3:[["cạnh",side(7)]],G4:[["cạnh",side(8)]],G5:[["cạnh",side(9)]],G6:[["cạnh",side(10)]],
+    Q1:[["cạnh",70]],Q2:[["cạnh đáy",80],["cạnh bên",67.1]],Q3:[["đáy lớn",100],["đáy nhỏ",50],["chiều cao",70]],
+    Q4:[["đáy lớn",100],["đáy nhỏ",50],["cạnh vuông góc với đáy",70]],Q5:[["chiều cao (đường chéo dọc)",100],["chiều rộng (đường chéo ngang)",80]],
+    Q6:[["chiều rộng",100],["chiều cao",90]],
+    K1:[["chiều rộng",90]],K2:[["chiều dài",100],["chiều rộng",60]],K3:[["chiều cao",100],["chiều rộng",65]],K4:[["chiều rộng",100]]
+  };
+  function cm(v){return (Math.round(v*10)/100).toString().replace(".",",")+" cm";}
+  function segSvg(L){
+    return '<svg width="'+(L+2)+'mm" height="5mm" viewBox="0 0 '+(L+2)+' 5" style="position:absolute;left:0;top:4.6mm">'+
+      '<line x1="1" y1="2.5" x2="'+(L+1)+'" y2="2.5" stroke="#2f63c9" stroke-width="0.5"/>'+
+      '<line x1="1" y1="0" x2="1" y2="5" stroke="#1f2a2a" stroke-width="0.35"/><line x1="'+(L+1)+'" y1="0" x2="'+(L+1)+'" y2="5" stroke="#1f2a2a" stroke-width="0.35"/></svg>';
+  }
+  function testPages(list){
+    var rows=[],lastD=null;
+    list.forEach(function(s){
+      if(s.d!==lastD){rows.push({head:drawerOf(s.d).vi,h:8});lastD=s.d;}
+      (MEAS[s.code]||[]).forEach(function(m,k){rows.push({s:s,m:m,first:k===0,h:11});});
+    });
+    var pages=[],cur=[],y=0,Y0=43,YMAX=281-Y0;
+    rows.forEach(function(r){
+      if(y+r.h>YMAX||(r.head&&y+r.h+11>YMAX)){pages.push(cur);cur=[];y=0;}
+      cur.push({r:r,y:y});y+=r.h;
+    });
+    if(cur.length)pages.push(cur);
+    return pages.map(function(items,pi){
+      var h='<div class="tpage">'+LOGO+'<div class="kicker">Dành cho giáo viên · In thử</div><div class="title">Kiểm tra kích thước miếng ghép</div>'+
+        '<div class="instr">Mỗi đoạn thẳng màu xanh dài <b>đúng bằng</b> số đo của miếng gỗ. Đặt miếng gỗ lên, mép trùng vạch bên trái: mép kia phải trùng vạch bên phải. Miếng nào lệch, cô ghi số đo thật vào chỗ chấm để chỉnh lại thẻ.</div></div>';
+      items.forEach(function(it){
+        var r=it.r,top=Y0+it.y;
+        if(r.head){h+='<div style="position:absolute;left:10mm;right:10mm;top:'+(top+1.5)+'mm;font-size:3.6mm;font-weight:700;color:#2f7d8a;border-bottom:.3mm solid #cfdcd6;padding-bottom:.6mm">'+r.head+'</div>';return;}
+        var s=r.s;
+        h+='<div style="position:absolute;left:10mm;top:'+top+'mm;width:52mm;height:11mm;font-size:3.2mm;line-height:1.35;border-bottom:.2mm solid #e3ebe8">'+
+          (r.first?'<b>'+s.code+' · '+s.vi+'</b>':'')+'<div style="color:#5b6b6a;font-size:2.8mm;position:absolute;top:5.6mm">Đo thật: ………… cm</div></div>';
+        h+='<div style="position:absolute;left:64mm;top:'+top+'mm;width:136mm;height:11mm;border-bottom:.2mm solid #e3ebe8">'+
+          '<div style="font-size:2.9mm;color:#3b4a49;padding-top:.6mm">'+r.m[0]+' · <b>'+cm(r.m[1])+'</b></div>'+segSvg(r.m[1])+'</div>';
+      });
+      return h;
+    });
+  }
+
+  /* ---------- Điều khiển ---------- */
+  var pk=document.getElementById("picks");
+  pk.innerHTML='<span style="color:#5b6b6a">Chọn ngăn:</span>'+DRAWERS.map(function(d,i){
+    var n=SHAPES.filter(function(s){return s.d===d.k;}).length;
+    return '<label><input type="checkbox" data-i="'+i+'"> '+d.vi+' ('+n+')</label>';}).join("");
+  [].forEach.call(pk.querySelectorAll("input"),function(c){c.onchange=function(){var b=1<<(+c.dataset.i);st.d=c.checked?(st.d|b):(st.d&~b);render();};});
+  [].forEach.call(document.querySelectorAll("#sty button"),function(b){b.onclick=function(){st.s=b.dataset.v;render();};});
+  document.getElementById("cb-ctl").onchange=function(){st.c=this.checked;render();};
+  document.getElementById("cb-pic").onchange=function(){st.p=this.checked;render();};
+  document.getElementById("test").onclick=function(){st.t=!st.t;render();window.scrollTo(0,0);};
+  window.__shapes=SHAPES;
+  render();
+})();
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

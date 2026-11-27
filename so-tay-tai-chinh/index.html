@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay tài chính cá nhân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Quicksand:wght@500;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#356854; --mint:#5CB29D; --red:#9E0000; --zebra:#F6F8F9;
+  --ink:#1d2623; --muted:#5f6b66; --line:#cfd8d4; --ui-bg:#eef3f1;
+  --head:"Quicksand","Nunito","Segoe UI",sans-serif;
+  --body:"Roboto","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--ui-bg)}
+
+/* ---------- giao diện chọn (chỉ trên màn hình) ---------- */
+.app{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+.panel{background:#fff;border-right:1px solid var(--line);padding:22px 22px 40px;position:sticky;top:0;height:100vh;overflow:auto}
+.panel h1{font-family:var(--head);font-weight:700;color:var(--green);font-size:22px;line-height:1.25;margin:0 0 6px}
+.panel .lead{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0 0 18px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,.lbl{font-weight:500;font-size:13.5px;margin:0 0 7px;display:block;padding:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:60px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:8px 6px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;cursor:pointer;line-height:1.3}
+.seg input:checked+span{border-color:var(--green);background:#e3efe9;color:var(--green);font-weight:500}
+.seg input:focus-visible+span{outline:2px solid var(--mint);outline-offset:2px}
+.field{margin:0 0 14px}
+.field input[type=text],.field textarea,.field select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--mint);border-color:var(--mint)}
+.hint{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;font:inherit;font-weight:500;font-size:15px;padding:11px;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer;margin-top:6px}
+.btn:hover{background:#2b5646}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.howto{margin-top:18px;background:#f7faf9;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55}
+.howto b{color:var(--green)}
+.howto ol{margin:6px 0 0;padding-left:18px}
+.howto li{margin:2px 0}
+.summary{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+
+.preview{padding:26px 26px 60px;overflow:auto}
+.sheet-wrap{margin:0 auto 26px;width:fit-content}
+.sheet-cap{font-size:13px;color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+.sheet-cap b{color:var(--ink);font-weight:500}
+.paper-blue .sheet{background:#dcebf7}
+
+/* ---------- tờ in ---------- */
+.sheet{width:297mm;height:210mm;background:#fff;display:flex;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px rgba(30,50,40,.12),0 6px 18px rgba(30,50,40,.08);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inner::before,.inner::after{content:"";position:absolute;left:50%;width:0;height:5mm;border-left:.3mm solid #b9c4bf}
+.inner::before{top:0}.inner::after{bottom:0}
+.pg{width:148.5mm;height:210mm;padding:12mm 12mm 11mm;display:flex;flex-direction:column;position:relative}
+.pg .no{position:absolute;bottom:4mm;font-size:8pt;color:#9aa6a1}
+.pg.left .no{left:12mm}.pg.right .no{right:12mm}
+
+h2.t{font-family:var(--head);font-weight:700;font-size:20pt;line-height:1.15;margin:0 0 3mm;color:var(--mint);text-transform:uppercase}
+h2.t.red{color:var(--red)}
+.sub{font-style:italic;font-size:9.5pt;margin:0 0 3mm;color:#333}
+
+/* bìa */
+.cover{align-items:center;text-align:center;justify-content:flex-start;padding-top:16mm}
+.cover img{width:52mm;height:auto}
+.cover .title{font-family:var(--head);font-weight:700;font-size:23pt;color:var(--mint);margin:18mm 0 4mm;line-height:1.2;text-transform:uppercase}
+.cover .proj{font-family:var(--head);font-weight:700;color:var(--mint);font-size:12pt;margin:0;text-transform:uppercase}
+.cover .projname{font-family:var(--head);font-weight:700;font-size:17pt;color:var(--green);margin:3mm 0 0;min-height:9mm;width:100%}
+.cover .projline{display:block;border-bottom:.35mm dotted #333;width:100%;height:9mm}
+.cover .who{margin-top:auto;margin-bottom:24mm;width:92mm;text-align:left;font-size:11pt}
+.cover .who p{display:flex;align-items:flex-end;gap:2mm;margin:0 0 6mm}
+.cover .who b{white-space:nowrap}
+.cover .who span{flex:1;border-bottom:.35mm dotted #333;min-height:6mm;font-family:var(--head);font-weight:700;font-size:13pt;color:var(--green);padding-left:1mm;line-height:1.1}
+.quote{justify-content:center;padding:0 16mm}
+.quote blockquote{margin:0;font-family:var(--head);font-weight:700;font-style:italic;color:var(--mint);font-size:16pt;line-height:1.6}
+.quote p{margin:5mm 0 0;font-style:italic;font-size:10pt}
+.quote .sign{font-style:normal;color:var(--mint);font-weight:700;font-family:var(--head)}
+
+/* nguyên tắc vàng */
+.rules h3{font-size:10.5pt;margin:8mm 0 2mm;font-weight:700}
+.rules ul{margin:0;padding-left:6mm;font-size:10pt;line-height:1.75}
+.rules .signline{margin-top:auto;margin-bottom:14mm;font-size:10.5pt;font-weight:700;display:flex;gap:2mm;align-items:flex-end}
+.rules .signline span{width:52mm;border-bottom:.35mm solid #333;height:6mm}
+
+/* cây */
+.tree .art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:1mm 0 3mm}
+.tree .art{flex:1 1 0}
+.tree .art img,.tree .art svg{width:100%;height:100%;object-fit:contain;display:block}
+.stats h4{font-family:var(--head);color:var(--mint);font-size:10.5pt;text-decoration:underline;text-underline-offset:1mm;margin:0 0 2.5mm;text-transform:uppercase}
+.stats p{display:flex;gap:2mm;margin:0 0 3mm;font-weight:700;font-size:10.5pt;align-items:flex-end}
+.stats p span{flex:1;border-bottom:.35mm dotted #333;height:5mm}
+
+/* nhật ký */
+.log table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt;flex:1}
+.log th{background:var(--green);color:#fff;font-weight:500;text-align:left;padding:1.2mm 1.5mm;line-height:1.2;border:.25mm solid var(--green);vertical-align:middle;height:10mm}
+.log.chi th{background:var(--red);border-color:var(--red)}
+.log td{border:.25mm solid #b8c2be;height:9.5mm}
+.log tr:nth-child(even) td{background:var(--zebra)}
+.log col.c1{width:12%}.log col.c2{width:45%}.log col.c3{width:22%}.log col.c4{width:21%}
+.inner{position:absolute;inset:0;display:flex;transform:translate(var(--dx,0mm),var(--dy,0mm))}
+.nudge{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;font-size:13px}
+.nudge input{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px}
+.nudge input:focus{outline:2px solid var(--mint);border-color:var(--mint)}
+.nudge .h{color:var(--muted);font-size:12px}
+.reset{background:none;border:0;color:var(--green);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0;margin-top:6px}
+/* trang thử */
+.test{position:absolute;inset:0}
+.test .frame{position:absolute;inset:10mm;border:.4mm solid #000}
+.test .cx{position:absolute;left:50%;top:10mm;bottom:10mm;border-left:.3mm dashed #000}
+.test .cy{position:absolute;top:50%;left:10mm;right:10mm;border-top:.3mm dashed #000}
+.test .msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:5mm 7mm;text-align:center;font-size:11pt;line-height:1.5;width:150mm}
+.test .msg .big{font-family:var(--head);font-size:22pt;display:block;color:var(--green);font-weight:700}
+.test .ar{position:absolute;top:14mm;left:50%;transform:translateX(-50%);font-size:10pt;font-weight:700}
+.log .head{display:flex;align-items:baseline;justify-content:space-between}
+
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fff}
+  .panel,.sheet-cap{display:none!important}
+  .app{display:block}
+  .preview{padding:0;overflow:visible}
+  .sheet-wrap{margin:0;zoom:1!important}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always;background:#fff!important}
+  .pg .no{display:none}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .panel{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="panel" aria-label="Tùy chọn in">
+  <h1>Sổ tay tài chính cá nhân</h1>
+  <p class="lead">Sổ A5 cho dự án kiếm tiền của lớp. Mỗi tờ A4 ngang in 2 mặt, gập đôi thành 4 trang.</p>
+
+  <fieldset>
+    <legend>Mẫu sổ</legend>
+    <div class="seg">
+      <label><input type="radio" name="mau" value="nam" checked><span>Cây nấm<br><small>“Tớ”, kiếm tiền</small></span></label>
+      <label><input type="radio" name="mau" value="thong"><span>Cây thông<br><small>“Con”, thu tiền</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Phần in</legend>
+    <div class="seg">
+      <label><input type="radio" name="phan" value="bia"><span>Bìa</span></label>
+      <label><input type="radio" name="phan" value="ruot"><span>Ruột</span></label>
+      <label><input type="radio" name="phan" value="ca" checked><span>Cả hai</span></label>
+      <label><input type="radio" name="phan" value="thu"><span>Trang thử</span></label>
+    </div>
+    <p class="hint">Bìa in lên giấy bìa xanh. Ruột in giấy trắng, gập đôi, ghim giữa.</p>
+  </fieldset>
+
+  <div class="field">
+    <label class="lbl" for="duan">Tên dự án</label>
+    <input type="text" id="duan" placeholder="Để trống: in dòng kẻ để bé tự viết">
+  </div>
+  <div class="field">
+    <label class="lbl" for="lop">Lớp</label>
+    <input type="text" id="lop" placeholder="Để trống: in dòng kẻ">
+  </div>
+  <div class="field">
+    <label class="lbl" for="ten">Tên các bé (mỗi dòng một bé)</label>
+    <textarea id="ten" placeholder="Để trống: in 1 bìa có dòng kẻ"></textarea>
+    <p class="hint">Mỗi bé ra một tờ bìa có sẵn tên.</p>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label class="lbl" for="to">Số tờ ruột</label>
+      <select id="to"></select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="chi">Trang chi tiền</label>
+      <select id="chi"></select>
+    </div>
+  </div>
+
+  <div class="field" id="mocBox">
+    <label class="lbl" for="moc">Các mốc trên cây</label>
+    <input type="text" id="moc" value="0, 50.000, 100.000, 150.000, 200.000, 250.000, 300.000, 350.000">
+    <p class="hint">Cách nhau bằng dấu phẩy, từ thấp đến cao (2–10 mốc). Cây nấm: mỗi mốc một cây nấm. Cây thông: mốc đầu ở thân cây, mỗi mốc sau là một tầng lá.</p>
+  </div>
+
+  <fieldset>
+    <legend>Dịch trang khi in (mm)</legend>
+    <div class="nudge">
+      <span></span><span class="h">Sang phải (+)</span><span class="h">Xuống dưới (+)</span>
+      <span>Mặt 1</span><input type="number" id="dx1" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 1 dịch sang phải"><input type="number" id="dy1" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 1 dịch xuống dưới">
+      <span>Mặt 2</span><input type="number" id="dx2" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 2 dịch sang phải"><input type="number" id="dy2" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 2 dịch xuống dưới">
+    </div>
+    <p class="hint">Số âm là dịch sang trái / lên trên. Không biết lệch bao nhiêu thì in <b>Trang thử</b> trước. Máy này tự nhớ số đã nhập.</p>
+    <button class="reset" id="reset" type="button">Đặt lại về 0</button>
+  </fieldset>
+
+  <button class="btn" id="print" type="button">In</button>
+  <p class="summary" id="summary"></p>
+
+  <div class="howto">
+    <b>Cài đặt khi in (Chrome / Edge)</b>
+    <ol>
+      <li>Khổ giấy <b>A4</b>, hướng <b>Ngang</b>. Nếu máy in đang để <b>Letter</b>, trang sẽ bị lệch và thu nhỏ: chọn A4 cả trong mục <i>Cài đặt máy in</i>.</li>
+      <li>Lề: <b>Không</b>. Tỷ lệ: <b>Mặc định</b> (100%).</li>
+      <li>Hai mặt: <b>Lật theo cạnh ngắn</b>.</li>
+      <li>Bật <b>Đồ họa nền</b> để in màu đầu bảng.</li>
+      <li>Ruột: số bản = số bé.</li>
+    </ol>
+  </div>
+</aside>
+
+<main class="preview" id="preview" aria-label="Xem trước"></main>
+</div>
+
+<script>
+(function(){
+const LOGO="data:image/png;base64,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";
+
+const MAU={
+  nam:{title:"Sổ tay tài chính cá nhân",tree:"nam",treeTitle:"Cây nấm trưởng thành",xung:"Tớ",thu:"Nhật ký kiếm tiền",
+    rules:[["Lời hứa của Nhà khoa học nhí:",["Con chỉ nhận tiền từ sức lao động thực sự của chính mình.","Con không nhận tiền từ những việc là trách nhiệm cá nhân (như quét nhà, lau nhà, tự dọn đồ chơi...).","Con trung thực trong việc ghi chép và trân trọng số tiền mình kiếm được."]],
+           ["Cam kết của con:",["Làm việc nghiêm túc, tỉ mỉ và có trách nhiệm.","Hoàn thành đúng thời gian đã thỏa thuận.","Luôn giữ thái độ lễ phép và tôn trọng khách hàng."]]]},
+  thong:{title:"Sổ tay nhật ký tài chính",tree:"thong",treeTitle:"Cây thông",xung:"Con",thu:"Nhật ký thu tiền",
+    rules:[["Cam kết của con:",["Con chỉ nhận tiền từ sức lao động thực sự của chính mình.","Con không nhận tiền từ những việc là trách nhiệm cá nhân (như quét nhà, lau nhà, tự dọn đồ chơi...).","Con trung thực trong việc ghi chép và trân trọng số tiền mình kiếm được.","Làm việc nghiêm túc, tỉ mỉ và có trách nhiệm.","Hoàn thành đúng thời gian đã thỏa thuận.","Luôn giữ thái độ lễ phép và tôn trọng khách hàng."]]]}
+};
+const ROWS=16;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+
+/* ---- ô chọn số tờ / trang chi ---- */
+const toSel=$("#to"),chiSel=$("#chi");
+for(let s=1;s<=5;s++){const o=document.createElement("option");o.value=s;o.textContent=`${s} tờ (${4*s} trang)`;toSel.appendChild(o)}
+function fillChi(keep){
+  const j=4*(+toSel.value)-2, max=Math.floor(j/2);
+  chiSel.innerHTML="";
+  for(let c=0;c<=max;c++){const o=document.createElement("option");o.value=c;o.textContent=`${c} / ${j} trang`;chiSel.appendChild(o)}
+  chiSel.value=Math.min(keep??2,max);
+}
+
+/* ---- đọc / ghi tùy chọn trên đường dẫn ---- */
+function readURL(){
+  const q=new URLSearchParams(location.search);
+  if(q.get("mau")in MAU)document.querySelector(`input[name=mau][value=${q.get("mau")}]`).checked=true;
+  if(["bia","ruot","ca","thu"].includes(q.get("in")))document.querySelector(`input[name=phan][value=${q.get("in")}]`).checked=true;
+  if(q.has("duan"))$("#duan").value=q.get("duan");
+  if(q.has("lop"))$("#lop").value=q.get("lop");
+  if(q.has("ten"))$("#ten").value=q.get("ten").split("|").join("\n");
+  if(q.has("moc"))$("#moc").value=q.get("moc");
+  const t=+q.get("to");toSel.value=(t>=1&&t<=5)?t:2;
+  fillChi(q.has("chi")?+q.get("chi"):2);
+}
+function writeURL(){
+  const q=new URLSearchParams();
+  q.set("mau",val("mau"));q.set("in",val("phan"));
+  if($("#duan").value.trim())q.set("duan",$("#duan").value.trim());
+  if($("#lop").value.trim())q.set("lop",$("#lop").value.trim());
+  const names=getNames();if(names.length)q.set("ten",names.join("|"));
+  q.set("to",toSel.value);q.set("chi",chiSel.value);
+  q.set("moc",$("#moc").value);
+  try{history.replaceState(null,"","?"+q.toString())}catch(e){}
+}
+const getNames=()=>$("#ten").value.split("\n").map(s=>s.trim()).filter(Boolean);
+
+/* ---- hình cây nấm (vẽ bằng SVG, mốc thay đổi được) ---- */
+function mushroomSVG(ms){
+  const k=ms.length, W=420, rows=[];
+  for(let i=0;i<k;i+=3)rows.push([...Array(Math.min(3,k-i)).keys()].map(x=>x+i));
+  const R=i=>k===1?44:24+38*i/(k-1);
+  const heights=rows.map(r=>1.65*Math.max(...r.map(R))+44);
+  const H=Math.round(heights.reduce((a,b)=>a+b,0)+18);
+  const X={1:[210],2:[120,300],3:[72,210,348]};
+  let y=H, pts=[], g="";
+  rows.forEach((row,ri)=>{
+    const ground=y-34, xs=X[row.length].slice();
+    if(ri%2)xs.reverse();
+    row.forEach((i,j)=>{
+      const r=R(i), cx=xs[j], h=.8*r, cy=ground-h;
+      const sw=.3*r, bw=.38*r;
+      g+=`<path d="M${cx-r*.7},${ground} q${r*.35},-${r*.18} ${r*.7},0 q${r*.35},-${r*.18} ${r*.7},0" class="gr"/>`;
+      g+=`<path d="M${cx-sw},${cy+r*.12} L${cx-bw},${ground-2} Q${cx},${ground+4} ${cx+bw},${ground-2} L${cx+sw},${cy+r*.12} Z" class="st"/>`;
+      g+=`<path d="M${cx-r},${cy} A${r},${r*.88} 0 0 1 ${cx+r},${cy} Q${cx},${cy+r*.32} ${cx-r},${cy} Z" class="cap"/>`;
+      [[-.5,-.32,.17],[.05,-.62,.14],[.52,-.28,.19],[-.12,-.2,.1]].forEach(([a,b,c])=>g+=`<circle cx="${cx+a*r}" cy="${cy+b*r}" r="${c*r}" class="sp"/>`);
+      const lab=ms[i], tw=Math.max(34,lab.length*9.6+18);
+      g+=`<rect x="${cx-tw/2}" y="${ground+6}" width="${tw}" height="24" rx="12" class="pill"/><text x="${cx}" y="${ground+23}" class="lb">${esc(lab)}</text>`;
+      if(i===0)g+=`<text x="${cx}" y="${ground+46}" class="st0">Bắt đầu</text>`;
+      pts.push([cx,ground+18]);
+    });
+    y-=heights[ri];
+  });
+  // đường đi giữa các mốc
+  let path="";for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,d]=pts[i];path+=`<path d="M${a},${b} C${a},${(b+d)/2} ${c},${(b+d)/2} ${c},${d}" class="trail"/>`}
+  return `<svg viewBox="0 -6 ${W} ${H+30}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cây nấm với các mốc tiền để tô màu">
+  <style>.cap,.st,.pill{fill:#fff;stroke:#222;stroke-width:2.6;stroke-linejoin:round}.sp{fill:#fff;stroke:#222;stroke-width:2}.gr{fill:none;stroke:#222;stroke-width:2;stroke-linecap:round}.trail{fill:none;stroke:#999;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round}.lb{font:700 15px Quicksand,Nunito,sans-serif;text-anchor:middle;fill:#222}.st0{font:italic 500 13px Roboto,sans-serif;text-anchor:middle;fill:#444}</style>
+  ${path}${g}</svg>`;
+}
+
+/* ---- hình cây thông (vẽ bằng SVG, theo mẫu của Claude Design): mốc đầu ở thân cây, mỗi mốc sau một tầng lá ---- */
+function pineSVG(ms){
+  const n=ms.length-1, r=n-1, W=620, cx=310;          // r = số tầng thường, không kể tầng ngọn
+  const S=n<=4?64+(5-n)*14:64;                        // khoảng cách giữa hai tầng; ít mốc thì tầng cao hơn
+  const apex=70, capTip=apex+82, capW=112;
+  const tipY=j=>capTip+S-6+j*S;
+  const Ws=r>=3?[...Array(r-1)].map((_,j)=>150+112*j/(r-2)):r===2?[170]:[];
+  if(r>=1)Ws.push(r>=3?Math.max(150,Ws[r-2]-40):r===2?220:200);   // tầng dưới cùng hẹp lại để chừa chỗ cho hộp quà
+  const G=(r>0?tipY(r-1):capTip)+82, H=G+48;
+  const f=v=>Math.round(v*10)/10;
+
+  // mép dưới gợn sóng, võng xuống ở giữa, đi từ đầu cành phải sang đầu cành trái
+  const scallops=(w,yb)=>{const m=Math.max(5,Math.round(2*w/50)), st=2*w/m;let d="", px=cx+w, py=yb;
+    for(let j=1;j<=m;j++){const x=cx+w-j*st, k=(x-cx)/w, y=j===m?yb:yb+26-20*k*k;
+      d+=` Q${f((px+x)/2)},${f(Math.max(py,y)+16)} ${f(x)},${f(y)}`;px=x;py=y}return d};
+  const tier=(tw,yt,w,yb)=>`<path d="M${f(cx-tw)},${yt} L${f(cx+tw)},${yt} C${f(cx+tw+(w-tw)*.35)},${f(yt+(yb-yt)*.57)} ${f(cx+w-20)},${yb+4} ${f(cx+w)},${yb}${scallops(w,yb)} C${f(cx-w+20)},${yb+4} ${f(cx-tw-(w-tw)*.35)},${f(yt+(yb-yt)*.57)} ${f(cx-tw)},${yt} Z"/>`;
+  const cap=`<path d="M${cx},${apex} C${cx+20},${apex} ${cx+40},${apex+40} ${cx+60},${apex+60} C${cx+80},${apex+80} ${cx+97},${capTip} ${cx+capW},${capTip}${scallops(capW,capTip)} C${cx-97},${capTip} ${cx-80},${apex+80} ${cx-60},${apex+60} C${cx-40},${apex+40} ${cx-20},${apex} ${cx},${apex} Z"/>`;
+  const star=(x,y,R)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?R*.45:R;p.push(f(x+d*Math.cos(a))+","+f(y+d*Math.sin(a)))}return `<polygon points="${p.join(" ")}"/>`};
+
+  // nửa bề ngang của tán ở độ cao y, để sao và chấm trang trí không chạm cây
+  const hwAt=y=>{let hw=y>=apex&&y<=capTip+30?Math.min(capW,capW*(y-apex)/(capTip-apex)):0;
+    for(let j=0;j<r;j++){const yb=tipY(j), yt=yb-S-36, w=Ws[j];if(y>=yt&&y<=yb+30)hw=Math.max(hw,y>yb-30?w:w*.5+w*.5*(y-yt)/(yb-yt))}return hw};
+
+  let g="";
+  // sao và chấm hai bên (vị trí theo mẫu, co giãn theo chiều cao cây)
+  const sy=y=>apex+(y-70)*(G-70-apex)/(622-140), placed=[];
+  [[500,121,"s",25],[68,178,"s",23],[132,118,"c",11],[546,210,"c",11],[560,309,"s",21],[38,292,"c",11],[40,387,"s",21],[580,398,"c",11]].forEach(([x,y0,kind,R])=>{
+    const y=sy(y0);if(y>G-130)return;
+    if(Math.abs(x-cx)-R<hwAt(y)+10)return;
+    if(placed.some(([px,py,pr])=>Math.hypot(px-x,py-y)<pr+R+40))return;   // ít mốc thì cây thấp: bỏ bớt cho khỏi dồn cục
+    placed.push([x,y,R]);
+    g+=kind==="c"?`<circle cx="${x}" cy="${f(y)}" r="${R}"/>`:star(x,y,R);
+  });
+  // thân cây
+  g+=`<path d="M${cx-48},${G-74} L${cx+48},${G-74} L${cx+56},${G} Q${cx},${G+10} ${cx-56},${G} Z"/>`;
+  if(ms[0].length<=2)g+=`<path d="M${cx-28},${G-50} L${cx-30},${G-2} M${cx+28},${G-50} L${cx+30},${G-2}" fill="none" stroke-width="4"/>`;
+  // các tầng lá từ dưới lên, tầng trên đè tầng dưới; tầng ngọn sau cùng
+  for(let j=r-1;j>=0;j--){const yb=tipY(j), w=Ws[j];g+=tier(j===0?45:w*.5,yb-S-36,w,yb)}
+  g+=cap;
+  // ngôi sao trên ngọn và tia sáng
+  g+=star(cx,apex-24,42).replace("/>",` stroke-width="6"/>`);
+  g+=`<path d="M${cx-66},${apex-48} L${cx-50},${apex-36} M${cx-78},${apex-18} L${cx-56},${apex-16} M${cx+66},${apex-48} L${cx+50},${apex-36} M${cx+78},${apex-18} L${cx+56},${apex-16}" fill="none" stroke-width="7"/>`;
+  // mặt đất, cỏ, hộp quà
+  g+=`<path d="M6,${G+2} Q160,${G-10} 310,${G} Q460,${G+10} 614,${G-2}" fill="none"/>`;
+  g+=`<path d="M142,${G-4} Q140,${G-28} 128,${G-38} M152,${G-6} Q156,${G-32} 170,${G-42} M160,${G-4} Q170,${G-22} 186,${G-24} M134,${G-4} Q120,${G-16} 108,${G-16}" fill="none" stroke-width="4"/>`;
+  g+=`<path d="M462,${G-2} Q462,${G-28} 476,${G-38} M452,${G-2} Q446,${G-26} 432,${G-34} M472,${G-2} Q484,${G-20} 500,${G-20} M444,${G-2} Q432,${G-14} 420,${G-14}" fill="none" stroke-width="4"/>`;
+  const gift=x=>`<rect x="${x}" y="${G-66}" width="100" height="66" rx="3"/><rect x="${x-6}" y="${G-84}" width="112" height="22" rx="3"/>`+
+    `<path d="M${x+40},${G-84} L${x+40},${G} M${x+60},${G-84} L${x+60},${G}" fill="none" stroke-width="4"/>`+
+    `<path d="M${x+50},${G-84} C${x+30},${G-110} ${x+8},${G-104} ${x+18},${G-90} C${x+24},${G-82} ${x+40},${G-82} ${x+50},${G-84} C${x+60},${G-82} ${x+76},${G-82} ${x+82},${G-90} C${x+92},${G-104} ${x+70},${G-110} ${x+50},${G-84} Z"/>`;
+  g+=gift(10)+gift(510);
+  g+=`<path d="M196,${G+28} Q232,${G+28} 250,${G+8} M238,${G+10} L251,${G+7} L250,${G+20}" fill="none" stroke-width="3.5"/>`;
+
+  // chữ trắng viền đen để tô màu: mốc đầu ở thân cây, mỗi tầng một mốc
+  const lab=(t,y,half,max)=>{const fs=Math.min(max,(2*half-10)/(Math.max(1,t.length)*.56));
+    return `<text x="${cx}" y="${f(y)}" font-size="${f(fs)}">${esc(t)}</text>`};
+  let txt=lab(ms[0],G-24,44,44);
+  for(let j=0;j<r;j++)txt+=lab(ms[r-j],tipY(j)+5,Ws[j]*.8,40);
+  txt+=lab(ms[n],capTip-12,capW*.74,38);
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cây thông với các mốc tiền để tô màu">
+  <g fill="#fff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${g}</g>
+  <g fill="#fff" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round" paint-order="stroke" font-family="'Baloo 2',Quicksand,system-ui,sans-serif" font-weight="800" text-anchor="middle" dominant-baseline="central">${txt}</g>
+  <text x="140" y="${G+30}" fill="#1a1a1a" font-family="'Baloo 2',Quicksand,system-ui,sans-serif" font-weight="700" font-size="22" text-anchor="middle" dominant-baseline="central">Bắt đầu</text>
+</svg>`;
+}
+
+/* ---- từng trang A5 ---- */
+const P={
+  blank:()=>`<div class="pg"></div>`,
+  front:(m,name)=>{
+    const duan=$("#duan").value.trim(), lop=$("#lop").value.trim();
+    return `<div class="pg cover"><img src="${LOGO}" alt="Tomoe Montessori Elementary">
+    <div class="title">${esc(m.title)}</div><p class="proj">Dự án:</p>
+    <div class="projname">${duan?esc(duan):'<span class="projline"></span>'}</div>
+    <div class="who"><p><b>Chủ nhân:</b><span>${esc(name||"")}</span></p><p><b>Lớp:</b><span>${esc(lop)}</span></p></div></div>`},
+  quote:()=>`<div class="pg quote"><blockquote>“Mỗi giọt mồ hôi là một bài học, mỗi đồng tiền con tự tay làm ra là một niềm kiêu hãnh.”</blockquote>
+    <p>Chúc các con có một hành trình đầy tự hào!</p><p class="sign">– Tomoe Montessori Elementary –</p></div>`,
+  rules:m=>`<div class="pg rules"><h2 class="t">Nguyên tắc vàng</h2>${m.rules.map(([h,l])=>`<h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}
+    <div class="signline">Ký tên xác nhận:<span></span></div></div>`,
+  tree:m=>{
+    let ms=$("#moc").value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).slice(0,10);if(ms.length<2)ms=["0","50.000","100.000"];
+    const art=m.tree==="thong"?pineSVG(ms):mushroomSVG(ms);
+    return `<div class="pg tree"><h2 class="t">${esc(m.treeTitle)}</h2><p class="sub">(Trang này con sẽ tô màu vào các mốc tiền tương ứng)</p>
+    <div class="art">${art}</div>
+    <div class="stats"><h4>Thống kê số tiền thu được</h4><p>THU =<span></span></p><p>CHI =<span></span></p><p>CÒN LẠI =<span></span></p></div></div>`},
+  log:(m,kind)=>{
+    const chi=kind==="chi";
+    const head=chi?["Ngày",`${m.xung} đã mua gì?`,"Khoản CHI (–)","Người xác nhận (Ký tên)"]:["Ngày",`${m.xung} đã làm gì?`,"Khoản THU (+) (Nhận vào)","Người xác nhận (Ký tên)"];
+    return `<div class="pg log ${kind}"><h2 class="t ${chi?"red":""}">${chi?"Nhật ký chi tiền":esc(m.thu)}</h2>
+    <table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+    <tbody>${"<tr><td></td><td></td><td></td><td></td></tr>".repeat(ROWS)}</tbody></table></div>`}
+};
+
+/* ---- xếp trang ---- */
+function innerPages(m){
+  const s=+toSel.value, j=4*s-2, c=+chiSel.value, logs=[];
+  for(let i=0;i<c;i++)logs.push("thu","chi");
+  while(logs.length<j)logs.push("thu");
+  // trang 1: nguyên tắc vàng · trang 2..n-1: nhật ký (mỗi trải trang 1 thu | 1 chi) · trang cuối: cây tô màu
+  return [()=>P.rules(m),...logs.map(k=>()=>P.log(m,k)),()=>P.tree(m)];
+}
+function sheet(l,r,cap,blue,nl,nr,side){
+  const no=(n,side)=>n?`<span class="no">${n}</span>`:"";
+  const L=l.replace('class="pg','class="pg left'), R=r.replace('class="pg','class="pg right');
+  return `<div class="sheet-wrap ${blue?"paper-blue":""}"><div class="sheet-cap">${cap}</div><div class="sheet s${side}"><div class="inner">${L.replace(/<\/div>$/,no(nl)+"</div>")}${R.replace(/<\/div>$/,no(nr)+"</div>")}</div></div></div>`;
+}
+function render(){
+  const m=MAU[val("mau")], part=val("phan");
+  let out="", sheets=0, sides=0;
+  if(part==="thu"){
+    const tp=s=>`<div class="test"><div class="frame"></div><div class="cx"></div><div class="cy"></div><div class="ar">▲ cạnh trên</div>
+      <div class="msg"><span class="big">Mặt ${s}</span>Khung đen phải cách mép giấy đúng <b>10 mm</b> ở cả 4 cạnh.<br>Đo từ mép giấy tới khung: trái (T), phải (P), trên (Tr), dưới (D).<br>Ô “Sang phải”: nhập <b>(P − T) ÷ 2</b>.<br>Ô “Xuống dưới”: nhập <b>(D − Tr) ÷ 2</b>.<br><small>Ví dụ trái 13, phải 7 → nhập −3.</small></div></div>`;
+    [1,2].forEach(s=>out+=`<div class="sheet-wrap"><div class="sheet-cap"><b>Trang thử – mặt ${s}</b><span>in 2 mặt, lật cạnh ngắn</span></div><div class="sheet s${s}"><div class="inner">${tp(s)}</div></div></div>`);
+    sides=2;
+  }
+  if(part==="bia"||part==="ca"){
+    const names=getNames(), list=names.length?names:[""];
+    list.forEach(n=>{
+      const who=n?` · ${esc(n)}`:"";
+      out+=sheet(P.blank(),P.front(m,n),`<b>Bìa${who} – mặt 1</b><span>bìa sau | bìa trước</span>`,true,0,0,1);
+      out+=sheet(P.blank(),P.quote(),`<b>Bìa${who} – mặt 2</b><span>trong bìa trước | trong bìa sau</span>`,true,0,0,2);
+      sheets++;sides+=2;
+    });
+  }
+  if(part==="ruot"||part==="ca"){
+    const pages=innerPages(m), n=pages.length, S=n/4;
+    for(let k=0;k<S;k++){
+      const a=n-2*k, b=2*k+1, c=2*k+2, d=n-2*k-1;
+      out+=sheet(pages[a-1](),pages[b-1](),`<b>Ruột tờ ${k+1} – mặt 1</b><span>trang ${a} | trang ${b}</span>`,false,a,b,1);
+      out+=sheet(pages[c-1](),pages[d-1](),`<b>Ruột tờ ${k+1} – mặt 2</b><span>trang ${c} | trang ${d}</span>`,false,c,d,2);
+    }
+    sides+=2*S;
+  }
+  $("#preview").innerHTML=out;
+  const nb=getNames().length||1;
+  $("#summary").textContent=part==="thu"?"1 tờ thử · 2 trang A4 khi in":((part==="ruot"?"":`${nb} tờ bìa · `)+(part==="bia"?"":`${toSel.value} tờ ruột · `)+`${sides} trang A4 khi in`);
+  applyNudge();
+  fit();writeURL();
+}
+function fit(){
+  const box=$("#preview"), w=box.clientWidth-52, px=297*96/25.4;
+  const z=Math.min(1,w/px);
+  document.querySelectorAll(".sheet-wrap").forEach(e=>e.style.zoom=z);
+}
+
+const NK=["dx1","dy1","dx2","dy2"];
+function applyNudge(){
+  const v={};NK.forEach(k=>{const n=parseFloat($("#"+k).value);v[k]=isFinite(n)?Math.max(-20,Math.min(20,n)):0});
+  let css="";[1,2].forEach(s=>css+=`.sheet.s${s}{--dx:${v["dx"+s]}mm;--dy:${v["dy"+s]}mm}`);
+  let st=$("#nudgeCss");if(!st){st=document.createElement("style");st.id="nudgeCss";document.head.appendChild(st)}
+  st.textContent=css;
+  try{localStorage.setItem("so-tay-tai-chinh:nudge",JSON.stringify(v))}catch(e){}
+}
+try{const v=JSON.parse(localStorage.getItem("so-tay-tai-chinh:nudge")||"null");if(v)NK.forEach(k=>{if(isFinite(v[k]))$("#"+k).value=v[k]})}catch(e){}
+$("#reset").addEventListener("click",()=>{NK.forEach(k=>$("#"+k).value=0);applyNudge()});
+readURL();
+document.querySelectorAll("input,textarea,select").forEach(e=>e.addEventListener("input",()=>{if(e===toSel)fillChi(+chiSel.value);render()}));
+$("#print").addEventListener("click",()=>window.print());
+addEventListener("resize",fit);
+render();
+})();
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoạt động sau bài Các loại góc – Tiểu học TOMOE</title>
+<link rel="icon" href="../assets/logo-tomoe-t.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2a2a;--muted:#5b6b6a;--line:#cfdcd6;--brand:#2f7d8a;--leaf:#5cb39d;--bg:#eef3f1;--soft:#f4f8f6}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+  .controls{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05);padding:10px 16px}
+  .controls .inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  .controls h1{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+  .controls h1 img{height:22px}
+  .controls a{font-size:14px;color:var(--brand)}
+  .spacer{flex:1}
+  .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer}
+
+  .sheets{padding:20px 0 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;padding:11mm 14mm 0 14mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  .logo{position:absolute;top:9mm;right:13mm;height:13mm}
+  .kicker{font-size:3.4mm;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .title{font-size:7.6mm;font-weight:700;margin:1mm 0 0;line-height:1.15;max-width:160mm}
+  .lead{font-size:3.9mm;line-height:1.5;margin:3mm 0 0;color:#334241}
+  h2{font-size:5mm;margin:5mm 0 2mm;color:var(--brand)}
+  h2:first-child{margin-top:0}
+  p,li{font-size:3.7mm;line-height:1.5}
+  p{margin:1mm 0}
+  ul,ol{margin:1mm 0;padding-left:5mm}
+  .en{font-style:italic;color:var(--muted);font-weight:400}
+  .box{background:var(--soft);border:.3mm solid var(--line);border-radius:3mm;padding:3mm 4mm;margin-top:3mm}
+  .box p{margin:.6mm 0}
+
+  table.sum{border-collapse:collapse;width:100%;margin-top:2mm}
+  table.sum th{font-size:3.3mm;text-align:left;padding:1.2mm 1.5mm;border-bottom:.4mm solid #8a9a96;color:var(--muted);font-weight:600}
+  table.sum td{font-size:3.6mm;line-height:1.4;padding:1.3mm 1.5mm;border-bottom:.25mm solid var(--line);vertical-align:middle}
+  table.sum td.ic{width:22mm}
+  table.sum td.ic svg{display:block}
+  table.sum td.nm{width:34mm}
+  table.sum td.nm b{display:block;font-size:3.9mm}
+  table.sum td.nm i{display:inline-block;width:3.2mm;height:3.2mm;border-radius:.7mm;margin-right:1mm;vertical-align:-.3mm}
+
+  table.plan{border-collapse:collapse;width:100%;margin-top:2mm}
+  table.plan td{font-size:3.6mm;line-height:1.45;padding:1.4mm 2mm;border-bottom:.25mm solid var(--line);vertical-align:top}
+  table.plan td:first-child{width:20mm;font-weight:700;color:var(--brand);white-space:nowrap}
+
+  .act{border:.35mm solid var(--line);border-radius:3mm;padding:2.6mm 4mm 2.4mm;margin-top:3mm;break-inside:avoid}
+  .act .hd{display:flex;align-items:baseline;gap:2.5mm;flex-wrap:wrap}
+  .act .no{background:var(--brand);color:#fff;border-radius:1.5mm;padding:0 1.8mm;font-weight:700;font-size:3.8mm}
+  .act .nm{font-size:4.4mm;font-weight:700}
+  .act .meta{font-size:3.2mm;color:var(--muted);margin-left:auto}
+  .act .row{display:grid;grid-template-columns:19mm 1fr;gap:0 2mm;margin-top:1.2mm}
+  .act .row>b{font-size:3.3mm;color:var(--brand);padding-top:.4mm}
+  .act .row>div{font-size:3.6mm;line-height:1.48}
+  .act .row ol,.act .row ul{margin:0;padding-left:4.5mm}
+  .act .row li{font-size:3.6mm;line-height:1.48}
+
+  .foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:3.2mm;color:var(--muted);border-top:.25mm solid var(--line);padding-top:1.6mm}
+
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.08;margin:0 .12em;font-weight:inherit}
+  .fr>span{padding:0 .14em}
+  .fr>span:first-child{border-bottom:.28mm solid currentColor}
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .controls{display:none!important}
+    .sheets{padding:0;gap:0;display:block}
+    .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media screen and (max-width:820px){.sheets{align-items:flex-start;overflow-x:auto;padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+
+<div class="controls"><div class="inner">
+  <h1><img src="../assets/logo-tomoe-t.svg" alt="">Hoạt động sau bài Các loại góc</h1>
+  <a href="../phieu-cac-loai-goc/">→ Phiếu bài tập đi kèm</a>
+  <span class="spacer"></span>
+  <button class="btn" onclick="window.print()">🖨 In / Lưu PDF</button>
+</div></div>
+
+<div class="sheets">
+
+<!-- ================= TRANG 1 ================= -->
+<section class="page">
+  <img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm">
+  <div class="kicker">Hình học · Dành cho giáo viên</div>
+  <div class="title">Hoạt động tiếp nối sau bài giới thiệu các loại góc</div>
+  <p class="lead">Dùng sau khi trẻ đã được giới thiệu sáu loại góc. Trẻ <b>chưa cần đo độ</b>: các em nhận ra loại góc bằng cách <b>so sánh</b> với góc vuông và góc bẹt, bằng tay, bằng giáo cụ và bằng mắt.</p>
+
+  <div class="box">
+    <p><b>Ý chính trẻ cần nắm:</b> góc là <b>độ mở</b> giữa hai cạnh chung một đỉnh, tức là cạnh này phải <b>quay</b> bao nhiêu để trùng với cạnh kia. Độ lớn của góc <b>không phụ thuộc</b> cạnh dài hay ngắn, cũng không đổi khi xoay tờ giấy.</p>
+    <p><b>Hai “thước” để so sánh:</b> góc vuông (một phần tư vòng) và góc bẹt (nửa vòng).</p>
+  </div>
+
+  <h2>Sáu loại góc và cách nhận ra</h2>
+  <table class="sum">
+    <tr><th></th><th>Tên gọi</th><th>Cách nhận ra (so sánh)</th><th>Ví dụ quanh ta</th></tr>
+    <tr><td class="ic" data-k="nhon"></td><td class="nm"><b><i style="background:#e8695f"></i>Góc nhọn</b><span class="en">acute angle</span></td><td>Bé hơn góc vuông</td><td>Mũi kéo hé mở, miếng bánh pizza</td></tr>
+    <tr><td class="ic" data-k="vuong"></td><td class="nm"><b><i style="background:#4a8fd9"></i>Góc vuông</b><span class="en">right angle</span></td><td>Vừa khít thước góc vuông; một phần tư vòng</td><td>Góc sách, góc bảng, góc cửa</td></tr>
+    <tr><td class="ic" data-k="tu"></td><td class="nm"><b><i style="background:#e9b22c"></i>Góc tù</b><span class="en">obtuse angle</span></td><td>Lớn hơn góc vuông, bé hơn góc bẹt</td><td>Laptop mở ngả ra sau, ghế ngả</td></tr>
+    <tr><td class="ic" data-k="bet"></td><td class="nm"><b><i style="background:#46a88c"></i>Góc bẹt</b><span class="en">straight angle</span></td><td>Hai cạnh thành một đường thẳng; nửa vòng; bằng hai góc vuông</td><td>Kim đồng hồ lúc 6 giờ, sách mở phẳng</td></tr>
+    <tr><td class="ic" data-k="px"></td><td class="nm"><b><i style="background:#9b6fd0"></i>Góc phản xạ</b><span class="en">reflex angle</span></td><td>Lớn hơn góc bẹt, bé hơn góc đầy</td><td>Phần bánh còn lại sau khi cắt một miếng</td></tr>
+    <tr><td class="ic" data-k="day"></td><td class="nm"><b><i style="background:#e5813a"></i>Góc đầy</b><span class="en">whole angle</span></td><td>Quay trọn một vòng; bằng hai góc bẹt, bốn góc vuông</td><td>Cánh quạt, bánh xe quay một vòng</td></tr>
+  </table>
+  <p style="font-size:3.3mm;color:var(--muted);margin-top:1.5mm">Màu của mỗi loại góc giống màu trên phiếu bài tập và đáp án, nên dùng thống nhất khi trẻ tô màu.</p>
+
+  <h2>Gợi ý trình tự (khoảng 4 buổi)</h2>
+  <table class="plan">
+    <tr><td>Buổi 1</td><td>Làm thước góc vuông bằng giấy (HĐ 1) · Cánh tay làm cạnh góc (HĐ 2) · Săn góc quanh lớp (HĐ 5, phiếu 6)</td></tr>
+    <tr><td>Buổi 2</td><td>Que ghim xoay (HĐ 3) · Góc lớn trên sàn (HĐ 6) · Phiếu 1 “Gọi tên góc”</td></tr>
+    <tr><td>Buổi 3</td><td>Miếng ghép phân số (HĐ 4) · Phiếu 5 “Điền từ, Đúng/Sai” · Phân loại thẻ (HĐ 8)</td></tr>
+    <tr><td>Buổi 4</td><td>Kim đồng hồ (HĐ 7) · Phiếu 4 “Góc trên đồng hồ” · Phiếu 2 “Góc trong hình” · Phiếu 3 “Vẽ góc”</td></tr>
+    <tr><td>Tự chọn</td><td>Góc trong chữ cái (HĐ 9) · Sổ tay và câu đố về góc (HĐ 10), cho trẻ muốn làm thêm</td></tr>
+  </table>
+  <div class="foot"><span>Tiểu học TOMOE · Hoạt động: Các loại góc</span><span>Trang 1/4</span></div>
+</section>
+
+<!-- ================= TRANG 2 ================= -->
+<section class="page">
+  <img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm">
+  <div class="kicker">Hình học · Dành cho giáo viên</div>
+  <h2 style="margin-top:1mm">Các hoạt động</h2>
+
+  <div class="act">
+    <div class="hd"><span class="no">1</span><span class="nm">Thước góc vuông bằng giấy</span><span class="meta">Cá nhân · 5 phút</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Một mẩu giấy bất kỳ (giấy nháp, giấy tái chế), mép không cần thẳng.</div></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Gấp đôi tờ giấy, miết nếp gấp.</li><li>Gấp đôi lần nữa sao cho nếp gấp thứ nhất nằm chồng khít lên chính nó.</li><li>Góc ở chỗ hai nếp gấp gặp nhau là một góc vuông. Trẻ viết tên mình lên thước và giữ để dùng cho mọi hoạt động sau.</li></ol></div></div>
+    <div class="row"><b>Kiểm tra</b><div>Đặt thước vào góc quyển sách hay góc bàn: phải vừa khít. Gấp thêm một lần theo đường chéo, trẻ được một góc nhọn bằng đúng nửa góc vuông.</div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">2</span><span class="nm">Cánh tay làm cạnh góc</span><span class="meta">Cả nhóm · 10 phút · vận động</span></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Trẻ đứng, duỗi thẳng hai tay: vai là đỉnh, hai cánh tay là hai cạnh.</li><li>Cô gọi tên góc, cả nhóm làm theo. Góc bẹt: dang thẳng hai tay. Góc phản xạ: một tay chỉ ra trước, tay kia vòng qua đầu ra sau, quá đường thẳng.</li><li>Góc đầy: một tay để yên, tay kia quay trọn một vòng như cánh quạt rồi về chỗ cũ.</li></ol></div></div>
+    <div class="row"><b>Biến thể</b><div>Cả người xoay: đứng nhìn bảng, quay một phần tư vòng (góc vuông), nửa vòng (góc bẹt), trọn vòng (góc đầy). Một trẻ làm “cô giáo” làm góc, các bạn đoán tên.</div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">3</span><span class="nm">Que ghim xoay</span><span class="meta">Cá nhân hoặc cặp · 15 phút</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Hai thanh bìa cứng (khoảng 2 × 15 cm), một đinh ghim xòe (ghim chân vịt) ghim ở một đầu làm đỉnh. Trẻ có thể tự làm.</div></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Đặt hai thanh chồng khít lên nhau, rồi từ từ xoay một thanh. Trẻ gọi tên góc mỗi khi đi qua một loại: nhọn, vuông, tù, bẹt, phản xạ, và cuối cùng quay về chỗ cũ là góc đầy.</li><li>Trò chơi “Mình nói, bạn làm”: một bạn đọc tên góc, bạn kia xoay que tạo góc đó, rồi đổi lượt.</li></ol></div></div>
+    <div class="row"><b>Kiểm soát lỗi</b><div>Đặt thước góc vuông bằng giấy (HĐ 1) vào để kiểm tra. Mở rộng: làm hai bộ que có độ dài khác nhau, tạo hai góc bằng nhau, đặt chồng lên để thấy cạnh dài hay ngắn không làm góc lớn hơn.</div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">4</span><span class="nm">Góc từ miếng ghép phân số hình tròn</span><span class="meta">Cặp · 15–20 phút</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Bộ miếng ghép phân số hình tròn của lớp. Có thể dùng thêm các thẻ lệnh về góc của lớp, nhưng chỉ chọn thẻ <b>không yêu cầu đo độ</b>. Bộ 24 thẻ lệnh riêng cho hoạt động này có ở trang “Thẻ lệnh: Góc từ miếng ghép phân số”.</div></div>
+    <div class="row"><b>Cách làm</b><div>Mỗi miếng ghép có một góc ở tâm. Trẻ tìm và ghép:
+      <ul><li><span class="fr"><span>1</span><span>4</span></span> → góc vuông; <span class="fr"><span>1</span><span>2</span></span> → góc bẹt; cả hình tròn → góc đầy</li>
+      <li><span class="fr"><span>1</span><span>8</span></span>, <span class="fr"><span>1</span><span>6</span></span> → góc nhọn; <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>8</span></span>, hoặc <span class="fr"><span>1</span><span>3</span></span> → góc tù; <span class="fr"><span>3</span><span>4</span></span>, hoặc <span class="fr"><span>2</span><span>3</span></span> → góc phản xạ</li></ul>
+      Câu hỏi gợi mở: Hai góc vuông ghép lại được góc gì? Bỏ một miếng <span class="fr"><span>1</span><span>4</span></span> khỏi hình tròn thì phần còn lại là góc gì?</div></div>
+  </div>
+  <div class="foot"><span>Tiểu học TOMOE · Hoạt động: Các loại góc</span><span>Trang 2/4</span></div>
+</section>
+
+<!-- ================= TRANG 3 ================= -->
+<section class="page">
+  <img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm">
+  <div class="kicker">Hình học · Dành cho giáo viên</div>
+  <h2 style="margin-top:1mm">Các hoạt động (tiếp)</h2>
+
+  <div class="act">
+    <div class="hd"><span class="no">5</span><span class="nm">Săn góc quanh lớp</span><span class="meta">Cá nhân hoặc cặp · 20 phút</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Phiếu 6 “Săn góc quanh em”, thước góc vuông bằng giấy, giấy nhớ (giấy note) sáu màu theo sáu loại góc.</div></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Trẻ đi tìm góc trên đồ vật trong lớp, kiểm tra bằng thước giấy, dán giấy nhớ đúng màu lên chỗ tìm thấy.</li><li>Ghi tên đồ vật và vẽ lại vào phiếu.</li><li>Cuối giờ, cả nhóm đi một vòng “triển lãm góc”: xem các bạn dán ở đâu, có ai dán nhầm màu không.</li></ol></div></div>
+    <div class="row"><b>Lưu ý</b><div>Góc bẹt, góc phản xạ, góc đầy khó tìm hơn: gợi ý trẻ nhìn kim đồng hồ, quạt giấy, chiếc bánh bị cắt, bánh xe, cánh quạt.</div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">6</span><span class="nm">Góc lớn trên sàn</span><span class="meta">Nhóm nhỏ · 15 phút · vận động</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Băng dính giấy và hai sợi len dài. Dán một điểm làm đỉnh trên sàn, cố định một sợi len làm cạnh thứ nhất.</div></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Một trẻ kéo sợi len thứ hai tạo một góc. Bạn khác đứng ở đỉnh, nhìn theo cạnh thứ nhất rồi xoay người đến cạnh thứ hai: quay ít hay quay nhiều?</li><li>Cả nhóm gọi tên góc, đặt thẻ tên vào giữa hai cạnh.</li><li>Đổi vai, tạo góc khác. Thử cả góc phản xạ và góc đầy (quay trọn một vòng).</li></ol></div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">7</span><span class="nm">Kim đồng hồ</span><span class="meta">Cặp · 10 phút</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Đồng hồ giáo cụ có kim xoay được.</div></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Một bạn đặt kim phút chỉ số 12, kim giờ chỉ một số bất kỳ. Bạn kia đọc giờ và gọi tên góc do hai kim tạo thành.</li><li>Câu hỏi thêm: hai kim tạo ra <b>hai</b> góc, một góc nhỏ và phần còn lại. Phần còn lại là góc gì? Ví dụ lúc 3 giờ: góc vuông và góc phản xạ.</li><li>Đảo lại: “Hãy để hai kim tạo góc tù. Lúc đó là mấy giờ?”</li></ol></div></div>
+    <div class="row"><b>Phiếu đi kèm</b><div>Phiếu 4 “Góc trên đồng hồ”.</div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">8</span><span class="nm">Phân loại thẻ góc</span><span class="meta">Cá nhân · 15 phút</span></div>
+    <div class="row"><b>Chuẩn bị</b><div>Sáu thẻ tiêu đề (tên sáu loại góc). Thẻ hình góc: dùng bộ thẻ danh pháp góc của lớp, hoặc in phiếu 1 “Gọi tên góc” mức Khó rồi cắt rời từng ô. Có thể thêm ảnh đồ vật thật.</div></div>
+    <div class="row"><b>Cách làm</b><div>Trẻ xếp sáu thẻ tiêu đề thành hàng, rồi xếp mỗi thẻ hình vào đúng cột. Xong, trẻ tự đối chiếu với trang đáp án (in kèm đáp án).</div></div>
+  </div>
+  <div class="foot"><span>Tiểu học TOMOE · Hoạt động: Các loại góc</span><span>Trang 3/4</span></div>
+</section>
+
+<!-- ================= TRANG 4 ================= -->
+<section class="page">
+  <img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm">
+  <div class="kicker">Hình học · Dành cho giáo viên</div>
+  <h2 style="margin-top:1mm">Hoạt động mở rộng</h2>
+
+  <div class="act">
+    <div class="hd"><span class="no">9</span><span class="nm">Góc trong chữ cái</span><span class="meta">Cá nhân · 15 phút</span></div>
+    <div class="row"><b>Cách làm</b><div><ol><li>Trẻ dùng thước kẻ viết to các chữ in hoa có nét thẳng: A, E, F, H, K, L, M, N, T, V, W, X, Y, Z.</li><li>Tô màu các góc theo màu của từng loại góc.</li><li>Câu hỏi: Chữ nào chỉ có góc vuông? Chữ nào có góc nhọn? Tên của em có bao nhiêu góc nhọn?</li></ol></div></div>
+  </div>
+
+  <div class="act">
+    <div class="hd"><span class="no">10</span><span class="nm">Sổ tay và câu đố về góc</span><span class="meta">Cá nhân · làm dần trong tuần</span></div>
+    <div class="row"><b>Sổ tay</b><div>Trẻ gấp một quyển sổ nhỏ sáu trang, mỗi trang một loại góc: vẽ góc, tô màu, viết định nghĩa bằng lời của mình (tiếng Việt, kèm tên tiếng Anh) và hai ví dụ ngoài đời.</div></div>
+    <div class="row"><b>Câu đố</b><div>Trẻ viết thẻ “Tôi là góc gì?” cho bạn đoán. Ví dụ: “Tôi lớn hơn góc vuông nhưng chưa thẳng như một đường thẳng. Tôi là ai?” Cô có thể gom các câu đố hay thành một bộ thẻ cho cả lớp.</div></div>
+  </div>
+
+  <h2>Những điều cô cần quan sát</h2>
+  <table class="plan">
+    <tr><td>Cạnh dài</td><td>Trẻ nghĩ cạnh càng dài thì góc càng lớn. → Cho trẻ đặt chồng hai góc bằng nhau nhưng cạnh dài ngắn khác nhau (HĐ 3).</td></tr>
+    <tr><td>Góc xoay</td><td>Trẻ không nhận ra góc vuông khi góc bị xoay nghiêng. → Luôn kiểm tra bằng thước giấy; cho trẻ xoay tờ phiếu và nhận xét góc không đổi.</td></tr>
+    <tr><td>Hai góc</td><td>Trẻ chỉ thấy góc nhỏ, quên rằng hai cạnh luôn chia một vòng thành hai phần. → Dùng đồng hồ (HĐ 7), tô hai phần hai màu: hai phần ghép lại thành góc đầy.</td></tr>
+    <tr><td>Góc bẹt</td><td>Trẻ nghĩ góc bẹt “không phải góc” vì trông như đường thẳng. → Chỉ rõ đỉnh và hai cạnh; dùng que ghim mở dần từ góc tù đến góc bẹt.</td></tr>
+    <tr><td>Góc đầy</td><td>Trẻ nhầm góc đầy với “không có góc”. → Nhấn mạnh góc đầy là đã <b>quay trọn một vòng</b>, vẽ kèm mũi tên quay.</td></tr>
+  </table>
+
+  <div class="box" style="margin-top:5mm">
+    <p><b>Khi nào chuyển sang đo góc?</b> Khi trẻ gọi đúng sáu loại góc ở mọi hướng xoay, biết so hai góc bằng cách đặt chồng lên nhau, và bắt đầu tự hỏi “góc này lớn <i>bao nhiêu</i>?”. Đó là lúc giới thiệu thước đo góc và đơn vị độ.</p>
+  </div>
+
+  <div class="box">
+    <p><b>Phiếu bài tập đi kèm:</b> trang “Các loại góc” trên trang học liệu của trường, gồm 6 phiếu (Gọi tên góc, Góc trong hình, Vẽ góc, Góc trên đồng hồ, Điền từ và Đúng/Sai, Săn góc quanh em), có nút Xáo đề và đáp án riêng cho giáo viên.</p>
+  </div>
+  <div class="foot"><span>Tiểu học TOMOE · Hoạt động: Các loại góc</span><span>Trang 4/4</span></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  // Vẽ biểu tượng 6 loại góc trong bảng tóm tắt
+  var C={nhon:["#e8695f",45],vuong:["#4a8fd9",90],tu:["#e9b22c",130],bet:["#46a88c",180],px:["#9b6fd0",250],day:["#e5813a",360]};
+  function f(n){return Math.round(n*100)/100;}
+  function icon(k){
+    var col=C[k][0],d=C[k][1],W=20,H=11,V=[d>=180?10:4,d>=180?6.5:9.5],L=d>=180?8.5:14,r=d===360?3.6:4;
+    if(d===250){V=[10,5];L=8;}
+    function P(a,l){return[V[0]+l*Math.cos(a*Math.PI/180),V[1]-l*Math.sin(a*Math.PI/180)];}
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'mm" height="'+H+'mm">',arc=[],from=d===360?12:0,to=d===360?348:d,i;
+    for(i=0;i<=40;i++){var p=P(from+(to-from)*i/40,r);arc.push(f(p[0])+","+f(p[1]));}
+    if(d===360)s+='<circle cx="'+V[0]+'" cy="'+V[1]+'" r="'+r+'" fill="'+col+'66"/>';
+    else if(d===90){var a1=P(0,2.6),a2=P(90,2.6),a3=[a1[0],a2[1]];s+='<polygon points="'+V+' '+a1+' '+a3+' '+a2+'" fill="'+col+'66" stroke="#33403f" stroke-width="0.3"/>';}
+    else s+='<polygon points="'+V[0]+','+V[1]+' '+arc.join(" ")+'" fill="'+col+'66"/>';
+    if(d!==90)s+='<polyline points="'+arc.join(" ")+'" fill="none" stroke="#33403f" stroke-width="0.3"/>';
+    var e1=P(0,L);s+='<line x1="'+V[0]+'" y1="'+V[1]+'" x2="'+f(e1[0])+'" y2="'+f(e1[1])+'" stroke="#1f2a2a" stroke-width="0.5" stroke-linecap="round"/>';
+    if(d!==360){var e2=P(d,L);s+='<line x1="'+V[0]+'" y1="'+V[1]+'" x2="'+f(e2[0])+'" y2="'+f(e2[1])+'" stroke="#1f2a2a" stroke-width="0.5" stroke-linecap="round"/>';}
+    else{var E=P(348,r),t=[-Math.sin(348*Math.PI/180),-Math.cos(348*Math.PI/180)],n=[t[1],-t[0]],b=[E[0]-t[0]*1.3,E[1]-t[1]*1.3];
+      s+='<polygon points="'+f(E[0])+','+f(E[1])+' '+f(b[0]+n[0]*.7)+','+f(b[1]+n[1]*.7)+' '+f(b[0]-n[0]*.7)+','+f(b[1]-n[1]*.7)+'" fill="#33403f"/>';}
+    return s+'<circle cx="'+V[0]+'" cy="'+V[1]+'" r="0.7" fill="#1f2a2a"/></svg>';
+  }
+  [].forEach.call(document.querySelectorAll("td.ic"),function(td){td.innerHTML=icon(td.getAttribute("data-k"));});
+})();
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

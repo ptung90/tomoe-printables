@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chu vi hình tròn – hoạt động tiếp nối – Tiểu học TOMOE</title>
+<link rel="icon" href="../assets/logo-tomoe-t.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2a2a;--muted:#5b6b6a;--line:#cfdcd6;--brand:#2f7d8a;--bg:#eef3f1;--soft:#f4f8f6;--blue:#2f63c9}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+
+  .controls{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05);padding:10px 16px}
+  .controls .inner{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center}
+  .controls h1{font-size:17px;margin:0 6px 0 0;display:flex;align-items:center;gap:8px}
+  .controls h1 img{height:22px}
+  .ctl{display:flex;align-items:center;gap:6px;font-size:14px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--brand);color:#fff}
+  .picks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;width:100%}
+  .picks label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .picks input{width:16px;height:16px;accent-color:var(--brand)}
+  .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--brand);background:#fff;color:var(--brand);padding:7px 14px;border-radius:999px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff}
+  .spacer{flex:1}
+  .empty{font-size:15px;color:var(--muted);padding:40px}
+
+  .sheets{padding:20px 0 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;padding:11mm 14mm 0;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  .page svg{display:block}
+  .logo{position:absolute;top:9mm;right:13mm;height:13mm}
+  .kicker{font-size:3.4mm;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .title{font-size:7.6mm;font-weight:700;margin:1mm 0 0;line-height:1.15;max-width:158mm}
+  .title small{font-size:4.4mm;font-weight:400;color:var(--muted);font-style:italic}
+  .nameline{display:flex;gap:6mm;margin-top:3.5mm;font-size:4.1mm;align-items:flex-end}
+  .nameline span{display:flex;align-items:flex-end;gap:2mm}
+  .nameline .dots{border-bottom:.35mm dotted #777;height:5mm}
+  .instr{margin-top:3mm;font-size:4mm;line-height:1.5}
+  .instr b{color:var(--brand)}
+  .tip{display:block;font-size:3.5mm;color:#8a4b12;margin-top:.6mm}
+  .formula{display:inline-block;background:#eef4fd;border:.3mm solid #c9d8f3;border-radius:2mm;padding:.6mm 2.5mm;font-weight:700;color:#23489a;white-space:nowrap}
+  .h2{font-size:4.6mm;font-weight:700;margin:4.5mm 0 1.8mm}
+  .h2 .n{display:inline-block;background:var(--brand);color:#fff;border-radius:1.5mm;padding:0 1.8mm;margin-right:1.5mm;font-size:4mm}
+  .foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:3.2mm;color:var(--muted);border-top:.25mm solid var(--line);padding-top:1.6mm}
+
+  /* bảng ghi chép */
+  table.rec{border-collapse:collapse;width:100%;margin-top:2.5mm}
+  table.rec th{font-size:3.4mm;font-weight:600;background:#f1f6f4;border:.3mm solid #b9c9c4;padding:1.6mm 1.5mm;line-height:1.25;text-align:center}
+  table.rec td{border:.3mm solid #b9c9c4;height:10mm;font-size:4mm;text-align:center;padding:0 1.5mm}
+  table.rec td.l{text-align:left}
+  table.rec td.g{background:#f6f9f8;color:#3b4a49}
+  .lines div{border-bottom:.3mm dotted #888;height:8mm}
+
+  /* hướng dẫn cho cô */
+  p,li{font-size:3.7mm;line-height:1.5}
+  .lead{font-size:3.9mm;line-height:1.5;margin:3mm 0 0;color:#334241}
+  .box{background:var(--soft);border:.3mm solid var(--line);border-radius:3mm;padding:2.6mm 4mm;margin-top:3mm}
+  .box p{margin:.5mm 0}
+  .act{border:.35mm solid var(--line);border-radius:3mm;padding:2.4mm 4mm 2.2mm;margin-top:2.8mm}
+  .act .hd{display:flex;align-items:baseline;gap:2.5mm;flex-wrap:wrap}
+  .act .no{background:var(--brand);color:#fff;border-radius:1.5mm;padding:0 1.8mm;font-weight:700;font-size:3.8mm}
+  .act .nm{font-size:4.3mm;font-weight:700}
+  .act .meta{font-size:3.2mm;color:var(--muted);margin-left:auto}
+  .act .row{display:grid;grid-template-columns:19mm 1fr;gap:0 2mm;margin-top:1mm}
+  .act .row>b{font-size:3.3mm;color:var(--brand);padding-top:.4mm}
+  .act .row>div{font-size:3.55mm;line-height:1.45}
+  .act .row ol,.act .row ul{margin:0;padding-left:4.5mm}
+  .act .row li{font-size:3.55mm;line-height:1.45}
+
+  /* thẻ toán đố */
+  .cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5mm;position:absolute;left:14mm;right:14mm;top:31mm;bottom:15mm}
+  .pc{border:.35mm dashed #9aa9a5;border-radius:3mm;padding:3.5mm 4mm;display:flex;flex-direction:column;position:relative}
+  .pc .tn{font-size:3.3mm;font-weight:700;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+  .pc .tx{font-size:4.1mm;line-height:1.5;margin-top:1.5mm}
+  .pc .q{font-size:4.1mm;line-height:1.5;margin-top:1mm;font-weight:600}
+  .pc .wk{margin-top:auto}
+  .pc .wk div{border-bottom:.3mm dotted #999;height:7.5mm}
+  .pc .wk span{font-size:3.2mm;color:var(--muted)}
+  .pc svg.ill{position:absolute;right:4mm;top:3mm}
+
+  /* đáp án */
+  .ans{border:.35mm solid var(--line);border-radius:3mm;padding:2.5mm 4mm 3mm;margin-top:4mm}
+  .ans h3{margin:0 0 1.5mm;font-size:4.3mm}
+  .ans ol,.ans ul{margin:0;padding-left:5mm}
+  .ans li{font-size:3.7mm;line-height:1.55}
+
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .controls{display:none!important}
+    .sheets{padding:0;gap:0;display:block}
+    .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media screen and (max-width:820px){.sheets{align-items:flex-start;overflow-x:auto;padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+
+<div class="controls"><div class="inner">
+  <h1><img src="../assets/logo-tomoe-t.svg" alt="">Chu vi hình tròn – hoạt động tiếp nối</h1>
+  <div class="ctl">Mức:
+    <span class="seg" id="lv"><button data-v="1">*</button><button data-v="2">**</button></span>
+  </div>
+  <div class="ctl">
+    <span class="seg" id="ans"><button data-v="0">Không in đáp án</button><button data-v="1">Kèm đáp án</button></span>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn" id="shuffle">🔀 Xáo đề</button>
+  <button class="btn primary" onclick="window.print()">🖨 In / Lưu PDF</button>
+  <div class="picks" id="picks"></div>
+</div></div>
+
+<div class="sheets" id="sheets"></div>
+
+<script>
+(function(){
+  "use strict";
+  var TITLE="Chu vi hình tròn";
+  var PARTS=[
+    {k:"gv",  name:"Hướng dẫn cho cô (2 trang)"},
+    {k:"p1",  name:"HĐ 1. Săn hình tròn – đi tìm số π"},
+    {k:"p2",  name:"HĐ 2. Đa giác đuổi theo hình tròn"},
+    {k:"p3",  name:"HĐ 3. Thước bánh xe 1 mét"},
+    {k:"p4",  name:"HĐ 4. Bảng luyện tính chu vi"},
+    {k:"p5",  name:"HĐ 5. Thẻ toán đố (3 trang)"}
+  ];
+
+  /* ---------- Số ngẫu nhiên có seed ---------- */
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function ri(r,a,b){return a+Math.floor(r()*(b-a+1));}
+  function pick(r,arr){return arr[Math.floor(r()*arr.length)];}
+  function shuffle(r,arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+  function sample(r,arr,n){return shuffle(r,arr).slice(0,n);}
+  function newSeed(){return 1679616+Math.floor(Math.random()*(60466175-1679616));}
+  function code(seed){return seed.toString(36).toUpperCase();}
+
+  /* ---------- Số thập phân viết kiểu Việt Nam (dấu phẩy) ---------- */
+  function rd(x){return Math.round(x*10000)/10000;}
+  function vn(x){x=rd(x);var s=String(x);if(s.indexOf("e")>=0)s=x.toFixed(4).replace(/0+$/,"");return s.replace(".",",");}
+  var PI=3.14;
+
+  /* ---------- Trạng thái (lưu trên URL) ---------- */
+  var q=new URLSearchParams(location.search);
+  var st={
+    s:parseInt(q.get("s")||"",36)||newSeed(),
+    l:q.get("l")==="2"?2:1,
+    p:q.get("p")!==null?(parseInt(q.get("p"),10)&63):63,
+    a:q.get("a")==="1"
+  };
+  function saveUrl(){
+    var p=new URLSearchParams();p.set("s",code(st.s));p.set("l",st.l);p.set("p",st.p);if(st.a)p.set("a","1");
+    try{history.replaceState(null,"","?"+p.toString());}catch(e){}
+  }
+
+  /* ---------- Khung trang ---------- */
+  var LOGO='<img class="logo" src="../assets/logo-tomoe-t.svg" alt="TOMOE" style="height:13mm">';
+  function stars(){return st.l===1?"*":"**";}
+  function head(title,sub,noLevel,noName){
+    return LOGO+'<div class="kicker">Hình học · Chu vi hình tròn'+(noLevel?'':' · '+stars())+'</div>'+
+      '<div class="title">'+title+(sub?' <small>'+sub+'</small>':'')+'</div>'+
+      (noName?'':'<div class="nameline"><span>Họ và tên:<span class="dots" style="width:88mm"></span></span><span>Ngày:<span class="dots" style="width:36mm"></span></span></div>');
+  }
+  function foot(right){return '<div class="foot"><span>Tiểu học TOMOE · '+TITLE+'</span><span>'+right+'</span></div>';}
+  var F='<span class="formula">C = π × d</span>',F2='<span class="formula">C = 2 × π × r</span>';
+
+  /* =================== HƯỚNG DẪN CHO CÔ =================== */
+  function guidePages(){
+    var g1=LOGO+'<div class="kicker">Hình học · Dành cho giáo viên</div>'+
+    '<div class="title">5 hoạt động tiếp nối sau bài trình bày chu vi hình tròn</div>'+
+    '<p class="lead">Dùng sau bài trình bày: đặt các đa giác vào khung hình tròn, lăn hình tròn trên giấy để đo chu vi, câu chuyện số π và công thức '+F+' hay '+F2+'. Năm hoạt động đi từ <b>đo bằng tay</b> đến <b>tính bằng công thức</b>, rồi <b>dùng trong đời sống</b>.</p>'+
+    '<div class="box"><p><b>Quy ước chung:</b> lấy π = 3,14; viết số thập phân bằng dấu phẩy. d là đường kính, r là bán kính, C là chu vi. Mức <b>*</b> chỉ tính xuôi (biết d hoặc r, tìm C). Mức <b>**</b> có số thập phân và bài tính ngược (biết C, tìm d).</p></div>'+
+
+    act(1,"Săn hình tròn – đi tìm số π","Cặp · 30–40 phút",
+      [["Chuẩn bị","Đồ vật tròn quanh lớp (nắp hộp, cốc, cuộn băng dính, đĩa, đồng hồ, đồng xu, chậu cây), sợi len hoặc dải giấy, thước dây, máy tính bỏ túi, phiếu HĐ 1."],
+       ["Cách làm","<ol><li>Đo <b>đường kính</b> bằng thước, đi qua tâm (đặt thước ngang chỗ rộng nhất).</li><li>Đo <b>chu vi</b>: quấn sợi len một vòng quanh mép, đánh dấu rồi duỗi ra đo.</li><li>Tính C : d bằng máy tính, ghi vào bảng. Chấm các điểm lên biểu đồ.</li><li>Cả lớp ghi kết quả C : d lên một tờ giấy khổ lớn chung: các số đều quanh 3,1.</li></ol>"],
+       ["Điều cần thấy","Vật to hay nhỏ, C : d luôn “3 và một chút”. Các điểm trên biểu đồ nằm gần <b>một đường thẳng</b> đi qua gốc 0. Số đo lệch vì sợi len giãn hay đặt thước chưa qua tâm: đó là lúc nói về sai số khi đo."]])+
+
+    act(2,"Đa giác đuổi theo hình tròn","Cá nhân hoặc cặp · 20 phút",
+      [["Chuẩn bị","Ngăn đa giác của tủ hình học (ngũ giác đến thập giác), khung hình tròn đường kính 10 cm, thước kẻ, phiếu HĐ 2."],
+       ["Cách làm","<ol><li>Đặt lại từng đa giác vào khung tròn như trong bài trình bày.</li><li>Đo một cạnh của đa giác, nhân với số cạnh để được chu vi.</li><li>Tô cột biểu đồ cho mỗi hình, rồi so với chu vi hình tròn 31,4 cm.</li></ol>"],
+       ["Điều cần thấy","Càng nhiều cạnh, chu vi đa giác càng gần 31,4 cm nhưng không vượt qua. Đây là cách Archimedes ước lượng số π hơn 2000 năm trước."]])+
+    '<div class="h2">Gợi ý trình tự</div><table class="rec" style="margin-top:1mm">'+
+      '<tr><td class="l" style="width:22mm;font-weight:700;color:#2f7d8a">Buổi 1</td><td class="l">HĐ 1 Săn hình tròn (đo, tìm π)</td></tr>'+
+      '<tr><td class="l" style="font-weight:700;color:#2f7d8a">Buổi 2</td><td class="l">HĐ 2 Đa giác đuổi theo hình tròn · bắt đầu HĐ 4</td></tr>'+
+      '<tr><td class="l" style="font-weight:700;color:#2f7d8a">Buổi 3</td><td class="l">HĐ 3 Thước bánh xe 1 mét (làm thước và đo ngoài sân)</td></tr>'+
+      '<tr><td class="l" style="font-weight:700;color:#2f7d8a">Buổi 4</td><td class="l">HĐ 5 Toán đố quanh em · trẻ viết toán đố cho bạn</td></tr></table>';
+    var g2=LOGO+'<div class="kicker">Hình học · Dành cho giáo viên</div><div class="h2" style="margin-top:1mm">Các hoạt động (tiếp)</div>'+
+    act(3,"Thước bánh xe 1 mét","Nhóm 3–4 trẻ · 40 phút, có thể chia 2 buổi",
+      [["Chuẩn bị","Bìa carton cứng, sợi dây không giãn, bút chì, kéo, đinh ghim xòe, một thanh tre hoặc thước gỗ làm tay cầm, bút màu đỏ, phiếu HĐ 3."],
+       ["Cách làm","<ol><li>Câu hỏi mở đầu: “Muốn mỗi vòng bánh xe lăn đúng 1 mét thì đường kính phải bao nhiêu?” Trẻ tính 100 : 3,14 ≈ 31,8 cm, bán kính ≈ 15,9 cm.</li><li>Vẽ hình tròn bằng compa dây: buộc bút chì vào dây, giữ đầu dây ở tâm, căng dây 15,9 cm rồi quay một vòng. Cắt ra, gắn tay cầm ở tâm bằng ghim xòe, đánh dấu một chấm đỏ ở mép.</li><li>Lăn thước dọc lớp học, hành lang, sân trường, đếm số vòng chấm đỏ chạm đất. Ghi vào phiếu.</li></ol>"],
+       ["Kiểm tra","Lăn thước bánh xe dọc một thước dây 5 m: đúng 5 vòng là thước chuẩn. Mở rộng: lăn quanh một bồn hoa tròn, đo được chu vi, rồi tính ngược ra đường kính."]])+
+
+    act(4,"Bảng luyện tính chu vi","Cá nhân · 20 phút",
+      [["Chuẩn bị","Phiếu HĐ 4 (bấm Xáo đề để có đề mới cho từng trẻ). Mức * và ** chọn ở trên cùng."],
+       ["Cách làm","Mỗi dòng của bảng chỉ cho một số: bán kính, đường kính hoặc chu vi. Trẻ tìm hai số còn lại. Phần cuối có 2 câu hỏi suy nghĩ."],
+       ["Kiểm soát lỗi","Trang đáp án in riêng ở cuối. Trẻ có thể kiểm tra ước lượng: chu vi luôn hơn 3 lần đường kính một chút."]])+
+
+    act(5,"Toán đố quanh em","Cá nhân hoặc cặp · làm dần trong tuần",
+      [["Chuẩn bị","8 thẻ toán đố (cắt rời) và 4 thẻ trống. Bối cảnh gần gũi: bánh xe đạp, nia phơi cà phê, miệng giếng, bàn tròn, hồ nước, gốc thông, kim đồng hồ."],
+       ["Cách làm","<ol><li>Trẻ chọn thẻ, giải vào phần dòng kẻ của thẻ hoặc vào vở.</li><li>Trẻ tự viết một bài toán đố về một vật tròn mà em đo được ở HĐ 1, ghi lời giải ở mặt sau, rồi đổi thẻ cho bạn giải.</li></ol>"],
+       ["Mở rộng","Gom các thẻ trẻ viết thành bộ toán đố của lớp, để trên kệ toán."]])+
+
+    '<div class="box"><p><b>Điều cô cần quan sát:</b> trẻ nhầm bán kính với đường kính (quên nhân 2); đặt thước không qua tâm nên đường kính đo ngắn; nhân số thập phân đặt sai dấu phẩy. Cách gỡ: luôn hỏi “chu vi có khoảng hơn 3 lần đường kính không?” để trẻ tự ước lượng trước khi tính.</p></div>';
+    return [g1,g2];
+  }
+  function act(n,name,meta,rows){
+    return '<div class="act"><div class="hd"><span class="no">'+n+'</span><span class="nm">'+name+'</span><span class="meta">'+meta+'</span></div>'+
+      rows.map(function(r){return '<div class="row"><b>'+r[0]+'</b><div>'+r[1]+'</div></div>';}).join("")+'</div>';
+  }
+
+  /* =================== HĐ 1: SĂN HÌNH TRÒN =================== */
+  function gridSvg(){
+    // trục d: 0–40 cm (4 mm / cm); trục C: 0–125 cm (0,8 mm / cm)
+    var X0=14,Y0=4,W=160,H=100,s='<svg width="182mm" height="114mm" viewBox="0 0 182 114">';
+    for(var i=0;i<=40;i++){var x=X0+i*4;s+='<line x1="'+x+'" y1="'+Y0+'" x2="'+x+'" y2="'+(Y0+H)+'" stroke="'+(i%5?'#e3ebe8':'#b9c9c4')+'" stroke-width="'+(i%5?0.2:0.3)+'"/>';
+      if(i%5===0)s+='<text x="'+x+'" y="'+(Y0+H+4)+'" font-size="3" text-anchor="middle" fill="#5b6b6a">'+i+'</text>';}
+    for(var j=0;j<=125;j+=5){var y=Y0+H-j*0.8;s+='<line x1="'+X0+'" y1="'+y+'" x2="'+(X0+W)+'" y2="'+y+'" stroke="'+(j%25?'#e3ebe8':'#b9c9c4')+'" stroke-width="'+(j%25?0.2:0.3)+'"/>';
+      if(j%25===0)s+='<text x="'+(X0-1.5)+'" y="'+(y+1)+'" font-size="3" text-anchor="end" fill="#5b6b6a">'+j+'</text>';}
+    s+='<line x1="'+X0+'" y1="'+(Y0+H)+'" x2="'+(X0+W)+'" y2="'+(Y0+H)+'" stroke="#1f2a2a" stroke-width="0.45"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0+H)+'" stroke="#1f2a2a" stroke-width="0.45"/>';
+    s+='<text x="'+(X0+W)+'" y="'+(Y0+H+8.5)+'" font-size="3.2" text-anchor="end" fill="#1f2a2a" font-weight="700">Đường kính d (cm)</text>';
+    s+='<text x="'+(X0+2)+'" y="'+(Y0+3)+'" font-size="3.2" fill="#1f2a2a" font-weight="700">Chu vi C (cm)</text>';
+    return s+'</svg>';
+  }
+  function page1(pg){
+    var h=head("Săn hình tròn – đi tìm số π",'Hunting for π',true);
+    h+='<div class="instr">Tìm 6 đồ vật tròn. Đo <b>đường kính</b> bằng thước (đặt thước đi qua tâm). Đo <b>chu vi</b> bằng sợi len quấn quanh mép. Dùng máy tính để chia chu vi cho đường kính.</div>';
+    h+='<table class="rec"><tr><th style="width:8mm">#</th><th>Đồ vật</th><th style="width:30mm">Đường kính d<br>(cm)</th><th style="width:30mm">Chu vi C<br>(cm)</th><th style="width:30mm">C : d</th></tr>';
+    for(var i=1;i<=6;i++)h+='<tr><td>'+i+'</td><td></td><td></td><td></td><td></td></tr>';
+    h+='</table>';
+    h+='<div class="instr" style="margin-top:3mm">Chấm mỗi đồ vật thành một điểm trên biểu đồ (ngang: đường kính, dọc: chu vi). Các điểm có nằm gần một đường thẳng không?</div>';
+    h+='<div style="margin-top:1mm">'+gridSvg()+'</div>';
+    h+='<div class="instr" style="margin-top:1mm">Em thấy chu vi gấp khoảng <span style="display:inline-block;width:22mm;border-bottom:.35mm dotted #777"></span> lần đường kính.</div>';
+    return h+foot(pg);
+  }
+
+  /* =================== HĐ 2: ĐA GIÁC ĐUỔI THEO HÌNH TRÒN =================== */
+  var POLY=[["Ngũ giác",5],["Lục giác",6],["Thất giác",7],["Bát giác",8],["Cửu giác",9],["Thập giác",10]];
+  function polyPer(n){return n*10*Math.sin(Math.PI/n);}
+  function polyIcon(n){
+    var R=4.2,p=[];for(var i=0;i<n;i++){var a=(-90+180/n+i*360/n)*Math.PI/180;p.push((5+R*Math.cos(a)).toFixed(2)+","+(5-R*Math.sin(a)).toFixed(2));}
+    return '<svg width="10mm" height="10mm" viewBox="0 0 10 10" style="display:inline-block;vertical-align:middle"><circle cx="5" cy="5" r="4.2" fill="none" stroke="#9fb3ad" stroke-width="0.25" stroke-dasharray="0.6 0.5"/><polygon points="'+p.join(" ")+'" fill="#eaf0fb" stroke="#2f63c9" stroke-width="0.35"/></svg>';
+  }
+  function barSvg(){
+    // cột từ 28 đến 32 cm, mỗi 0,1 cm = 2 mm
+    var X0=16,Y0=4,cw=19,gap=4,H=80,lo=28,hi=32,cols=POLY.concat([["Hình tròn",0]]);
+    var W=cols.length*(cw+gap)+gap,s='<svg width="'+(X0+W+2)+'mm" height="'+(H+20)+'mm" viewBox="0 0 '+(X0+W+2)+' '+(H+20)+'">';
+    for(var v=lo*10;v<=hi*10;v+=1){var y=Y0+H-(v-lo*10)*2;var major=v%10===0;
+      s+='<line x1="'+X0+'" y1="'+y+'" x2="'+(X0+W)+'" y2="'+y+'" stroke="'+(major?'#b9c9c4':'#e3ebe8')+'" stroke-width="'+(major?0.3:0.2)+'"/>';
+      if(major)s+='<text x="'+(X0-1.5)+'" y="'+(y+1)+'" font-size="3" text-anchor="end" fill="#5b6b6a">'+(v/10)+'</text>';}
+    var yc=Y0+H-(31.4-lo)*20;
+    s+='<line x1="'+X0+'" y1="'+yc+'" x2="'+(X0+W)+'" y2="'+yc+'" stroke="#e8695f" stroke-width="0.45" stroke-dasharray="1.6 1"/>';
+    s+='<text x="'+(X0+W)+'" y="'+(yc-1.2)+'" font-size="2.9" text-anchor="end" fill="#c0463c">31,4 cm</text>';
+    cols.forEach(function(c,i){var x=X0+gap+i*(cw+gap);
+      s+='<rect x="'+x+'" y="'+Y0+'" width="'+cw+'" height="'+H+'" fill="none" stroke="#cfdcd6" stroke-width="0.25"/>';
+      s+='<text x="'+(x+cw/2)+'" y="'+(Y0+H+5)+'" font-size="3" text-anchor="middle" fill="#1f2a2a" font-weight="600">'+c[0]+'</text>';
+      if(c[1])s+='<text x="'+(x+cw/2)+'" y="'+(Y0+H+9)+'" font-size="2.7" text-anchor="middle" fill="#5b6b6a">'+c[1]+' cạnh</text>';
+    });
+    s+='<text x="'+(X0-12)+'" y="'+(Y0-0.5)+'" font-size="2.9" fill="#5b6b6a">cm</text>';
+    return s+'</svg>';
+  }
+  function page2(pg){
+    var h=head("Đa giác đuổi theo hình tròn",'Polygons chasing the circle',true);
+    h+='<div class="instr">Đặt từng đa giác vào khung hình tròn <b>đường kính 10 cm</b>. Đo <b>một cạnh</b>, rồi tính chu vi = số cạnh × độ dài một cạnh.</div>';
+    h+='<table class="rec"><tr><th style="width:42mm">Hình</th><th style="width:20mm">Số cạnh</th><th>Độ dài 1 cạnh<br>(cm)</th><th>Chu vi<br>(cm)</th></tr>';
+    POLY.forEach(function(p){h+='<tr><td class="l">'+polyIcon(p[1])+' '+p[0]+'</td><td>'+p[1]+'</td><td></td><td></td></tr>';});
+    h+='<tr><td class="l"><svg width="10mm" height="10mm" viewBox="0 0 10 10" style="display:inline-block;vertical-align:middle"><circle cx="5" cy="5" r="4.2" fill="#eaf0fb" stroke="#2f63c9" stroke-width="0.35"/></svg> Hình tròn</td><td>∞</td><td class="g">không có cạnh</td><td class="g">3,14 × 10 = <b>31,4</b></td></tr></table>';
+    h+='<div class="instr" style="margin-top:3mm">Tô cột cho chu vi của mỗi đa giác (mỗi ô nhỏ là 0,1 cm). Đường đỏ là chu vi hình tròn.</div>';
+    h+='<div style="margin-top:1mm">'+barSvg()+'</div>';
+    h+='<div class="instr" style="margin-top:0">Khi số cạnh tăng lên, chu vi đa giác <span style="display:inline-block;width:46mm;border-bottom:.35mm dotted #777"></span>. Em đoán chu vi của đa giác 100 cạnh là khoảng <span style="display:inline-block;width:20mm;border-bottom:.35mm dotted #777"></span> cm.</div>';
+    return h+foot(pg);
+  }
+
+  /* =================== HĐ 3: THƯỚC BÁNH XE =================== */
+  function wheelSvg(){
+    return '<svg width="44mm" height="44mm" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="#f6efe2" stroke="#8a6a3a" stroke-width="0.6"/>'+
+      '<line x1="22" y1="22" x2="40" y2="22" stroke="#2f63c9" stroke-width="0.5"/><text x="31" y="20.5" font-size="3" text-anchor="middle" fill="#23489a">r</text>'+
+      '<circle cx="22" cy="22" r="1.1" fill="#1f2a2a"/><circle cx="22" cy="40" r="1.4" fill="#e8695f"/>'+
+      '<line x1="22" y1="22" x2="5" y2="3" stroke="#8a6a3a" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  function page3(pg){
+    var h=head("Thước bánh xe 1 mét",'Make a trundle wheel',true);
+    h+='<div style="display:flex;gap:5mm;align-items:flex-start;margin-top:2mm"><div style="flex:1">';
+    h+='<div class="h2" style="margin-top:1mm"><span class="n">A</span>Tính trước khi làm</div>';
+    h+='<div class="instr" style="margin-top:0">Muốn mỗi vòng bánh xe lăn được đúng <b>100 cm</b>, đường kính phải là bao nhiêu?</div>';
+    h+='<div class="instr">d = 100 : 3,14 ≈ <span style="display:inline-block;width:20mm;border-bottom:.35mm dotted #777"></span> cm &nbsp;&nbsp; r = d : 2 ≈ <span style="display:inline-block;width:20mm;border-bottom:.35mm dotted #777"></span> cm</div>';
+    h+='</div>'+wheelSvg()+'</div>';
+    h+='<div class="h2"><span class="n">B</span>Làm thước</div><ol style="margin:0;padding-left:6mm">'+
+      '<li>Buộc bút chì vào một đầu dây. Giữ đầu kia ở giữa tấm bìa, căng dây dài đúng bằng bán kính em vừa tính, rồi quay bút một vòng.</li>'+
+      '<li>Cắt hình tròn. Đánh dấu tâm, gắn tay cầm vào tâm bằng ghim xòe sao cho bánh xe quay được.</li>'+
+      '<li>Tô một <b style="color:#c0463c">chấm đỏ</b> ở mép bánh xe. Mỗi lần chấm đỏ chạm đất là đi được 1 mét.</li>'+
+      '<li>Kiểm tra: lăn dọc thước dây 5 m. Bánh xe phải quay đúng 5 vòng.</li></ol>';
+    h+='<div class="h2"><span class="n">C</span>Đi đo</div>';
+    h+='<table class="rec"><tr><th>Em đo gì?</th><th style="width:26mm">Số vòng</th><th style="width:32mm">Độ dài (m)</th><th style="width:40mm">Em đoán trước (m)</th></tr>';
+    ["Chiều dài lớp học","Chiều rộng lớp học","Hành lang","Một cạnh sân trường","",""].forEach(function(t){h+='<tr><td class="l">'+t+'</td><td></td><td></td><td></td></tr>';});
+    h+='</table>';
+    h+='<div class="h2"><span class="n">D</span>Thử thách: bồn hoa tròn</div>';
+    h+='<div class="instr" style="margin-top:0">Lăn thước quanh một bồn hoa (hoặc gốc cây) tròn. Chu vi C ≈ <span style="display:inline-block;width:18mm;border-bottom:.35mm dotted #777"></span> m. Vậy đường kính d = C : 3,14 ≈ <span style="display:inline-block;width:18mm;border-bottom:.35mm dotted #777"></span> m.</div>';
+    return h+foot(pg);
+  }
+
+  /* =================== HĐ 4: BẢNG LUYỆN TÍNH =================== */
+  function genTable(r){
+    var rows=[],used={};
+    function take(pool,n,give,toD){
+      shuffle(r,pool).forEach(function(v){var d=rd(toD(v));if(n>0&&!used[d]){used[d]=1;rows.push({give:give,d:d});n--;}});
+    }
+    function id(v){return v;}
+    if(st.l===1){
+      take([2,3,4,5,6,7,8,9,10,11,12,14,15,16,18,20],6,"d",id);
+      take([1,2,3,4,5,6,7,8,9,10,11,12,13,15],4,"r",function(v){return v*2;});
+    }else{
+      take([15,25,35,45,55,65,75,85,95,105,125],3,"d",function(v){return v/10;});
+      take([12,15,25,35,45,65,75],1,"r",function(v){return v/5;});
+      take([11,13,14,16,17,18,19,22],2,"r",function(v){return v*2;});
+      take([2,4,5,6,8,10,12,15,20,25,30,50],4,"C",id);
+    }
+    rows=shuffle(r,rows);
+    rows.forEach(function(x){x.r=x.d/2;x.C=rd(PI*x.d);});
+    var A=sample(r,[3,4,5,6,7,8,9,10],1)[0];
+    return {rows:rows,bonusR:A};
+  }
+  function page4(D,pg){
+    var h=head("Bảng luyện tính chu vi",'Circumference practice');
+    h+='<div class="instr">Mỗi dòng cho biết <b>một</b> số. Em tìm hai số còn lại. Lấy π = 3,14. &nbsp;'+F+' &nbsp; '+F2+'</div>';
+    h+='<table class="rec"><tr><th style="width:12mm">#</th><th>Bán kính r</th><th>Đường kính d</th><th>Chu vi C</th></tr>';
+    D.rows.forEach(function(x,i){
+      function c(k,v){return x.give===k?'<td class="g"><b>'+vn(v)+' cm</b></td>':'<td></td>';}
+      h+='<tr style="height:12.5mm"><td>'+(i+1)+'</td>'+c("r",x.r)+c("d",x.d)+c("C",x.C)+'</tr>';
+    });
+    h+='</table>';
+    h+='<div class="h2">Suy nghĩ thêm</div><ol style="margin:0;padding-left:6mm">'+
+      '<li>Hình tròn A có đường kính gấp đôi hình tròn B. Chu vi hình tròn A gấp mấy lần chu vi hình tròn B? Vì sao?</li>'+
+      '<li>Một hình tròn có bán kính '+D.bonusR+' cm. Chu vi của nó dài hơn đường kính bao nhiêu xăng-ti-mét?</li></ol>';
+    h+='<div class="lines" style="margin-top:2mm"><div></div><div></div><div></div></div>';
+    return h+foot(pg);
+  }
+
+  /* =================== HĐ 5: THẺ TOÁN ĐỐ =================== */
+  function genProblems(r){
+    var P=[];
+    var d1=pick(r,[50,56,60,66,70]),n1=pick(r,[10,20,50,100]);
+    P.push({ic:"wheel",t:"Bánh xe đạp của Minh có đường kính "+d1+" cm.",q:"Mỗi vòng bánh xe lăn được bao nhiêu xăng-ti-mét? Bánh xe quay "+n1+" vòng thì xe đi được bao nhiêu mét?",
+      a:"1 vòng: 3,14 × "+d1+" = "+vn(PI*d1)+" cm. "+n1+" vòng: "+vn(PI*d1)+" × "+n1+" = "+vn(PI*d1*n1)+" cm = "+vn(PI*d1*n1/100)+" m."});
+    var D2=pick(r,[1.2,1.4,1.5,1.6]);
+    P.push({ic:"nia",t:"Cái nia tre phơi cà phê có đường kính "+vn(D2)+" m. Người ta viền mép nia bằng một vòng mây.",q:"Vòng mây dài bao nhiêu mét?",
+      a:"3,14 × "+vn(D2)+" = "+vn(PI*D2)+" m."});
+    var r3=pick(r,[40,45,50,60]);
+    P.push({ic:"well",t:"Miệng giếng hình tròn có bán kính "+r3+" cm. Bác An muốn làm một vòng sắt bọc quanh miệng giếng.",q:"Cần bao nhiêu xăng-ti-mét sắt?",
+      a:"2 × 3,14 × "+r3+" = "+vn(2*PI*r3)+" cm."});
+    var d4=pick(r,[60,70,80,90]);
+    P.push({ic:"table",t:"Bàn tròn trong quán cà phê có đường kính "+d4+" cm. Cô muốn dán dải ren quanh mép bàn.",q:"Dải ren dài bao nhiêu mét?",
+      a:"3,14 × "+d4+" = "+vn(PI*d4)+" cm = "+vn(PI*d4/100)+" m."});
+    var D5=pick(r,[20,30,40,50]),k5=pick(r,[2,3,4]);
+    P.push({ic:"lake",t:"Một hồ nước hình tròn có đường kính "+D5+" m. Bạn Lan chạy "+k5+" vòng quanh bờ hồ.",q:"Lan đã chạy được bao nhiêu mét?",
+      a:"1 vòng: 3,14 × "+D5+" = "+vn(PI*D5)+" m. "+k5+" vòng: "+vn(PI*D5*k5)+" m."});
+    var r8=pick(r,[10,12,15]);
+    P.push({ic:"clock",t:"Kim phút của đồng hồ treo tường dài "+r8+" cm.",q:"Sau 1 giờ, đầu kim phút đi được bao nhiêu xăng-ti-mét? Sau 30 phút thì sao?",
+      a:"1 giờ đầu kim đi một vòng: 2 × 3,14 × "+r8+" = "+vn(2*PI*r8)+" cm. 30 phút: nửa vòng = "+vn(PI*r8)+" cm."});
+    if(st.l===2){
+      var d6=pick(r,[10,15,20,25,30]);
+      P.push({ic:"rope",t:"Bạn Huy có một sợi dây đồng dài "+vn(PI*d6)+" cm. Huy uốn sợi dây thành một vòng tròn khít.",q:"Đường kính của vòng tròn là bao nhiêu?",
+        a:"d = "+vn(PI*d6)+" : 3,14 = "+d6+" cm."});
+      var d7=pick(r,[40,50,60,70]);
+      P.push({ic:"tree",t:"Các bạn dùng dây đo quanh thân một cây thông, được "+vn(PI*d7)+" cm.",q:"Thân cây thông có đường kính khoảng bao nhiêu xăng-ti-mét?",
+        a:"d = "+vn(PI*d7)+" : 3,14 = "+d7+" cm."});
+    }else{
+      var d6b=pick(r,[6,8,10,12]),n6=pick(r,[5,10,20]);
+      P.push({ic:"wheel",t:"Bánh xe ô tô đồ chơi có đường kính "+d6b+" cm. Bé Na đẩy xe cho bánh xe quay "+n6+" vòng.",q:"Xe đồ chơi đi được bao nhiêu xăng-ti-mét?",
+        a:"1 vòng: 3,14 × "+d6b+" = "+vn(PI*d6b)+" cm. "+n6+" vòng: "+vn(PI*d6b*n6)+" cm."});
+      var r7=pick(r,[20,25,30]);
+      P.push({ic:"nia",t:"Cái mâm tròn có bán kính "+r7+" cm.",q:"Mép mâm dài bao nhiêu xăng-ti-mét?",
+        a:"2 × 3,14 × "+r7+" = "+vn(2*PI*r7)+" cm."});
+    }
+    return shuffle(r,P);
+  }
+  var ICONS={
+    wheel:'<circle cx="8" cy="8" r="6.5" fill="none" stroke="#2f63c9" stroke-width="0.6"/><circle cx="8" cy="8" r="1" fill="#2f63c9"/><path d="M8 1.5V14.5M1.5 8H14.5M3.4 3.4L12.6 12.6M12.6 3.4L3.4 12.6" stroke="#2f63c9" stroke-width="0.3"/>',
+    nia:'<circle cx="8" cy="8" r="6.5" fill="#f6efe2" stroke="#8a6a3a" stroke-width="0.7"/><path d="M3 6H13M2.5 8H13.5M3 10H13M6 2.5V13.5M8 1.5V14.5M10 2.5V13.5" stroke="#c7a874" stroke-width="0.3"/>',
+    well:'<ellipse cx="8" cy="6" rx="6.5" ry="2.4" fill="#e6eef0" stroke="#5b6b6a" stroke-width="0.6"/><path d="M1.5 6V12.5A6.5 2.4 0 0 0 14.5 12.5V6" fill="none" stroke="#5b6b6a" stroke-width="0.6"/>',
+    table:'<ellipse cx="8" cy="5" rx="6.5" ry="2.2" fill="#f6efe2" stroke="#8a6a3a" stroke-width="0.6"/><path d="M8 7.2V14M5 14H11" stroke="#8a6a3a" stroke-width="0.7"/>',
+    lake:'<ellipse cx="8" cy="8.5" rx="7" ry="5.2" fill="#dcebf7" stroke="#2f63c9" stroke-width="0.6"/><path d="M4.5 8.5q1 -1 2 0t2 0t2 0" fill="none" stroke="#2f63c9" stroke-width="0.4"/>',
+    clock:'<circle cx="8" cy="8" r="6.5" fill="#fff" stroke="#1f2a2a" stroke-width="0.6"/><path d="M8 8V3M8 8L11 9.5" stroke="#1f2a2a" stroke-width="0.6" stroke-linecap="round"/>',
+    rope:'<circle cx="8" cy="8" r="6" fill="none" stroke="#c07a2c" stroke-width="0.9"/>',
+    tree:'<path d="M8 1.5L13 9H3Z" fill="#5cb39d"/><path d="M8 5L14 12.5H2Z" fill="#46a88c"/><rect x="7" y="12.5" width="2" height="2.5" fill="#8a6a3a"/>'
+  };
+  function cardHtml(p,i){
+    return '<div class="pc"><svg class="ill" width="12mm" height="12mm" viewBox="0 0 16 16">'+ICONS[p.ic]+'</svg>'+
+      '<div class="tn">Thẻ '+(i+1)+'</div><div class="tx" style="padding-right:12mm">'+p.t+'</div><div class="q">'+p.q+'</div>'+
+      '<div class="wk"><span>Bài giải</span><div></div><div></div><div></div><div></div></div></div>';
+  }
+  function page5(P,pgs){
+    var out=[];
+    for(var k=0;k<2;k++){
+      var h=head("Toán đố quanh em",'Word problem cards',false,true);
+      h+='<div class="cards">'+P.slice(k*4,k*4+4).map(function(p,j){return cardHtml(p,k*4+j);}).join("")+'</div>';
+      out.push(h+foot(pgs[k]));
+    }
+    var b=head("Toán đố của em",'Write your own problem',false,true);
+    b+='<div class="cards">';
+    for(var i=0;i<4;i++)b+='<div class="pc"><div class="tn">Toán đố của em</div><div style="font-size:3.6mm;margin-top:2mm">Người viết: <span style="display:inline-block;width:46mm;border-bottom:.35mm dotted #777"></span></div>'+
+      '<div style="font-size:3.4mm;color:#5b6b6a;margin-top:2mm">Đề bài (viết lời giải ở mặt sau thẻ):</div><div class="wk" style="margin-top:1mm"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>';
+    b+='</div>';
+    out.push(b+foot(pgs[2]));
+    return out;
+  }
+
+  /* =================== ĐÁP ÁN =================== */
+  function answers(G){
+    var b=[];
+    if(G.p2){
+      b.push('<div class="ans"><h3>HĐ 2 · Đa giác đuổi theo hình tròn</h3><p style="margin:0 0 1mm;font-size:3.5mm;color:#5b6b6a">Số đo lý thuyết khi các đa giác vừa khít khung tròn đường kính 10 cm. Số trẻ đo được có thể lệch vài milimét.</p><ul>'+
+        POLY.map(function(p){var s=10*Math.sin(Math.PI/p[1]);return '<li>'+p[0]+': cạnh ≈ '+vn(Math.round(s*100)/100)+' cm, chu vi ≈ '+vn(Math.round(polyPer(p[1])*100)/100)+' cm</li>';}).join("")+
+        '<li>Hình tròn: 31,4 cm. Chu vi đa giác tăng dần, càng lúc càng gần 31,4 cm. Đa giác 100 cạnh: khoảng 31,4 cm (31,41).</li></ul></div>');
+    }
+    if(G.p4){
+      b.push('<div class="ans"><h3>HĐ 4 · Bảng luyện tính chu vi</h3><ol>'+
+        G.p4.rows.map(function(x){return '<li>r = '+vn(x.r)+' cm · d = '+vn(x.d)+' cm · C = '+vn(x.C)+' cm</li>';}).join("")+
+        '</ol><p style="margin:1.5mm 0 0;font-size:3.7mm"><b>Suy nghĩ thêm:</b> 1) Gấp 2 lần, vì C = 3,14 × d: d gấp 2 thì C cũng gấp 2. 2) C = '+vn(2*PI*G.p4.bonusR)+' cm, d = '+(2*G.p4.bonusR)+' cm, dài hơn '+vn(2*PI*G.p4.bonusR-2*G.p4.bonusR)+' cm.</p></div>');
+    }
+    if(G.p5){
+      b.push('<div class="ans"><h3>HĐ 5 · Thẻ toán đố</h3><ol>'+G.p5.map(function(p){return '<li>'+p.a+'</li>';}).join("")+'</ol></div>');
+    }
+    if(G.p3){
+      b.push('<div class="ans"><h3>HĐ 3 · Thước bánh xe</h3><ul><li>d = 100 : 3,14 ≈ 31,8 cm; r ≈ 15,9 cm.</li><li>Phần đo: số vòng = số mét (mỗi vòng 1 m).</li></ul></div>');
+    }
+    return b;
+  }
+
+  /* =================== VẼ TOÀN BỘ =================== */
+  function render(){
+    var seed=st.s,on=PARTS.map(function(p,i){return !!(st.p&(1<<i));}),G={};
+    function R(i){return mulberry32((seed+i*7919)>>>0);}
+    if(on[2])G.p2=true;if(on[3])G.p3=true;
+    if(on[4])G.p4=genTable(R(4));
+    if(on[5])G.p5=genProblems(R(5));
+    var pages=[];
+    if(on[0])guidePages().forEach(function(h){pages.push({h:h,t:"gv"});});
+    if(on[1])pages.push({f:page1});
+    if(on[2])pages.push({f:page2});
+    if(on[3])pages.push({f:page3});
+    if(on[4])pages.push({f:function(pg){return page4(G.p4,pg);}});
+    if(on[5])pages.push({multi:3,f:function(pgs){return page5(G.p5,pgs);}});
+    // đánh số trang
+    var total=pages.reduce(function(s,p){return s+(p.multi||1);},0),n=0,html="";
+    function lab(){n++;return 'Mã đề '+code(st.s)+' · Trang '+n+'/'+total;}
+    pages.forEach(function(p){
+      if(p.t==="gv"){html+='<section class="page">'+p.h+foot(lab().replace(/^Mã đề \S+ · /,""))+'</section>';}
+      else if(p.multi){var labs=[];for(var i=0;i<p.multi;i++)labs.push(lab());p.f(labs).forEach(function(h){html+='<section class="page">'+h+'</section>';});}
+      else html+='<section class="page">'+p.f(lab())+'</section>';
+    });
+    if(!total)html='<div class="empty">Cô hãy chọn ít nhất một phần ở phía trên.</div>';
+    else if(st.a){
+      var B=answers(G);
+      if(B.length)html+='<section class="page">'+LOGO+'<div class="kicker">Dành cho giáo viên</div><div class="title">Đáp án – Chu vi hình tròn</div>'+B.join("")+foot('Mã đề '+code(st.s)+' · Đáp án')+'</section>';
+    }
+    document.getElementById("sheets").innerHTML=html;
+    window.__data=G;
+    [].forEach.call(document.querySelectorAll("#lv button"),function(b){b.classList.toggle("on",+b.dataset.v===st.l);});
+    [].forEach.call(document.querySelectorAll("#ans button"),function(b){b.classList.toggle("on",(+b.dataset.v===1)===st.a);});
+    [].forEach.call(document.querySelectorAll("#picks input"),function(c,i){c.checked=on[i];});
+    document.title=TITLE+" · Mã đề "+code(st.s)+" – Tiểu học TOMOE";
+    saveUrl();
+  }
+  var pk=document.getElementById("picks");
+  pk.innerHTML='<span style="color:#5b6b6a">Chọn phần in:</span>'+PARTS.map(function(p,i){return '<label><input type="checkbox" data-i="'+i+'"> '+p.name+'</label>';}).join("");
+  [].forEach.call(pk.querySelectorAll("input"),function(c){c.onchange=function(){var b=1<<(+c.dataset.i);st.p=c.checked?(st.p|b):(st.p&~b);render();};});
+  [].forEach.call(document.querySelectorAll("#lv button"),function(b){b.onclick=function(){st.l=+b.dataset.v;render();};});
+  [].forEach.call(document.querySelectorAll("#ans button"),function(b){b.onclick=function(){st.a=b.dataset.v==="1";render();};});
+  document.getElementById("shuffle").onclick=function(){st.s=newSeed();render();window.scrollTo(0,0);};
+  render();
+})();
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>
