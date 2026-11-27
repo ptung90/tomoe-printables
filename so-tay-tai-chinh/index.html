@@ -244,8 +244,10 @@ function fillChi(keep){
   const j=4*(+toSel.value)-2, max=Math.floor(j/2);
   chiSel.innerHTML="";
   for(let c=0;c<=max;c++){const o=document.createElement("option");o.value=c;o.textContent=`${c} / ${j} trang`;chiSel.appendChild(o)}
-  chiSel.value=Math.min(keep??2,max);
+  // mặc định: mỗi trải trang 1 trang thu (trái) | 1 trang chi (phải)
+  chiSel.value=Math.min(keep??max,max);
 }
+const chiIsMax=()=>+chiSel.value===chiSel.options.length-1;
 
 /* ---- đọc / ghi tùy chọn trên đường dẫn ---- */
 function readURL(){
@@ -257,7 +259,8 @@ function readURL(){
   if(q.has("ten"))$("#ten").value=q.get("ten").split("|").join("\n");
   if(q.has("moc"))$("#moc").value=q.get("moc");
   const t=+q.get("to");toSel.value=(t>=1&&t<=5)?t:2;
-  fillChi(q.has("chi")?+q.get("chi"):2);
+  // tham số "trangchi" chỉ có khi cô chọn ít trang chi hơn mặc định (tên mới, để bỏ qua "chi=2" cũ đã lưu trong app)
+  fillChi(q.has("trangchi")?+q.get("trangchi"):undefined);
 }
 function writeURL(){
   const q=new URLSearchParams();
@@ -265,7 +268,7 @@ function writeURL(){
   if($("#duan").value.trim())q.set("duan",$("#duan").value.trim());
   if($("#lop").value.trim())q.set("lop",$("#lop").value.trim());
   const names=getNames();if(names.length)q.set("ten",names.join("|"));
-  q.set("to",toSel.value);q.set("chi",chiSel.value);
+  q.set("to",toSel.value);if(!chiIsMax())q.set("trangchi",chiSel.value);
   q.set("moc",$("#moc").value);
   try{history.replaceState(null,"","?"+q.toString())}catch(e){}
 }
@@ -461,7 +464,7 @@ function applyNudge(){
 try{const v=JSON.parse(localStorage.getItem("so-tay-tai-chinh:nudge")||"null");if(v)NK.forEach(k=>{if(isFinite(v[k]))$("#"+k).value=v[k]})}catch(e){}
 $("#reset").addEventListener("click",()=>{NK.forEach(k=>$("#"+k).value=0);applyNudge()});
 readURL();
-document.querySelectorAll("input,textarea,select").forEach(e=>e.addEventListener("input",()=>{if(e===toSel)fillChi(+chiSel.value);render()}));
+document.querySelectorAll("input,textarea,select").forEach(e=>e.addEventListener("input",()=>{if(e===toSel)fillChi(chiIsMax()?undefined:+chiSel.value);render()}));
 $("#print").addEventListener("click",()=>window.print());
 addEventListener("resize",fit);
 render();
