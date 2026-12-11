@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tam giác vuông để cắt – Tiểu học TOMOE</title>
+<link rel="icon" href="../assets/logo-tomoe-t.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/worksheet.css">
+<style>
+  /* Trang in: lề 5 mm, mọi kích thước bên trong tính bằng mm thật để in đúng 100% */
+  .page{padding:5mm}
+  .tg-head{height:14mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .tg-head h2{margin:0;font-size:15pt;line-height:1.15;font-weight:700;letter-spacing:.02em}
+  .tg-head p{margin:1mm 0 0;font-size:9pt;color:#4a5763}
+  .tg-area{display:block;width:200mm;height:262mm}
+  .tg-foot{height:11mm;display:flex;align-items:center;gap:5mm;font-size:8pt;line-height:1.35;color:#4a5763}
+  .tg-foot p{margin:0;flex:1}
+  .tg-ruler{flex:none;width:56mm;height:9mm;display:block}
+  .tg-size{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+  .tg-size input{width:72px;font:600 14px var(--f-body);padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+  .tg-size[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="ws-ui">
+  <header>
+    <h1>Tam giác vuông để cắt</h1>
+    <p>Tờ A4 kẻ sẵn các tam giác vuông bằng nhau để in lên giấy màu rồi cắt, dùng cho các bài ghép hình (xem <a href="../tam-giac-kien-tao/">Tam giác kiến tạo xanh – 60 mẫu ghép</a>). Hai tam giác ghép thành một hình chữ nhật nên mỗi nhát cắt dùng chung cho hai miếng.</p>
+  </header>
+  <section class="ws-panel" aria-label="Tuỳ chọn">
+    <div class="ws-row" data-k="size">
+      <span class="lab">Cạnh góc vuông</span>
+      <button type="button" class="ws-chip" data-v="6x10">6 × 10 cm</button>
+      <button type="button" class="ws-chip" data-v="7.5x13">7,5 × 13 cm (30°–60°)</button>
+      <button type="button" class="ws-chip" data-v="9x15">9 × 15 cm</button>
+      <button type="button" class="ws-chip" data-v="5x8">5 × 8 cm</button>
+      <button type="button" class="ws-chip" data-v="custom">Tự chọn</button>
+      <span class="tg-size" hidden>
+        <input type="number" id="ca" min="2" max="19" step="0.1" aria-label="Cạnh thứ nhất (cm)"> ×
+        <input type="number" id="cb" min="2" max="26" step="0.1" aria-label="Cạnh thứ hai (cm)"> cm
+      </span>
+    </div>
+    <div class="ws-row" data-k="dir">
+      <span class="lab">Chiều miếng</span>
+      <button type="button" class="ws-chip" data-v="same">Cùng chiều</button>
+      <button type="button" class="ws-chip" data-v="mix">Một nửa lật ngược</button>
+    </div>
+    <div class="ws-row" data-k="fill">
+      <span class="lab">Màu</span>
+      <button type="button" class="ws-chip" data-v="none">Chỉ kẻ viền (in giấy màu)</button>
+      <button type="button" class="ws-chip" data-v="blue">Tô xanh</button>
+    </div>
+    <div class="ws-row" data-k="n">
+      <span class="lab">Số tờ</span>
+      <button type="button" class="ws-chip" data-v="1">1</button>
+      <button type="button" class="ws-chip" data-v="2">2</button>
+      <button type="button" class="ws-chip" data-v="3">3</button>
+      <button type="button" class="ws-chip" data-v="4">4</button>
+      <button type="button" class="ws-chip" data-v="6">6</button>
+    </div>
+    <div class="ws-actions">
+      <button type="button" class="ws-btn" id="print">In / Lưu PDF</button>
+      <span class="ws-status" aria-live="polite"></span>
+    </div>
+  </section>
+</div>
+<main class="ws-sheets"></main>
+
+<script>
+(function () {
+  'use strict';
+  var AREA_W = 200, AREA_H = 262;        // vùng xếp hình trên tờ A4 (mm)
+  var BLUE = '#066cb6';                  // cùng màu với trang Tam giác kiến tạo xanh
+  var state = { size: '6x10', dir: 'same', fill: 'none', n: '1', a: 6, b: 10 };
+
+  // ---- đọc / ghi trạng thái trên URL để gửi link ----
+  try {
+    var q = new URLSearchParams(location.search);
+    ['size', 'dir', 'fill', 'n'].forEach(function (k) { if (q.get(k)) state[k] = q.get(k); });
+    if (q.get('a')) state.a = parseFloat(q.get('a'));
+    if (q.get('b')) state.b = parseFloat(q.get('b'));
+  } catch (e) {}
+
+  var ui = document.querySelector('.ws-ui');
+  var sheets = document.querySelector('.ws-sheets');
+  var status = document.querySelector('.ws-status');
+  var custom = document.querySelector('.tg-size');
+  var ia = document.getElementById('ca'), ib = document.getElementById('cb');
+
+  ui.querySelectorAll('.ws-row[data-k]').forEach(function (row) {
+    row.querySelectorAll('.ws-chip').forEach(function (b) {
+      b.addEventListener('click', function () { state[row.dataset.k] = b.dataset.v; render(); });
+    });
+  });
+  [ia, ib].forEach(function (el) { el.addEventListener('input', function () {
+    state.a = parseFloat(ia.value); state.b = parseFloat(ib.value); render();
+  }); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+
+  function legs() {
+    if (state.size === 'custom') return [state.a, state.b];
+    var p = state.size.split('x').map(parseFloat);
+    if (state.size === '7.5x13') p = [7.5, 7.5 * Math.sqrt(3)];   // đúng tam giác 30°–60° (12,99 cm)
+    return p;
+  }
+  function fmt(x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); }
+
+  // ---- xếp hình chữ nhật a×b (mm) vào vùng W×H theo kiểu cắt thẳng (guillotine), xoay được ----
+  function pack(W, H, a, b) {
+    var memo = {};
+    function key(w, h) { return Math.round(w * 100) + ':' + Math.round(h * 100); }
+    function f(w, h) {
+      var k = key(w, h);
+      if (k in memo) return memo[k].n;
+      var best = { n: 0 };
+      [[a, b], [b, a]].forEach(function (pq) {
+        var p = pq[0], qq = pq[1];
+        if (p > w + 1e-6 || qq > h + 1e-6) return;
+        var s1 = 1 + f(w - p, qq) + f(w, h - qq);   // dải ngang trước
+        var s2 = 1 + f(w - p, h) + f(p, h - qq);    // dải dọc trước
+        if (s1 > best.n) best = { n: s1, p: p, q: qq, split: 1 };
+        if (s2 > best.n) best = { n: s2, p: p, q: qq, split: 2 };
+      });
+      memo[k] = best;
+      return best.n;
+    }
+    var out = [];
+    function place(x, y, w, h) {
+      f(w, h);
+      var m = memo[key(w, h)];
+      if (!m.n) return;
+      out.push({ x: x, y: y, w: m.p, h: m.q });
+      if (m.split === 1) { place(x + m.p, y, w - m.p, m.q); place(x, y + m.q, w, h - m.q); }
+      else { place(x + m.p, y, w - m.p, h); place(x, y + m.q, m.p, h - m.q); }
+    }
+    place(0, 0, W, H);
+    // lưới đều một chiều dễ cắt hơn: dùng lưới nếu nó được số miếng bằng cách xếp trộn
+    var grid = [[a, b], [b, a]].map(function (pq) {
+      var c = Math.floor(W / pq[0] + 1e-6), r = Math.floor(H / pq[1] + 1e-6), g = [];
+      for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push({ x: j * pq[0], y: i * pq[1], w: pq[0], h: pq[1] });
+      return g;
+    }).sort(function (g1, g2) { return g2.length - g1.length; })[0];
+    return grid.length >= out.length ? grid : out;
+  }
+
+  function sheetSvg(rects, mix) {
+    var minX = Infinity, minY = Infinity, maxX = 0, maxY = 0;
+    rects.forEach(function (r) { minX = Math.min(minX, r.x); minY = Math.min(minY, r.y); maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h); });
+    var dx = (AREA_W - (maxX - minX)) / 2 - minX, dy = (AREA_H - (maxY - minY)) / 2 - minY;
+    var blue = state.fill === 'blue';
+    var line = blue ? '#ffffff' : '#222222', lw = blue ? 0.6 : 0.3;
+    var body = rects.map(function (r, i) {
+      var x = r.x + dx, y = r.y + dy, X = x + r.w, Y = y + r.h;
+      var flip = mix && i % 2 === 1;
+      var d = flip ? 'M' + x + ' ' + y + 'L' + X + ' ' + Y : 'M' + x + ' ' + Y + 'L' + X + ' ' + y;
+      return '<rect x="' + x + '" y="' + y + '" width="' + r.w + '" height="' + r.h + '"/><path d="' + d + '"/>';
+    }).join('');
+    return '<svg class="tg-area" viewBox="0 0 ' + AREA_W + ' ' + AREA_H + '" role="img" aria-label="' + rects.length * 2 + ' tam giác vuông để cắt">' +
+      '<g fill="' + (blue ? BLUE : 'none') + '" stroke="' + line + '" stroke-width="' + lw + '" stroke-linejoin="miter">' + body + '</g></svg>';
+  }
+
+  function ruler() {
+    var ticks = '', labels = '';
+    for (var i = 0; i <= 10; i++) {              // vạch mỗi 0,5 cm, số ở mỗi cm
+      var x = 3 + i * 5, h = i % 2 ? 1.6 : 3;
+      ticks += '<line x1="' + x + '" y1="2" x2="' + x + '" y2="' + (2 + h) + '"/>';
+      if (i % 2 === 0) labels += '<text x="' + x + '" y="8.6">' + i / 2 + '</text>';
+    }
+    return '<svg class="tg-ruler" viewBox="0 0 56 9" aria-label="Thước kiểm tra 5 cm">' +
+      '<g stroke="#222" stroke-width="0.3"><line x1="3" y1="2" x2="53" y2="2"/>' + ticks + '</g>' +
+      '<g font-size="2.4" text-anchor="middle" fill="#222" font-family="Be Vietnam Pro, sans-serif">' + labels + '</g></svg>';
+  }
+
+  function render() {
+    ui.querySelectorAll('.ws-row[data-k]').forEach(function (row) {
+      row.querySelectorAll('.ws-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(state[row.dataset.k] === b.dataset.v)); });
+    });
+    custom.hidden = state.size !== 'custom';
+    if (state.size === 'custom') { if (document.activeElement !== ia) ia.value = state.a; if (document.activeElement !== ib) ib.value = state.b; }
+
+    var L = legs(), a = L[0], b = L[1];
+    if (!(a >= 2 && b >= 2)) { status.innerHTML = '<span class="warn">Nhập hai cạnh, mỗi cạnh từ 2 cm.</span>'; sheets.innerHTML = ''; return; }
+    var rects = pack(AREA_W, AREA_H, a * 10, b * 10);
+    if (!rects.length) { status.innerHTML = '<span class="warn">Tam giác này quá to so với tờ A4 (tối đa khoảng 20 × 26 cm).</span>'; sheets.innerHTML = ''; return; }
+
+    var n = rects.length * 2, pages = parseInt(state.n, 10) || 1;
+    var r = Math.min(a, b) / Math.max(a, b), is3060 = Math.abs(r - 1 / Math.sqrt(3)) < 0.01;
+    var sub = n + ' tam giác vuông bằng nhau · cạnh góc vuông ' + fmt(a) + ' cm và ' + fmt(b) + ' cm' + (is3060 ? ' (góc 30° và 60°)' : '');
+    var page = '<section class="page"><header class="tg-head"><h2>TAM GIÁC VUÔNG GHÉP HÌNH</h2><p>' + sub + '</p></header>' +
+      sheetSvg(rects, state.dir === 'mix') +
+      '<footer class="tg-foot"><p>In ở chế độ 100% / Actual size (không chọn “Fit to page”). Cắt theo tất cả các đường kẻ.<br>Thước kiểm tra: đoạn bên phải phải dài đúng 5 cm.</p>' + ruler() + '</footer></section>';
+    sheets.innerHTML = new Array(pages + 1).join(page);
+    status.innerHTML = '<b>' + n + '</b> tam giác mỗi tờ · <b>' + pages + '</b> tờ A4 dọc · tổng <b>' + n * pages + '</b> miếng';
+    fit();
+
+    try {
+      var q = new URLSearchParams();
+      if (state.size !== '6x10') q.set('size', state.size);
+      if (state.size === 'custom') { q.set('a', state.a); q.set('b', state.b); }
+      if (state.dir !== 'same') q.set('dir', state.dir);
+      if (state.fill !== 'none') q.set('fill', state.fill);
+      if (state.n !== '1') q.set('n', state.n);
+      var s = q.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+    } catch (e) {}
+  }
+
+  function fit() {
+    var z = Math.min(1, (document.documentElement.clientWidth - 32) / (210 * 96 / 25.4));
+    sheets.style.zoom = z < 1 ? String(Math.round(z * 1000) / 1000) : '';
+  }
+  window.addEventListener('resize', fit);
+  render();
+})();
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

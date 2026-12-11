@@ -112,6 +112,15 @@ window.PAGES = [
     icon: "📐",
     updated: "2026-10-23"
   },
+  {
+    path: "tam-giac-vuong-de-cat/",
+    title: "Tam giác vuông để cắt – tờ in ghép hình",
+    desc: "Tờ A4 kẻ sẵn tam giác vuông bằng nhau để in lên giấy màu rồi cắt, dùng với 60 mẫu ghép Tam giác kiến tạo. Chọn cỡ 6 × 10, 7,5 × 13 (30°–60°), 9 × 15, 5 × 8 cm hoặc tự nhập; tự xếp nhiều miếng nhất trên tờ; có thể lật một nửa số miếng, tô xanh, in nhiều tờ. Có thước 5 cm để kiểm tra in đúng 100%.",
+    subject: "Hình học",
+    tags: ["hình học", "tam giác vuông", "ghép hình", "tam giác kiến tạo", "cắt ghép", "giấy màu", "A4"],
+    icon: "✂️",
+    updated: "2026-12-11"
+  },
   // ---- Ngôn ngữ ----
   {
     path: "dong-thoi-gian-tieng-viet/",
