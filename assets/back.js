@@ -36,11 +36,11 @@
 
 // Collapsible option bar, shared by every page. Finds the page's top bar (.ws-ui, .controls, .toolbar,
 // .tp-bar or .bar), adds a ▴/▾ button at its end, and when collapsed keeps only the title and the print
-// button(s) on one thin line. The choice is remembered across pages (localStorage). Colours come from the page.
+// button(s) on one thin line. The choice is remembered across pages (localStorage). Styles: assets/ui.css.
 (function(){
   var KEY='tp-bar-collapsed';
-  var BAR_SEL='.ws-ui,body>.controls,.wrap>.controls,body>.toolbar,body>.tp-bar,body>.bar';
-  var TITLE_SEL='h1,.name,.tp-bar>b,.bar>span';
+  var BAR_SEL='.ws-ui,body>.controls,body>.toolbar,body>.tp-bar,body>.bar';
+  var TITLE_SEL='h1';
   var PRINT_SEL='[onclick*="print"],[data-act="print"],#print,#printbtn,.print,.print-btns';
 
   function init(){
@@ -48,21 +48,7 @@
     if(!bar||bar.querySelector('.tp-toggle'))return;
     bar.classList.add('tp-bar-host');
 
-    var css=document.createElement('style');
-    css.textContent=
-      // !important: some pages style every `button` inside their bar
-      '.tp-bar-host .tp-toggle{flex:none!important;align-self:center;width:24px!important;height:24px!important;margin:0 0 0 4px!important;'+
-        'padding:0!important;border-radius:50%!important;cursor:pointer;border:1px solid rgba(0,0,0,.18)!important;background:transparent!important;'+
-        'color:#555!important;font:700 11px/1 system-ui,sans-serif!important;box-shadow:none!important;opacity:.8}'+
-      '.tp-bar-host .tp-toggle:hover{opacity:1;border-color:currentColor!important}'+
-      '.tp-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}'+
-      '.tp-bar-host.tp-collapsed{flex-wrap:nowrap!important}'+
-      '.tp-bar-host.tp-collapsed .tp-hide{display:none!important}'+
-      '.tp-bar-host.tp-collapsed .tp-hold{flex-wrap:nowrap!important}'+
-      '.tp-bar-host.tp-collapsed .tp-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
-      '.tp-bar-host.tp-collapsed .tp-first-print{margin-left:auto!important}'+
-      '@media print{.tp-toggle{display:none!important}}';
-    document.head.appendChild(css);
+    // look (bar, toggle, collapsed state) is in assets/ui.css
 
     // the flex row the items live in: the bar itself, or its .inner wrapper
     var row=bar.querySelector(':scope>.inner')||bar;
@@ -74,8 +60,8 @@
 
     var btn=document.createElement('button');
     btn.type='button';btn.className='tp-toggle';
-    // sit right after the print button (end of the first line on most pages), else at the very end
-    var anchor=prints[0];
+    // sit right after the (last) print button: end of the first line on most pages, else at the very end
+    var anchor=prints[prints.length-1];
     while(anchor&&anchor.parentElement!==row)anchor=anchor.parentElement;
     if(anchor&&anchor.parentElement===row)row.insertBefore(btn,anchor.nextSibling);else row.appendChild(btn);
 

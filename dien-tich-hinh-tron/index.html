@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -80,10 +80,11 @@
     body[data-print="g"] .sheet:not([data-k="g"]) { display: none; }
   }
 </style>
+<link rel="stylesheet" href="../assets/ui.css">
 </head>
 <body>
 <div class="toolbar">
-  <div class="name">Diện tích hình tròn · mẫu cắt giấy màu + tờ hướng dẫn (A4)</div>
+  <h1 class="name"><img src="../assets/logo-tomoe-t.svg" alt="">Diện tích hình tròn · mẫu cắt giấy màu + tờ hướng dẫn (A4)</h1>
   <div class="ctl">Số hình quạt
     <div class="seg" id="segN" role="group" aria-label="Số hình quạt mỗi hình tròn">
       <button type="button" data-v="8">8</button>
@@ -92,7 +93,8 @@
       <button type="button" data-v="16">16</button>
     </div>
   </div>
-  <div class="ctl">In
+  <details class="hint"><summary>⚠ Lưu ý khi in</summary><p>Bấm nút để in riêng lên đúng loại giấy · khổ A4 · tỉ lệ 100% (không chọn “Vừa trang / Fit”). Màu nền của tờ 1–2 trên màn hình chỉ để xem trước — khi in chỉ ra nét cắt.</p></details>
+  <div class="ctl tp-end">In
     <div class="seg print-btns" role="group" aria-label="Chọn trang để in">
       <button type="button" data-print="1">Tờ 1 · giấy cam</button>
       <button type="button" data-print="2">Tờ 2 · giấy xanh lá</button>
@@ -100,7 +102,6 @@
       <button type="button" data-print="all">Tất cả</button>
     </div>
   </div>
-  <details class="hint"><summary>⚠ Lưu ý khi in</summary><p>Bấm nút để in riêng lên đúng loại giấy · khổ A4 · tỉ lệ 100% (không chọn “Vừa trang / Fit”). Màu nền của tờ 1–2 trên màn hình chỉ để xem trước — khi in chỉ ra nét cắt.</p></details>
 </div>
 
 <main class="sheets" id="sheets"></main>

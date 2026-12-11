@@ -1,0 +1,90 @@
+/* Giao diện chung trên màn hình cho mọi trang tomoe-printables: một màu nền trang và một kiểu thanh tuỳ chọn.
+   Link file này NGAY SAU <style> của trang (sau cả worksheet.css). Chỉ tác động lúc xem, không đổi bản in.
+   Màu nhấn của nút đang chọn vẫn theo từng trang.
+
+   Bố cục thanh:  [logo][Tên trang][i]  [nhóm tuỳ chọn …]  …  [nút phụ][In / Lưu PDF][▴]
+   Thanh dính đầu trang, nền trắng, viền dưới mảnh, cao 1–2 dòng. back.js gắn nút ▴/▾ thu gọn. */
+
+:root{
+  --tp-desk:#EEF3F1;   /* nền trang, quanh các tờ xem trước */
+  --tp-bar:#FFFFFF;    /* nền thanh tuỳ chọn */
+  --tp-line:#D6E1DB;
+  --tp-ink:#1D3331;
+  --tp-muted:#566C69;
+  --tp-font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+@media screen{
+  html,body{background:var(--tp-desk)!important}
+
+  /* ---------- khung thanh ---------- */
+  .ws-ui,body>.controls,body>.toolbar,body>.tp-bar,body>.bar{
+    position:sticky!important;top:0!important;z-index:50!important;
+    display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;gap:5px 14px!important;
+    margin:0!important;padding:5px 12px!important;min-height:36px;max-width:none!important;
+    background:var(--tp-bar)!important;color:var(--tp-ink);
+    border:0!important;border-bottom:1px solid var(--tp-line)!important;border-radius:0!important;
+    box-shadow:0 1px 6px rgba(16,24,40,.06)!important;backdrop-filter:none!important;
+    font-family:var(--tp-font)!important;font-size:13px;line-height:1.4;text-align:left}
+  body>.controls>.inner{flex:1 1 100%;max-width:none!important;margin:0!important;gap:5px 14px!important}
+
+  /* ---------- tên trang (luôn có logo Tomoe ở trước) ---------- */
+  .ws-ui h1,body>.controls h1,body>.toolbar h1,body>.tp-bar h1,body>.bar h1{
+    display:flex;align-items:center;gap:6px;margin:0 2px 0 0!important;padding:0;
+    font:700 15px/1.2 var(--tp-font)!important;color:var(--tp-ink)!important;letter-spacing:0;white-space:nowrap}
+  .ws-ui h1 img,body>.controls h1 img,body>.toolbar h1 img,body>.tp-bar h1 img,body>.bar h1 img{height:18px;width:auto;flex:none}
+  .ws-ui header{display:flex;align-items:center;gap:6px;min-width:0}
+  body>.bar>.sub,body>.tp-bar>.sub{color:var(--tp-muted);font-size:12.5px}
+
+  /* ---------- nhóm tuỳ chọn và nút (cỡ gọn) ---------- */
+  body>.controls .ctl,body>.controls .picks{font-size:12.5px;gap:3px 6px}
+  body>.controls .ctl.wide{flex-basis:auto}
+  body>.controls .lbl,body>.controls .count{font-size:12px}
+  body>.controls .seg button{font-size:12.5px;padding:3px 10px}
+  body>.controls .cchips{gap:4px}
+  body>.controls .cchips button{font-size:12px;padding:2px 8px}
+  body>.controls .btn{font-size:12.5px;padding:4px 12px}
+  body>.controls .picks{gap:2px 12px;align-items:center}
+  body>.controls .picks input{width:14px;height:14px}
+  body>.controls a{font-size:12.5px}
+  body>.controls select,body>.controls input[type=number],body>.controls input[type=text]{font-size:12.5px}
+  body>.toolbar .seg button,body>.toolbar .print{font-size:12.5px!important;padding:3px 10px!important}
+  body>.tp-bar>button,body>.bar>button{font:600 12.5px/1.4 var(--tp-font)!important;padding:4px 12px!important;border-radius:999px!important}
+  /* nút In (và các nút lệnh) luôn ở cuối thanh, dồn sang phải; nút ▴ sau cùng */
+  body>.controls>.inner>.spacer{order:8}
+  body>.controls>.inner>.btn{order:9}
+  .tp-bar-host .tp-toggle{order:10}
+  /* danh sách ô tick dài (.picks) xuống dòng riêng bên dưới; "Lưu ý khi in" đứng trước nút lệnh */
+  body>.controls>.inner>.picks{order:11;flex:1 1 100%}
+  body>.controls>.inner>details.hint{order:7}
+  body>.tp-bar>button:not(.tp-toggle),body>.bar>button:not(.tp-toggle),body>.toolbar>.tp-end{margin-left:auto!important}
+
+  /* ---------- nút (i) giới thiệu và nút "Lưu ý khi in": cùng một kiểu, bấm mới mở ---------- */
+  .ws-info,.info,.tp-info,details.hint{position:relative;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+  .ws-info>summary,.info>summary,.tp-info>summary{list-style:none;cursor:pointer;width:20px!important;height:20px!important;border-radius:50%;
+    border:1px solid var(--tp-line)!important;display:grid;place-items:center;font:700 12px/1 var(--tp-font)!important;color:var(--tp-muted)!important;background:none!important}
+  details.hint>summary{list-style:none;cursor:pointer;white-space:nowrap;font:600 12.5px/1.5 var(--tp-font);color:#8a4b12;background:#fff8ec;
+    border:1px solid #f0d9b5;border-radius:999px;padding:2px 10px}
+  .ws-info>summary::-webkit-details-marker,.info>summary::-webkit-details-marker,.tp-info>summary::-webkit-details-marker,details.hint>summary::-webkit-details-marker{display:none}
+  .ws-info[open]>summary,.info[open]>summary,.tp-info[open]>summary,
+  .ws-info>summary:hover,.info>summary:hover,.tp-info>summary:hover{border-color:var(--tp-ink)!important;color:var(--tp-ink)!important}
+  details.hint[open]>summary{border-color:#c98a1b}
+  .ws-info>.ws-pop,.info>p,.tp-info>p{position:absolute!important;left:0;top:26px!important;z-index:60;width:min(440px,86vw)!important;margin:0!important;
+    background:#fff!important;color:var(--tp-ink)!important;border:1px solid var(--tp-line)!important;border-radius:10px!important;padding:10px 12px!important;
+    font:400 13px/1.5 var(--tp-font)!important;box-shadow:0 8px 24px rgba(16,24,40,.16)!important}
+  details.hint>div,details.hint>p{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:60;width:min(460px,90vw);margin:0;color:#8a4b12;
+    background:#fff8ec;border:1px solid #f0d9b5;border-radius:8px;padding:8px 12px;font:400 12.5px/1.5 var(--tp-font);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+
+  /* ---------- nút thu gọn ▴/▾ (back.js gắn vào) ---------- */
+  .tp-bar-host .tp-toggle{flex:none!important;align-self:center;width:24px!important;height:24px!important;margin:0 0 0 4px!important;
+    padding:0!important;border-radius:50%!important;cursor:pointer;border:1px solid rgba(0,0,0,.18)!important;background:transparent!important;
+    color:#555!important;font:700 11px/1 system-ui,sans-serif!important;box-shadow:none!important;opacity:.8}
+  .tp-bar-host .tp-toggle:hover{opacity:1;border-color:currentColor!important}
+  .tp-bar-host .tp-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+  .tp-bar-host.tp-collapsed,.tp-bar-host.tp-collapsed>.inner{flex-wrap:nowrap!important}
+  .tp-bar-host.tp-collapsed .tp-hide{display:none!important}
+  .tp-bar-host.tp-collapsed .tp-hold{flex-wrap:nowrap!important}
+  .tp-bar-host.tp-collapsed .tp-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tp-bar-host.tp-collapsed .tp-first-print{margin-left:auto!important}
+}
+@media print{.tp-toggle{display:none!important}}

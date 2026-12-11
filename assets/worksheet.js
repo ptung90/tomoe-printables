@@ -30,7 +30,8 @@
   function newSeed() { return 1000 + Math.floor(Math.random() * 98999); }
 
   // the school's "T" sprout, top-right of every worksheet header; resolved next to this script
-  var LOGO = '<img class="ws-logo" alt="TOMOE" src="' + new URL('logo-tomoe-t.svg', document.currentScript.src).href + '">';
+  var LOGO_SRC = new URL('logo-tomoe-t.svg', document.currentScript.src).href;
+  var LOGO = '<img class="ws-logo" alt="TOMOE" src="' + LOGO_SRC + '">';
 
   // helpers handed to build()
   var ws = {
@@ -64,7 +65,7 @@
     var ui = document.createElement('div');
     ui.className = 'ws-ui';
     // compact bar: title + an (i) popover holding the intro, then the option groups and actions on the same line(s)
-    ui.innerHTML = '<header><h1>' + esc(cfg.title) + '</h1>' +
+    ui.innerHTML = '<header><h1><img src="' + LOGO_SRC + '" alt="">' + esc(cfg.title) + '</h1>' +
       (cfg.intro ? '<details class="ws-info"><summary title="Hướng dẫn" aria-label="Hướng dẫn">i</summary><div class="ws-pop"><p>' + cfg.intro + '</p></div></details>' : '') + '</header>' +
       '<section class="ws-panel" aria-label="Tuỳ chọn"></section>';
     var panel = ui.querySelector('.ws-panel');
