@@ -63,7 +63,9 @@
     // ---- build the screen UI ----
     var ui = document.createElement('div');
     ui.className = 'ws-ui';
-    ui.innerHTML = '<header><h1>' + esc(cfg.title) + '</h1>' + (cfg.intro ? '<p>' + cfg.intro + '</p>' : '') + '</header>' +
+    // compact bar: title + an (i) popover holding the intro, then the option groups and actions on the same line(s)
+    ui.innerHTML = '<header><h1>' + esc(cfg.title) + '</h1>' +
+      (cfg.intro ? '<details class="ws-info"><summary title="Hướng dẫn" aria-label="Hướng dẫn">i</summary><div class="ws-pop"><p>' + cfg.intro + '</p></div></details>' : '') + '</header>' +
       '<section class="ws-panel" aria-label="Tuỳ chọn"></section>';
     var panel = ui.querySelector('.ws-panel');
     options.forEach(function (o) {

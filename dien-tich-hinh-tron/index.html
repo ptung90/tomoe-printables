@@ -21,20 +21,23 @@
   body { font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 
   /* ---------- Thanh công cụ – chỉ hiện trên màn hình ---------- */
-  .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 20px; background: rgba(232, 236, 240, .94); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
-  .toolbar .name { font-weight: 600; font-size: 14px; margin-right: auto; }
-  .ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; padding: 5px 12px; background: rgba(232, 236, 240, .94); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+  .toolbar .name { font-weight: 600; font-size: 13.5px; margin-right: auto; }
+  .ctl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
   .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 2px; }
-  .seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 6px; cursor: pointer; }
+  .seg button { font: inherit; font-size: 12.5px; border: 0; background: transparent; color: var(--muted); padding: 3px 10px; border-radius: 6px; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
   .seg.print-btns button { color: var(--ink); }
   .seg button:hover { background: #eef1f4; }
   .seg button[aria-pressed="true"]:hover { background: var(--ink); }
-  .hint { width: 100%; margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .hint { position: relative; font-size: 12.5px; }
+  .hint > summary { list-style: none; cursor: pointer; white-space: nowrap; color: #8a4b12; background: #fff8ec; border: 1px solid #f0d9b5; border-radius: 999px; padding: 2px 10px; }
+  .hint > summary::-webkit-details-marker { display: none; }
+  .hint > p { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(460px, 90vw); margin: 0; color: #8a4b12; background: #fff8ec; border: 1px solid #f0d9b5; border-radius: 8px; padding: 8px 12px; line-height: 1.5; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
   @media (max-width: 720px) { .toolbar .name { width: 100%; } }
 
   /* ---------- Tờ A4 ---------- */
-  .sheets { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 24px 16px 56px; }
+  .sheets { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 14px 16px 56px; }
   .sheet { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .sheet-label { width: 210mm; max-width: 100%; font-size: 13px; line-height: 1.45; color: var(--muted); }
   .sheet-label b { color: var(--ink); font-weight: 600; }
@@ -97,7 +100,7 @@
       <button type="button" data-print="all">Tất cả</button>
     </div>
   </div>
-  <p class="hint">Bấm nút để in riêng lên đúng loại giấy · khổ A4 · tỉ lệ 100% (không chọn “Vừa trang / Fit”). Màu nền của tờ 1–2 trên màn hình chỉ để xem trước — khi in chỉ ra nét cắt.</p>
+  <details class="hint"><summary>⚠ Lưu ý khi in</summary><p>Bấm nút để in riêng lên đúng loại giấy · khổ A4 · tỉ lệ 100% (không chọn “Vừa trang / Fit”). Màu nền của tờ 1–2 trên màn hình chỉ để xem trước — khi in chỉ ra nét cắt.</p></details>
 </div>
 
 <main class="sheets" id="sheets"></main>

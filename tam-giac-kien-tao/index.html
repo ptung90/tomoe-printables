@@ -21,7 +21,7 @@
   html, body { margin: 0; background: var(--desk); color: var(--ink); }
   body { font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 
-  .toolbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding: 16px 16px 0; }
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 8px 16px 0; }
   .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 2px; }
   .seg button, .print { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--tri); color: #fff; }
@@ -65,6 +65,7 @@
     <button type="button" data-mode="uni" aria-pressed="false">Cùng cỡ tam giác</button>
   </div>
   <button type="button" class="print" onclick="window.print()">In / Lưu PDF (10 trang A4)</button>
+  <a class="print" href="../tam-giac-vuong-de-cat/" style="text-decoration:none">✂ Tờ tam giác để cắt</a>
 </div>
 <main class="sheets">
   <div class="sheet-wrap">
