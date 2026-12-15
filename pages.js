@@ -133,10 +133,10 @@ window.PAGES = [
   },
   {
     path: "dau-sac-dau-huyen/",
-    title: "Robot phân loại dấu sắc, dấu huyền",
-    desc: "Trò chơi trên máy tính cho lớp 1: máy đọc một từ, trẻ bấm ↑ (dấu sắc) hoặc ↓ (dấu huyền) để đẩy hộp vào đúng thùng. 106 từ có hình, 3 bộ: một tiếng vần dễ, vần khó, từ hai tiếng. Ba cấp: nghe, nghe + chữ, chỉ chữ (giấu mọi mẫu dấu). Giọng Microsoft HoaiMy ghi sẵn.",
+    title: "Robot phân loại thanh điệu",
+    desc: "Trò chơi trên máy tính cho lớp 1–2: máy đọc một tiếng, trẻ bấm nút có đường đi giống giọng để robot đẩy hộp vào đúng thùng. Mở dần từ 2 thanh (sắc, huyền; 106 từ có hình, 3 bộ) đến đủ 6 thanh; màn Giống hay khác luyện tai. Robot vui, buồn, nhảy theo câu trả lời. Mỗi bé một hồ sơ, bảng tiến bộ cho phụ huynh, thu được giọng bố mẹ. Giọng Microsoft HoaiMy ghi sẵn.",
     subject: "Ngôn ngữ",
-    tags: ["dấu thanh", "dấu sắc", "dấu huyền", "thanh điệu", "tiếng Việt", "lớp 1", "trò chơi", "tương tác", "đọc"],
+    tags: ["dấu thanh", "dấu sắc", "dấu huyền", "dấu hỏi", "dấu ngã", "dấu nặng", "thanh điệu", "tiếng Việt", "lớp 1", "lớp 2", "trò chơi", "tương tác", "đọc", "nghe"],
     icon: "🤖",
     updated: "2026-12-15"
   },

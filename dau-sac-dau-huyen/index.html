@@ -7,11 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Trò chơi phân biệt dấu sắc / dấu huyền. Màn chơi cố ý không có chữ "sắc", "huyền" nào (chính chúng là mẫu dấu). */
-:root{--wall:#fffaf0;--ink:#1d1d1f;--dark:#2b2f36;--steel:#8d97a5;--floor:#eadcbc;--s:#e5392e;--h:#2463d6;--brand:#2b2f36}
+/* Trò chơi phân biệt thanh điệu. Màn chơi cố ý không có chữ "sắc", "huyền"… nào (chính chúng là mẫu dấu):
+   thùng và nút chỉ vẽ đường đi của giọng. */
+:root{--wall:#fffaf0;--ink:#1d1d1f;--dark:#2b2f36;--steel:#8d97a5;--floor:#eadcbc;--brand:#2b2f36;--line:#d9e2de}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
-button,select{font:inherit;color:inherit}
+button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .dk{fill:var(--dark)}.st{fill:var(--steel)}.sdk{stroke:var(--dark)}
 body.read .ref{display:none!important}
@@ -23,58 +24,17 @@ body.read .ref{display:none!important}
 .seg button{border:0;background:#fff;cursor:pointer}
 .seg button+button{border-left:1px solid #D6E1DB}
 .seg button.on{background:var(--brand);color:#fff}
+.seg button:disabled{opacity:.4;cursor:default}
 .btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;cursor:pointer;font-weight:600}
+.btn.lt{background:#fff;color:var(--brand)}
 .spacer{flex:1}
 .dots{display:flex;gap:5px}
 .dots i{width:12px;height:12px;border-radius:50%;background:#d9e2de}
 .dots i.ok{background:var(--ink)}
 .dots i.late{background:#8a9894}
 .dots i.cur{background:transparent;box-shadow:inset 0 0 0 2.5px var(--ink)}
-.info p label{display:inline-flex;align-items:center;gap:6px;margin:6px 0}
-.info p select{font-size:13px;max-width:100%}
-.info p .tb{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
 .info p .note{display:block;color:#566C69;margin-top:6px}
-/* màn chơi: vừa một màn hình 1366×768 */
-.wrap{--w:min(1100px,calc((100dvh - 200px) * 16 / 9),100vw - 32px);width:var(--w);margin:12px auto 0}
-.stage{position:relative}
-.scene{display:block;width:100%;height:auto;background:var(--wall);border-radius:20px;border:4px solid var(--dark);box-shadow:0 2px 10px rgba(16,24,40,.08)}
-.roll{transform-box:fill-box;transform-origin:center}
-.run .roll{animation:spin .5s linear infinite}
-.run .belt-top{animation:slide .5s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes slide{to{stroke-dashoffset:-24}}
-.ramp{stroke:var(--steel);stroke-width:14;stroke-linecap:round}
-#flip{transform-box:view-box;transform-origin:555px 343px;transition:transform .2s}
-#eyes{transition:transform .2s}
-.bw{font:800 36px "Baloo 2",sans-serif;fill:#2b1a0a}
-.ms{fill:var(--s)}.mh{fill:var(--h)}
-.shake{animation:shake .3s}
-@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
-.over{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;background:rgba(255,250,240,.86);text-align:center;padding:16px;overflow:auto}
-.over.clear{background:none;pointer-events:none}
-.over[hidden],.parent[hidden]{display:none}
-.card{background:var(--wall);border:4px solid var(--dark);border-radius:22px;padding:16px 26px;max-width:540px}
-.card p{margin:0 0 12px}
-.bt{font-size:clamp(28px,4.5vw,44px);font-weight:800;line-height:1.05}
-.pic{font-size:clamp(56px,9vw,92px);line-height:1.1}
-.word{font-size:clamp(52px,8.5vw,88px);font-weight:800;line-height:1.05}
-.word .s{color:var(--s)}.word .h{color:var(--h)}
-.tag{font-size:19px;font-weight:700}
-.arr{font-size:64px;font-weight:800;line-height:1}.arr.s{color:var(--s)}.arr.h{color:var(--h)}
-.go{border:0;background:var(--dark);color:#fff;border-radius:16px;min-height:56px;padding:0 34px;font-size:24px;font-weight:800;cursor:pointer}
-.stars{font-size:56px;line-height:1;color:#e5a800;letter-spacing:6px}
-.parent{position:absolute;top:12px;left:16px;background:var(--dark);color:#fff;border-radius:12px;padding:4px 12px;font-size:15px}
-.parent b{font-size:20px}
-.hint svg{width:180px;height:180px;display:block;margin:0 auto}
-.keys{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;margin-top:12px}
-.big{border:4px solid var(--dark);border-radius:18px;min-height:64px;font-size:28px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 14px}
-.big:active{translate:0 3px}
-.up{background:var(--s)}.dn{background:var(--h)}
-.big kbd{font:inherit;font-size:1.4em;line-height:1}
-.again{background:#fff;color:var(--ink);font-size:17px}
-body.read .keys{grid-template-columns:1fr 1fr}
-@media(max-width:600px){.keys{grid-template-columns:1fr 1fr}.again{grid-column:1/-1;order:3;min-height:52px}}
-@media print{.controls,.keys{display:none!important}}
+@media print{.controls,.keys,.pp{display:none!important}}
 </style>
 <link rel="stylesheet" href="../assets/ui.css">
 </head>
@@ -82,62 +42,180 @@ body.read .keys{grid-template-columns:1fr 1fr}
 <div class="controls"><div class="inner">
   <h1><img src="../assets/logo-tomoe-t.svg" alt="">Robot phân loại thanh điệu</h1>
   <details class="info"><summary aria-label="Hướng dẫn">i</summary><p>
-    Trò chơi phân biệt <b>dấu sắc</b> và <b>dấu huyền</b> cho lớp 1. Máy đọc một tiếng, trẻ bấm <b>↑</b> (dấu sắc, giọng đi lên) hoặc <b>↓</b> (dấu huyền, giọng đi xuống) trên bàn phím hay nút to để đẩy hộp vào đúng thùng. Mỗi lượt 10 hộp (5 dấu sắc, 5 dấu huyền). <b>Bộ 1</b>: một tiếng, vần dễ (cá, mèo). <b>Bộ 2</b>: một tiếng, vần khó (chuối, thuyền). <b>Bộ 3</b>: từ hai tiếng, tiếng kia có thể mang dấu hỏi, ngã, nặng (quả chuối, bàn chải). Hình chỉ hiện ở cấp Nghe và sau khi trả lời, để trẻ không đoán từ qua hình.
-    <span class="note">Cấp <b>Chỉ chữ</b>: không đọc, giấu cả nét dấu vẽ trên thùng; trẻ tự nhìn nét dấu đi lên hay đi xuống khi đọc từ trái sang phải. Bấm sai sẽ hiện chấm chạy dọc theo nét dấu. Màn chơi cố ý không có chữ "sắc", "huyền" nào vì chính hai chữ đó là mẫu dấu.</span>
-    <label>Giọng đọc <select id="vs"></select></label><br>
-    <label><input type="checkbox" id="pm"> Bố mẹ / cô đọc (hiện chữ nhỏ ở góc)</label><br>
-    <button type="button" class="tb" id="tl">Thử loa</button>
-    <span class="note" id="vn"></span>
-    <span class="note" id="st"></span>
+    Trò chơi nghe và phân biệt thanh điệu cho lớp 1–2. Máy đọc một tiếng, trẻ bấm nút có đường đi giống giọng (đi lên, đi xuống, đi ngang, gãy…) để robot đẩy hộp vào đúng thùng. Mỗi lượt 10 hộp.
+    <span class="note"><b>Số thanh</b>: 2 = sắc, huyền (dùng Bộ 1–3: 106 từ có hình); 3 thêm ngang; 4 thêm nặng; 5 thêm hỏi; 6 thêm ngã. Từ 3 thanh trở lên và ở màn <b>Giống hay khác</b>, trò chơi dùng các nhóm tiếng cùng vần chỉ khác dấu (ma, má, mà, mả, mã, mạ).</span>
+    <span class="note"><b>Giống hay khác</b>: máy đọc hai tiếng, trẻ bấm ← nếu giống, → nếu khác. Đây là bước luyện tai trước khi phân loại.</span>
+    <span class="note">Cấp <b>Chỉ chữ</b>: không đọc, giấu nét dấu vẽ trên thùng; bấm sai sẽ hiện một chấm chạy theo đường giọng đúng. Tiếng nào bé hay sai sẽ quay lại nhiều hơn. Bấm vào robot để nghe lại.</span>
+    <span class="note">Bấm <b>Phụ huynh</b> để xem tiến bộ của từng bé, đổi tên, thu giọng bố mẹ, chọn giọng máy.</span>
   </p></details>
+  <div class="ctl"><span class="seg" id="kids" role="group" aria-label="Ai đang chơi"></span></div>
+  <div class="ctl"><span class="seg" id="md" role="group" aria-label="Màn chơi"><button data-m="sort">Phân loại</button><button data-m="sd">Giống hay khác</button></span></div>
   <div class="ctl"><span class="seg" id="lv" role="group" aria-label="Cấp độ"><button data-l="listen">Nghe</button><button data-l="both">Nghe + chữ</button><button data-l="read">Chỉ chữ</button></span></div>
+  <div class="ctl">Thanh <span class="seg" id="sg" role="group" aria-label="Số thanh"></span></div>
   <div class="ctl"><span class="seg" id="bo" role="group" aria-label="Bộ từ"><button data-b="1" title="Bộ 1: một tiếng, vần dễ">Bộ 1</button><button data-b="2" title="Bộ 2: một tiếng, vần khó">Bộ 2</button><button data-b="3" title="Bộ 3: từ hai tiếng">Bộ 3</button><button data-b="0" title="Trộn cả ba bộ">Bộ 1–3</button></span></div>
   <div class="ctl"><span class="dots" id="dots" aria-label="Tiến độ lượt chơi"></span></div>
   <span class="spacer"></span>
+  <button class="btn lt" id="ppb" aria-expanded="false">Phụ huynh</button>
   <button class="btn" id="again">↻ Chơi lại</button>
 </div></div>
 
+<style>
+/* màn chơi: vừa một màn hình 1366×768 */
+.wrap{--w:min(1100px,calc((100dvh - 200px) * 16 / 9),100vw - 32px);width:var(--w);margin:12px auto 0}
+.stage{position:relative}
+.scene{display:block;width:100%;height:auto;background:var(--wall);border-radius:20px;border:4px solid var(--dark);box-shadow:0 2px 10px rgba(16,24,40,.08)}
+.roll,.gear{transform-box:fill-box;transform-origin:center}
+.run .roll,.run .gear{animation:spin .5s linear infinite}
+.run .gear.b{animation-direction:reverse;animation-duration:.8s}
+.run .belt-top{animation:slide .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slide{to{stroke-dashoffset:-24}}
+.cloud{animation:drift 26s linear infinite}
+@keyframes drift{from{translate:-60px 0}to{translate:200px 0}}
+.ramp{stroke:var(--steel);stroke-linecap:round}
+#flip{transform-box:view-box;transform-origin:555px 343px;transition:transform .2s}
+.bw{font:800 36px "Baloo 2",sans-serif;fill:#2b1a0a}
+.shake{animation:shake .3s}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+/* robot */
+#robot{cursor:pointer;outline:none}
+#robot:focus-visible #hd{stroke:#e5392e}
+#rb{transform-box:fill-box;transform-origin:50% 100%}
+#head{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
+#eyes{transition:transform .2s}
+#eo{transform-box:fill-box;transform-origin:center}
+.blink #eo{transform:scaleY(.1)}
+#eh,#es,#mh,#ms,#mt{display:none}
+.happy #eo,.dance #eo,.sad #eo{display:none}
+.happy #eh,.dance #eh,.sad #es{display:inline}
+.happy #mi,.dance #mi,.sad #mi,.talk #mi{display:none}
+.happy #mh,.dance #mh,.sad #ms,.talk:not(.happy):not(.sad):not(.dance) #mt{display:inline}
+.talk.happy #mt,.talk.sad #mt{display:none}
+#mt{transform-box:fill-box;transform-origin:center;animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+#ck{opacity:0;transition:opacity .2s}
+.happy #ck,.dance #ck{opacity:.85}
+#ant{transition:fill .2s}
+.happy #ant,.dance #ant{fill:#2fbf71}.sad #ant{fill:#f0a020}.talk #ant{fill:#3aa0ff}
+.armL,.armR{transition:transform .25s}
+.armL{transform-box:fill-box;transform-origin:100% 0}
+.armR{transform-box:fill-box;transform-origin:0 0}
+.happy .armL{transform:rotate(110deg)}.happy .armR{transform:rotate(-110deg)}
+.sad .armL{transform:rotate(-12deg)}.sad .armR{transform:rotate(12deg)}
+.dance .armL{animation:waveL .45s ease-in-out infinite alternate}.dance .armR{animation:waveR .45s ease-in-out infinite alternate}
+@keyframes waveL{from{transform:rotate(60deg)}to{transform:rotate(140deg)}}
+@keyframes waveR{from{transform:rotate(-140deg)}to{transform:rotate(-60deg)}}
+.happy #rb{animation:hop .4s ease 2}.dance #rb{animation:hop .45s ease infinite}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.sad #head{transform:rotate(-9deg)}
+.wig #rb{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+#bub{opacity:0;transition:opacity .2s,transform .2s;transform-box:fill-box;transform-origin:0 100%;transform:scale(.6)}
+#bub.on{opacity:1;transform:scale(1)}
+.cf{transform-box:fill-box;transform-origin:center;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+/* lớp phủ */
+.over{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;background:rgba(255,250,240,.86);text-align:center;padding:16px;overflow:auto}
+.over.clear{background:none;pointer-events:none}
+.over[hidden],.parent[hidden]{display:none}
+.card{background:var(--wall);border:4px solid var(--dark);border-radius:22px;padding:16px 26px;max-width:560px}
+.card p{margin:0 0 12px}
+.bt{font-size:clamp(28px,4.5vw,44px);font-weight:800;line-height:1.05}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.legend svg{width:60px;height:44px;border-radius:12px;padding:4px}
+.pic{font-size:clamp(56px,9vw,92px);line-height:1.1}
+.word{font-size:clamp(48px,8vw,84px);font-weight:800;line-height:1.05}
+.op{color:var(--steel);padding:0 .2em}
+.rvi{width:110px;height:80px;display:block;margin:2px auto 0}
+.tag{font-size:19px;font-weight:700}
+.go{border:0;background:var(--dark);color:#fff;border-radius:16px;min-height:56px;padding:0 34px;font-size:24px;font-weight:800;cursor:pointer}
+.stars{font-size:56px;line-height:1;color:#e5a800;letter-spacing:6px}
+.parent{position:absolute;top:12px;left:16px;background:var(--dark);color:#fff;border-radius:12px;padding:4px 12px;font-size:15px}
+.parent b{font-size:20px}
+.hint svg{width:220px;height:160px;display:block;margin:0 auto}
+/* nút to */
+.keys{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr)) auto;gap:10px;margin-top:12px}
+.big{border:4px solid var(--dark);border-radius:18px;min-height:60px;font-size:22px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.big:active{translate:0 3px}
+.big svg{height:40px;width:54px;flex:none}
+.big kbd{font:inherit;background:rgba(255,255,255,.25);border-radius:10px;padding:0 9px}
+.again{background:#fff;color:var(--ink);font-size:16px;padding:0 16px}
+@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys.many{grid-template-columns:repeat(3,minmax(0,1fr))}.again{grid-column:1/-1;min-height:46px}.big kbd{display:none}}
+</style>
 <div class="wrap">
 <div class="stage">
-  <svg class="scene" id="scene" viewBox="0 0 960 540" role="img" aria-label="Băng chuyền đưa hộp tới chỗ rẽ: đi lên là thùng dấu sắc, đi xuống là thùng dấu huyền">
+  <svg class="scene" id="scene" viewBox="0 0 960 540" role="img" aria-label="Nhà máy: băng chuyền đưa hộp tới chỗ rẽ, mỗi đường rẽ dẫn vào một thùng màu; robot đứng cạnh băng chuyền">
+    <!-- tường, cửa sổ, ống -->
+    <rect x="470" y="40" width="250" height="150" rx="14" fill="#cfeaf7" stroke="#2b2f36" stroke-width="5"/>
+    <circle cx="672" cy="82" r="20" fill="#ffd23f"/>
+    <clipPath id="win"><rect x="472" y="42" width="246" height="146" rx="12"/></clipPath>
+    <g clip-path="url(#win)"><g class="cloud"><path d="M520 120a18 18 0 0 1 30-14a22 22 0 0 1 40 8a14 14 0 0 1-4 28h-60a12 12 0 0 1-6-22z" fill="#fff"/></g></g>
+    <rect x="470" y="40" width="250" height="150" rx="14" fill="none" stroke="#2b2f36" stroke-width="5"/>
+    <path d="M595 42v146M472 115h246" stroke="#2b2f36" stroke-width="5"/>
+    <path d="M0 230h40q20 0 20-20v-40" fill="none" stroke="#c9b48a" stroke-width="14"/>
+    <circle cx="190" cy="232" r="30" class="gear" fill="none" stroke="#8d97a5" stroke-width="12" stroke-dasharray="9 7"/>
+    <circle cx="190" cy="232" r="13" fill="#8d97a5"/>
+    <circle cx="234" cy="188" r="20" class="gear b" fill="none" stroke="#b5bdc8" stroke-width="10" stroke-dasharray="7 6"/>
+    <circle cx="234" cy="188" r="8" fill="#b5bdc8"/>
     <rect y="505" width="960" height="35" style="fill:var(--floor)"/>
     <path d="M30 20h120l-25 70h-70z" class="dk"/>
     <rect x="55" y="90" width="70" height="14" rx="4" class="st"/>
-    <g transform="translate(250 70)">
-      <line x1="60" y1="0" x2="60" y2="-22" class="sdk" stroke-width="5"/>
-      <circle cx="60" cy="-26" r="9" style="fill:var(--s)"/>
-      <rect width="120" height="90" rx="22" fill="#ffd23f" class="sdk" stroke-width="5"/>
-      <rect x="16" y="18" width="88" height="46" rx="14" class="dk"/>
-      <g id="eyes"><circle cx="42" cy="41" r="9" fill="#fff"/><circle cx="78" cy="41" r="9" fill="#fff"/></g>
-      <path d="M44 76q16 9 32 0" class="sdk" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- robot -->
+    <g id="robot" transform="translate(296 44)" tabindex="0" role="button" aria-label="Robot: bấm để nghe lại">
+      <g id="rb">
+        <rect x="38" y="180" width="14" height="112" class="dk"/><rect x="68" y="180" width="14" height="112" class="dk"/>
+        <path class="armL" d="M22 118q-26 12-30 46" fill="none" stroke="#2b2f36" stroke-width="10" stroke-linecap="round"/>
+        <path class="armR" d="M98 118q26 12 30 46" fill="none" stroke="#2b2f36" stroke-width="10" stroke-linecap="round"/>
+        <rect x="50" y="86" width="20" height="20" class="dk"/>
+        <rect x="18" y="102" width="84" height="84" rx="18" fill="#ffd23f" stroke="#2b2f36" stroke-width="5"/>
+        <rect x="32" y="116" width="56" height="40" rx="10" class="dk"/>
+        <text id="chest" x="60" y="145" text-anchor="middle" fill="#ffd23f" style="font:800 22px 'Baloo 2',sans-serif">★0</text>
+        <circle cx="42" cy="170" r="5" fill="#e5392e"/><circle cx="60" cy="170" r="5" fill="#2fbf71"/><circle cx="78" cy="170" r="5" fill="#3aa0ff"/>
+        <g id="head">
+          <line x1="60" y1="0" x2="60" y2="-22" class="sdk" stroke-width="5"/>
+          <circle id="ant" cx="60" cy="-26" r="9" fill="#e5392e"/>
+          <rect id="hd" width="120" height="90" rx="22" fill="#ffd23f" class="sdk" stroke-width="5"/>
+          <rect x="16" y="14" width="88" height="48" rx="14" class="dk"/>
+          <g id="eyes">
+            <g id="eo"><circle cx="42" cy="38" r="9" fill="#fff"/><circle cx="78" cy="38" r="9" fill="#fff"/></g>
+            <path id="eh" d="M32 42q10-14 20 0M68 42q10-14 20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <g id="es"><circle cx="42" cy="42" r="7" fill="#fff"/><circle cx="78" cy="42" r="7" fill="#fff"/><path d="M31 32l17-6M89 32l-17-6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+          </g>
+          <g id="ck"><circle cx="22" cy="72" r="7" fill="#ff8fa3"/><circle cx="98" cy="72" r="7" fill="#ff8fa3"/></g>
+          <path id="mi" d="M46 74q14 8 28 0" class="sdk" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path id="mh" d="M42 69q18 20 36 0z" fill="#2b2f36"/>
+          <path id="ms" d="M46 80q7-8 14-3t14-3" class="sdk" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse id="mt" cx="60" cy="75" rx="11" ry="7" fill="#2b2f36"/>
+        </g>
+      </g>
+      <g transform="translate(118 -36)"><g id="bub">
+        <path d="M0 0h70a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12h-48l-14 12 2-12h-10a12 12 0 0 1-12-12v-30a12 12 0 0 1 12-12z" transform="translate(12 0)" fill="#fff" stroke="#2b2f36" stroke-width="4"/>
+        <text id="bt" x="53" y="38" text-anchor="middle" style="font:800 28px 'Baloo 2',sans-serif"></text>
+      </g></g>
     </g>
     <rect x="80" y="364" width="18" height="141" class="dk"/>
     <rect x="470" y="364" width="18" height="141" class="dk"/>
     <rect x="40" y="326" width="525" height="40" rx="20" class="dk"/>
     <g id="rolls"></g>
     <line class="belt-top" x1="46" y1="328" x2="558" y2="328" stroke-width="6" stroke-dasharray="14 10" style="stroke:var(--steel)"/>
-    <line x1="565" y1="326" x2="775" y2="205" class="ramp"/>
-    <line x1="565" y1="360" x2="775" y2="420" class="ramp"/>
+    <rect x="792" y="60" width="14" height="445" class="dk"/><rect x="874" y="60" width="14" height="445" class="dk"/>
+    <g id="ramps"></g>
     <g id="flip"><path d="M550 335l72 4v8l-72 4z" class="dk"/><circle cx="555" cy="343" r="13" class="st"/></g>
-    <rect x="792" y="315" width="14" height="190" class="dk"/><rect x="874" y="315" width="14" height="190" class="dk"/>
-    <rect x="770" y="215" width="140" height="100" rx="12" style="fill:var(--s)"/>
-    <line class="ref" x1="798" y1="295" x2="828" y2="240" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
-    <path d="M872 298V238M852 260l20-22 20 22" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="770" y="425" width="140" height="80" rx="12" style="fill:var(--h)"/>
-    <line class="ref" x1="798" y1="442" x2="828" y2="490" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
-    <path d="M872 436V492M852 470l20 22 20-22" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="bins"></g>
     <g id="box" style="opacity:0">
       <rect x="-60" y="-42" width="120" height="84" rx="8" fill="#d89b5b" class="sdk" stroke-width="4"/>
       <rect x="-58" y="-40" width="116" height="12" fill="#f0d29a" opacity=".8"/>
       <g id="bc"></g>
     </g>
+    <g id="fx"></g>
   </svg>
   <div class="parent" id="pc" hidden></div>
   <div class="over clear" id="rv" hidden></div>
   <div class="over" id="start">
     <div class="card">
-      <p class="bt">Sắc lên, huyền xuống</p>
-      <p>Máy đọc một tiếng. Giọng đi <b>lên</b> thì bấm <b>↑</b>, hộp lên thùng đỏ. Giọng đi <b>xuống</b> thì bấm <b>↓</b>, hộp xuống thùng xanh.</p>
+      <p class="bt" id="sub"></p>
+      <div class="legend" id="leg"></div>
+      <p id="howto"></p>
       <button class="go" id="go">Bắt đầu</button>
     </div>
   </div>
@@ -150,87 +228,292 @@ body.read .keys{grid-template-columns:1fr 1fr}
     </div>
   </div>
 </div>
-<div class="keys">
-  <button class="big up" id="bu" aria-label="Lên"><kbd>↑</kbd></button>
-  <button class="big again ref" id="ba">Nghe lại (phím cách)</button>
-  <button class="big dn" id="bd" aria-label="Xuống"><kbd>↓</kbd></button>
+<div class="keys" id="keys"></div>
 </div>
+
+<style>
+.pp{width:min(1100px,100vw - 32px);margin:18px auto 60px;display:grid;gap:12px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.pp[hidden]{display:none}
+.pp section{background:#fff;border:1px solid #D6E1DB;border-radius:14px;padding:12px 18px 16px;box-shadow:0 1px 6px rgba(16,24,40,.05)}
+.pp h2{font-size:18px;line-height:1.25;margin:2px 0 8px}
+.pp h3{font-size:15px;margin:14px 0 4px}
+.pp p{margin:4px 0 8px}
+.pp ul{margin:4px 0;padding-left:20px}
+.rows{display:grid;gap:4px}
+.r{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) minmax(0,12em);gap:10px;align-items:center;font-size:14px}
+.r .lb{display:flex;align-items:center;gap:6px}
+.r .lb svg{width:28px;height:20px;flex:none}
+.bar{height:12px;background:#e7eeea;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,7em) minmax(0,1fr)}.r .tx{grid-column:2}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wc{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--dark);border-radius:999px;padding:0 11px;min-height:36px;background:#fff;font:700 17px "Baloo 2",sans-serif}
+button.wc{cursor:pointer}
+.wc.on{background:var(--dark);color:#fff}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid #e7eeea}
+.fam .vp{grid-column:1/-1;font-size:14px}
+.fam .vp:empty{display:none}
+.tb{min-height:36px;border:1.5px solid var(--dark);border-radius:10px;background:var(--dark);color:#fff;padding:0 14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.tb.lt{background:#fff;color:var(--ink)}
+.tb.rec{background:#e5392e;border-color:#e5392e}
+.tb input{display:none}
+.set{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.set label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.set select,.set input[type=text]{min-height:36px;font-size:15px;border-radius:8px;border:1.5px solid #b8c7c1;background:#fff;padding:0 10px;max-width:100%}
+.set input[type=checkbox]{width:18px;height:18px;accent-color:var(--dark)}
+.note{font-size:14px;color:#566C69}
+pre.cp{white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;background:#EEF3F1;border-radius:8px;padding:10px;overflow-x:auto}
+</style>
+<div class="pp" id="pp" hidden>
+<section>
+  <h2>Tiến bộ của <span id="kn"></span></h2>
+  <div id="stats"></div>
+  <p class="chips"><button class="tb lt" id="cp">Chép tóm tắt</button><span id="cpm" class="note"></span></p>
+  <div id="cpf"></div>
+  <p class="note" id="sug"></p>
+  <p class="note">Tiến bộ lưu trong trình duyệt này, mỗi bé một hồ sơ riêng. Mở trên máy khác sẽ là hồ sơ mới.</p>
+</section>
+<section>
+  <h2>Các bé</h2>
+  <div class="set"><label>Đổi tên bé đang chọn <input type="text" id="rn" placeholder="Tên hiển thị"></label><button class="tb" id="rk">Đổi tên</button></div>
+  <div class="set" style="margin-top:8px"><label>Thêm bé <input type="text" id="nk" placeholder="Tên hiển thị"></label><button class="tb" id="ak">Thêm</button></div>
+</section>
+<section>
+  <h2>Giọng bố mẹ</h2>
+  <p>Thu từng nhóm một: bấm <b>● Thu</b>, đọc lần lượt các tiếng trong nhóm theo đúng thứ tự, nghỉ khoảng 1 giây giữa hai tiếng, rồi bấm <b>■ Dừng</b>. Trang tự cắt thành từng tiếng để nghe lại rồi lưu. Không dùng được micro (ví dụ khi mở trong app Tomoe) thì thu bằng điện thoại rồi bấm <b>Tải file</b>. File chỉ có một tiếng thì trang sẽ hỏi đó là tiếng nào.</p>
+  <div class="set"><label><input type="checkbox" id="ur"> Dùng giọng bố mẹ khi có</label></div>
+  <p class="note">Thứ tự giọng: bố mẹ thu → HoaiMy ghi sẵn → giọng máy. Màn Giống hay khác luôn đọc hai tiếng bằng cùng một giọng. Giọng thu lưu trong trình duyệt này.</p>
+  <p class="note" id="vsum"></p>
+  <div id="vl"></div>
+</section>
+<section>
+  <h2>Giọng máy</h2>
+  <div class="set">
+    <label>Giọng đọc <select id="vs"></select></label>
+    <label><input type="checkbox" id="pm"> Bố mẹ / cô đọc (hiện chữ nhỏ ở góc)</label>
+    <button class="tb" id="tl">Thử loa</button>
+  </div>
+  <p class="note" id="vn"></p>
+  <p class="note" id="st"></p>
+</section>
 </div>
 
 <script src="words.js"></script>
 <script src="voice/clips.js"></script>
 <script>
 {
-const W=(window.WORDS||[]).map(([w,p,b])=>[w.normalize('NFC'),p||'',b]);
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const scene=$('scene'),box=$('box');
-const tone=w=>{const d=w.normalize('NFD');return d.includes('́')?'s':d.includes('̀')?'h':''};
+const scene=$('scene'),box=$('box'),robot=$('robot');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const mark=(w,svg)=>{const t=tone(w);return [...w.normalize('NFC')].map(c=>/[̀́]/.test(c.normalize('NFD'))?(svg?`<tspan class="m${t}">${c}</tspan>`:`<span class="${t}">${c}</span>`):esc(c)).join('')};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- thanh điệu ---------- */
+const TONES={
+  s:{n:'sắc',c:'#e5392e',p:'M6 34L54 8',m:'<line x1="-8" y1="12" x2="8" y2="-12"/>',f:[[0,440],[1,880]]},
+  x:{n:'ngã',c:'#d97000',p:'M6 28L24 17L30 29L54 6',m:'<path d="M-15 4q7.5-13 15 0t15 0"/>',f:[[0,480],[.45,640],[.5,520],[1,940]]},
+  z:{n:'ngang',c:'#14806f',p:'M6 18H54',m:'',f:[[0,560],[1,561]]},
+  r:{n:'hỏi',c:'#8a3fd1',p:'M6 14Q26 48 54 12',m:'<path d="M-9-9q3-8 11-6q7 3 3 9q-3 3-4 5v6"/>',f:[[0,560],[.45,370],[1,640]]},
+  f:{n:'huyền',c:'#2463d6',p:'M6 10L54 32',m:'<line x1="-8" y1="-12" x2="8" y2="12"/>',f:[[0,700],[1,350]]},
+  j:{n:'nặng',c:'#6e4422',p:'M6 14L36 32',dot:[46,35],m:'<circle r="7" cy="4" fill="#fff" stroke="none"/>',f:[[0,520],[1,300]],d:.22}
+};
+const ORDER=['s','x','z','r','f','j'];
+const STAGES=[{t:'sf',n:'2 thanh: sắc, huyền'},{t:'sfz',n:'3 thanh: thêm ngang'},{t:'sfzj',n:'4 thanh: thêm nặng'},{t:'sfzjr',n:'5 thanh: thêm hỏi'},{t:'sfzjrx',n:'6 thanh: thêm ngã'}];
+const SD={eq:{n:'Giống',c:'#14806f',p:'M12 15H48M12 31H48',f:[[0,523],[1,524]]},ne:{n:'Khác',c:'#d97000',p:'M12 15H48M12 31H48M38 5L22 41',f:[[0,523],[.5,523],[.52,392],[1,392]]}};
+const MK={'́':'s','̀':'f','̉':'r','̃':'x','̣':'j'};
+const tone6=w=>{for(const c of w.normalize('NFD'))if(MK[c])return MK[c];return 'z'};
+const tone2=w=>{const d=w.normalize('NFD');return d.includes('́')?'s':d.includes('̀')?'f':''};
+const isMk=c=>[...c.normalize('NFD')].some(d=>MK[d]);
+const mark=(w,svg)=>[...String(w).normalize('NFC')].map(c=>{if(!isMk(c))return esc(c);const col=TONES[tone6(c)].c;return svg?`<tspan style="fill:${col}">${esc(c)}</tspan>`:`<span style="color:${col}">${esc(c)}</span>`}).join('');
+function contour(id,col,sw){
+  const t=TONES[id]||SD[id];
+  return `<path d="${t.p}" fill="none" style="stroke:${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`+(t.dot?`<circle cx="${t.dot[0]}" cy="${t.dot[1]}" r="${sw*.8}" style="fill:${col}"/>`:'');
+}
+const icon=(id,col,sw,cls)=>`<svg viewBox="0 0 60 44" ${cls?`class="${cls}"`:''} aria-hidden="true">${contour(id,col,sw)}</svg>`;
+const tn=t=>TONES[t]?TONES[t].n:'?';
+
+/* ---------- kho từ (words.js) ---------- */
+const W=(window.WORDS||[]).map(([w,p,b,g])=>{w=w.normalize('NFC');return{w,p:p||'',b:+b,g:g||'',t:+b===4?tone6(w):tone2(w)}}).filter(x=>x.t);
+const FAMS=Object.values(W.filter(x=>x.b===4).reduce((a,x)=>((a[x.g]=a[x.g]||[]).push(x),a),{}));
+
+/* ---------- lưu trong trình duyệt ---------- */
 let store={};try{store=JSON.parse(localStorage.getItem('bcdt')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('bcdt',JSON.stringify(store))}catch(e){}};
-let level=store.level||'listen';
-let bk=store.bo===undefined?1:+store.bo;
+const saveStore=()=>{try{localStorage.setItem('bcdt',JSON.stringify(store))}catch(e){}};
+const DK='dsdh-v2';
+let DB={kids:[{id:'be-1',name:'Bé 1'},{id:'be-2',name:'Bé 2'}],cur:'be-1',d:{}};
+try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o&&Array.isArray(o.kids)&&o.kids.length)DB={kids:o.kids,cur:o.cur,d:o.d||{}}}catch(e){}
+let saveT=0;
+function saveDB(){clearTimeout(saveT);saveT=setTimeout(()=>{
+  for(const k of Object.values(DB.d)){const ks=Object.keys(k.days||{}).sort();for(const x of ks.slice(0,Math.max(0,ks.length-150)))delete k.days[x]}
+  try{localStorage.setItem(DK,JSON.stringify(DB))}catch(e){status('Không lưu được tiến bộ: '+e.message)}},300)}
 
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>dkey(new Date());
+const lastDays=n=>Array.from({length:n},(_,k)=>{const d=new Date();d.setDate(d.getDate()-k);return dkey(d)});
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+
+/* ---------- trạng thái ---------- */
+let kid=null,kd=null,mode='sort',level='listen',stage=0,bk=1,bins=[];
+let round=[],res=[],i=0,first=0,tries=0,streak=0,busy=true,cur=null,gameTok=0;
+const status=m=>{$('st').textContent=m};
+const enabled=()=>ORDER.filter(t=>STAGES[stage].t.includes(t));
+const KB={ArrowUp:'↑',ArrowDown:'↓',ArrowRight:'→',ArrowLeft:'←'};
+function binsFor(){
+  if(mode==='sd')return ['eq','ne'].map((id,k)=>({id,c:SD[id].c,lab:SD[id].n,m:'',keys:[k?'ArrowRight':'ArrowLeft',String(k+1)]}));
+  return enabled().map((t,k)=>({id:t,c:TONES[t].c,lab:TONES[t].n,m:TONES[t].m,keys:[{s:'ArrowUp',f:'ArrowDown',z:'ArrowRight'}[t],String(k+1)].filter(Boolean)}));
+}
+
+/* ---------- vẽ máy ---------- */
 $('rolls').innerHTML=Array.from({length:10},(_,k)=>{const x=65+k*50;return `<g class="roll"><circle cx="${x}" cy="346" r="13" class="st"/><rect x="${x-2}" y="335" width="4" height="22" class="dk"/></g>`}).join('');
+function renderScene(){
+  const N=bins.length,top=60,bot=505,gap=12,h=Math.min(112,(bot-top-(N-1)*gap)/N),sp=N>1?(bot-top-h)/(N-1):0;
+  bins.forEach((b,k)=>{b.y=top+k*sp;b.h=h;b.cy=b.y+h/2});
+  $('ramps').innerHTML=bins.map(b=>`<line class="ramp" x1="565" y1="343" x2="772" y2="${b.cy.toFixed(1)}" stroke-width="${N>3?10:14}"/>`).join('');
+  $('bins').innerHTML=bins.map(b=>{
+    const s=Math.min(1.15,(b.h-14)/44),ms=Math.min(1,b.h/96);
+    return `<rect x="770" y="${b.y.toFixed(1)}" width="140" height="${b.h.toFixed(1)}" rx="12" fill="${b.c}"/>`+
+      (b.m?`<g class="ref" transform="translate(806 ${b.cy.toFixed(1)}) scale(${ms.toFixed(2)})" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">${b.m}</g>`:'')+
+      `<g transform="translate(${b.m?836:810} ${(b.cy-22*s).toFixed(1)}) scale(${s.toFixed(2)})">${contour(b.id,'#fff',7)}</g>`;
+  }).join('');
+}
+function renderKeys(){
+  const c=$('keys');c.style.setProperty('--n',bins.length);c.classList.toggle('many',bins.length>3);
+  c.innerHTML=bins.map(b=>`<button class="big" data-b="${b.id}" style="background:${b.c}" aria-label="${b.lab}">${icon(b.id,'#fff',6)}<kbd>${KB[b.keys[0]]||b.keys[0]}</kbd></button>`).join('')+
+    `<button class="big again ref" data-a="1">Nghe lại (phím cách)</button>`;
+}
+function renderStart(){
+  $('sub').textContent=mode==='sd'?'Hai tiếng giống hay khác?':stage===0?'Sắc lên, huyền xuống':'Giọng đi đường nào, hộp vào thùng đó';
+  $('leg').innerHTML=bins.map(b=>`<svg viewBox="0 0 60 44" style="background:${b.c}" aria-hidden="true">${contour(b.id,'#fff',6)}</svg>`).join('');
+  $('howto').textContent=mode==='sd'
+    ?'Máy đọc hai tiếng. Giống nhau thì bấm ← (thùng trên), khác nhau thì bấm → (thùng dưới).'
+    :stage===0?'Máy đọc một tiếng. Giọng đi lên thì bấm ↑, hộp lên thùng đỏ. Giọng đi xuống thì bấm ↓, hộp xuống thùng xanh.'
+    :'Máy đọc một tiếng. Nghe giọng đi lên, đi xuống, đi ngang hay gãy, rồi bấm nút có đường giống vậy. Phím ↑ ↓ → hoặc số 1–'+bins.length+'.';
+}
+const speaker='<path d="M-24 -9h10l14-12v42l-14-12h-10z" fill="#2b1a0a"/><path d="M8 -10q8 10 0 20M16 -18q15 18 0 36" fill="none" stroke="#2b1a0a" stroke-width="5" stroke-linecap="round"/>';
+function renderBox(){
+  const bc=$('bc');let wd=120;
+  if(!cur)bc.innerHTML='';
+  else if(mode==='sd')bc.innerHTML=`<g transform="translate(-26 0) scale(.72)">${speaker}</g><g transform="translate(30 0) scale(.72)">${speaker}</g>`;
+  else if(level==='listen')bc.innerHTML=cur.p?`<text y="19" text-anchor="middle" font-size="52">${esc(cur.p)}</text>`:speaker;
+  else{bc.innerHTML=`<text y="16" text-anchor="middle" class="bw">${mark(cur.w,true)}</text>`;try{wd=Math.max(120,bc.querySelector('text').getComputedTextLength()+44)}catch(e){}}
+  const r=box.querySelectorAll('rect');
+  r[0].setAttribute('x',-wd/2);r[0].setAttribute('width',wd);r[1].setAttribute('x',-wd/2+2);r[1].setAttribute('width',wd-4);
+}
+function pchip(){
+  const c=$('pc'),show=$('pm').checked&&cur&&!busy&&(mode==='sd'||level==='listen');
+  c.hidden=!show;if(!show)return;
+  c.innerHTML='Bố mẹ đọc: <b></b>';c.lastChild.textContent=mode==='sd'?cur.a.w+' … '+cur.b.w:cur.w;
+}
+function dots(){$('dots').innerHTML=round.map((_,k)=>`<i class="${k<i?(res[k]?'ok':'late'):k===i&&cur?'cur':''}"></i>`).join('')}
 
-let voices=[],voice=null,ct=null,useC=false,uRef;
+/* ---------- robot ---------- */
+let roboT=0,bubT=0;
+function robo(st,ms){
+  clearTimeout(roboT);robot.classList.remove('happy','sad','dance');
+  if(st){void robot.getBBox();robot.classList.add(st)}
+  if(ms)roboT=setTimeout(()=>robot.classList.remove(st),ms);
+}
+function bubble(t,ms){clearTimeout(bubT);$('bt').textContent=t;$('bub').classList.add('on');bubT=setTimeout(()=>$('bub').classList.remove('on'),ms||1400)}
+const talk=on=>robot.classList.toggle('talk',!!on);
+function lookAt(x,y){$('eyes').style.transform=`translate(${clamp((x-356)/40,-7,7).toFixed(1)}px,${clamp((y-120)/40,-5,6).toFixed(1)}px)`}
+function chest(){$('chest').textContent='★'+first}
+if(!RM)setInterval(()=>{if(robot.classList.contains('happy')||robot.classList.contains('sad'))return;robot.classList.add('blink');setTimeout(()=>robot.classList.remove('blink'),140)},3300);
+function confetti(x,y,col){
+  if(RM)return;
+  const fx=$('fx'),cs=[col,'#ffd23f','#3aa0ff','#2fbf71','#ff8fa3'];
+  for(let k=0;k<16;k++){
+    const a=Math.random()*Math.PI*2,d=40+Math.random()*70,e=document.createElementNS('http://www.w3.org/2000/svg',k%3?'rect':'circle');
+    if(k%3){e.setAttribute('x',x-4);e.setAttribute('y',y-4);e.setAttribute('width',8);e.setAttribute('height',10)}else{e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',5)}
+    e.setAttribute('fill',cs[k%cs.length]);e.setAttribute('class','cf');
+    e.style.setProperty('--dx',(Math.cos(a)*d-40).toFixed(0)+'px');e.style.setProperty('--dy',(Math.sin(a)*d-30).toFixed(0)+'px');e.style.setProperty('--r',(Math.random()*540-270).toFixed(0)+'deg');
+    fx.appendChild(e);setTimeout(()=>e.remove(),950);
+  }
+}
+
+/* ---------- âm thanh ---------- */
+let ac;
+function ensureAC(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}return ac}
+function glide(pts,dur,type){
+  try{ensureAC();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||'sine';
+    o.frequency.setValueAtTime(pts[0][1],t);for(const[p,f]of pts.slice(1))o.frequency.exponentialRampToValueAtTime(f,t+p*dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(type?.08:.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.05);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.07)}catch(e){}
+}
+const beepBin=id=>{const t=TONES[id]||SD[id];glide(t.f,t.d||.38)};
+const buzz=()=>glide([[0,170],[1,150]],.35,'square');
+
+const CL=new Set(window.CLIPS||[]);
+const clipId=t=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(t.normalize('NFC'))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const hasClip=w=>CL.has(clipId(w));
+const au=new Audio();au.preload='auto';let unlocked=false;
+function unlock(){if(unlocked)return;try{au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';au.play().then(()=>{unlocked=true},()=>{})}catch(e){}}
+function playUrl(src){
+  return new Promise(r=>{
+    let to=0;const done=()=>{clearTimeout(to);au.onended=au.onerror=null;r()};
+    try{au.pause();au.src=src;au.onended=done;au.onerror=done;to=setTimeout(done,4000);
+      au.play().catch(e=>{if(e&&e.name==='NotAllowedError')status('Trình duyệt chặn âm thanh: bấm vào trang một lần rồi thử lại.');done()})}catch(e){done()}
+  });
+}
+let voices=[],voice=null,uRef,sayTok=0,curSrc=null;
 const hasTTS='speechSynthesis' in window;
 const rank=v=>(/microsoft/i.test(v.name)?4:0)+(/natural|online/i.test(v.name)?2:0)+(/google/i.test(v.name)?1:0);
-const status=m=>{$('st').textContent=m};
 function loadVoices(){
   voices=hasTTS?speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a)):[];
   const vs=$('vs');
-  const opts=(ct?['<option value="c">Giọng Claude</option>']:[]).concat(voices.map((v,k)=>`<option value="${k}">${esc(v.name)}</option>`));
-  vs.innerHTML=opts.length?opts.join(''):'<option>Không có giọng tiếng Việt</option>';
-  vs.disabled=!opts.length;
-  const k=voices.findIndex(v=>v.name===store.voice);
-  let pick;
-  if(k>=0)pick=k;
-  else pick=voices.length?0:null;
-  useC=pick==='c';voice=typeof pick==='number'?voices[pick]:null;
-  if(pick!==null)vs.value=String(pick);
-  if(!useC&&!voice&&!CL.size){
-    $('vn').textContent='Chưa tìm thấy giọng đọc tiếng Việt, nên chữ sẽ hiện nhỏ ở góc để bố mẹ đọc to. Hãy mở file này bằng Microsoft Edge (cần mạng) để có giọng Microsoft HoaiMy hoặc NamMinh, hoặc cài gói giọng nói Tiếng Việt trong Cài đặt Windows › Thời gian & ngôn ngữ › Giọng nói.';
+  vs.innerHTML=voices.length?voices.map((v,k)=>`<option value="${k}">${esc(v.name)}</option>`).join(''):'<option>Không có giọng tiếng Việt</option>';
+  vs.disabled=!voices.length;
+  const k=voices.findIndex(v=>v.name===store.voice),pick=k>=0?k:voices.length?0:null;
+  voice=pick===null?null:voices[pick];if(pick!==null)vs.value=String(pick);
+  const nClip=W.filter(x=>hasClip(x.w)).length;
+  if(!voice&&!CL.size&&!REC.size){
+    $('vn').textContent='Chưa tìm thấy giọng đọc tiếng Việt, nên chữ sẽ hiện nhỏ ở góc để bố mẹ đọc to. Hãy mở trang bằng Microsoft Edge để có giọng Microsoft HoaiMy hoặc NamMinh.';
     $('pm').checked=true;
   }else{
-    $('vn').textContent=(CL.size?`Giọng Microsoft HoaiMy ghi sẵn: ${nRec()}/${W.length} từ; từ nào chưa ghi thì dùng giọng chọn ở trên. `:'')+'Bấm phím ↑ hoặc ↓ trên bàn phím, hoặc nút to. Phím cách để nghe lại.';
+    $('vn').textContent=`Giọng HoaiMy ghi sẵn: ${nClip}/${W.length} tiếng; tiếng nào chưa ghi thì dùng giọng chọn ở trên.`;
     $('pm').checked=!!store.pm;
   }
   pchip();
 }
-const CL=new Set(window.CLIPS||[]);
-const clipId=t=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(t.normalize('NFC'))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
-const nRec=()=>W.filter(x=>CL.has(clipId(x[0]))).length;
-const au=new Audio();au.preload='auto';let unlocked=false;
-const SILENT='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-function playClip(id){try{au.pause();au.src='voice/'+id+'.mp3';au.play().catch(e=>{if(e&&e.name==='NotAllowedError')status('Trình duyệt chặn âm thanh: bấm vào trang một lần rồi thử lại.')})}catch(e){}}
-function unlock(){if(unlocked||!CL.size)return;try{au.src=SILENT;au.play().then(()=>{unlocked=true},()=>{})}catch(e){}}
-function say(w){
-  if(!w)return;
-  const id=clipId(w);
-  if(CL.has(id)){if(hasTTS)try{speechSynthesis.cancel()}catch(e){}playClip(id);return}
-  if(useC&&ct){
-    ct.speak(w,{language:'vi',rate:.8}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){ct=null;loadVoices()}if(c&&!/interrupt|replace|stopped/.test(c))status('Giọng Claude báo lỗi: '+c)});
-    return;
-  }
-  if(!voice||!hasTTS)return;
-  try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(w);uRef=u;
-    u.voice=voice;u.lang=voice.lang;u.rate=.75;
-    u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')status('Giọng máy báo lỗi: '+e.error)};
-    setTimeout(()=>speechSynthesis.speak(u),80);
-  }catch(e){status('Không đọc được: '+e.message)}
+function speakTTS(w){
+  if(!voice||!hasTTS)return Promise.resolve();
+  return new Promise(r=>{
+    let to=0;const done=()=>{clearTimeout(to);r()};
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(w);uRef=u;u.voice=voice;u.lang=voice.lang;u.rate=.75;
+      to=setTimeout(r,3500);u.onend=done;
+      u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')status('Giọng máy báo lỗi: '+e.error);done()};
+      setTimeout(()=>speechSynthesis.speak(u),80);
+    }catch(e){status('Không đọc được: '+e.message);done()}
+  });
 }
+function playBuf(buf){
+  return new Promise(r=>{try{ensureAC();const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.onended=()=>{if(curSrc===s)curSrc=null;r()};curSrc=s;s.start()}catch(e){r()}});
+}
+const BUF=new Map();
+async function playRec(w){
+  let b=BUF.get(w);
+  if(!b){ensureAC();b=await ac.decodeAudioData((await REC.get(w).arrayBuffer()).slice(0));BUF.set(w,b)}
+  return playBuf(b);
+}
+function stopAudio(){try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{au.pause()}catch(e){}if(hasTTS)try{speechSynthesis.cancel()}catch(e){}}
+async function say(ws){
+  const my=++sayTok;stopAudio();
+  const src=$('ur').checked&&ws.every(w=>REC.has(w))?'rec':ws.every(hasClip)?'clip':'tts';
+  talk(true);
+  for(let k=0;k<ws.length;k++){
+    if(my!==sayTok)return;
+    try{if(src==='rec')await playRec(ws[k]);else if(src==='clip')await playUrl('voice/'+clipId(ws[k])+'.mp3');else await speakTTS(ws[k])}catch(e){status('Không phát được: '+(e.message||e))}
+    if(k<ws.length-1)await wait(450);
+  }
+  if(my===sayTok)talk(false);
+}
+const play=()=>{if(cur)say(mode==='sd'?[cur.a.w,cur.b.w]:[cur.w])};
 
-let ac;
-function beep(d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;const f=d==='s'?[440,880]:d==='h'?[700,350]:[170,150];o.type=d?'sine':'square';o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.35);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(d?.18:.08,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.42)}catch(e){}}
-
+/* ---------- chuyển động ---------- */
 let bx=90,by=120,bs=1,bo=0;
-function place(){box.setAttribute('transform',`translate(${bx} ${by}) scale(${bs})`);box.style.opacity=bo}
+function place(){box.setAttribute('transform',`translate(${bx} ${by}) scale(${bs})`);box.style.opacity=bo;lookAt(bx,by)}
 function tw(x,y,ms,s=bs,o=bo){
   const x0=bx,y0=by,s0=bs,o0=bo;if(RM)ms=1;
   return new Promise(r=>{const t0=performance.now();
@@ -239,111 +522,347 @@ function tw(x,y,ms,s=bs,o=bo){
       if(k<1)requestAnimationFrame(f);else r()}
     requestAnimationFrame(f)})
 }
-const flip=d=>{$('flip').style.transform=d==='s'?'rotate(-28deg)':d==='h'?'rotate(28deg)':''};
-const look=d=>{$('eyes').style.transform=d==='s'?'translateY(-8px)':d==='h'?'translateY(8px)':''};
+function aim(b){$('flip').style.transform=b?`rotate(${(Math.atan2(b.cy-343,772-555)*180/Math.PI).toFixed(1)}deg)`:''}
 
-let run=0,round=[],res=[],i=0,first=0,tries=0,busy=true,w='',pic='',cnt={s:0,h:0},tt;
-function newRound(){
-  const sh=a=>a.sort(()=>Math.random()-.5),pool=W.filter(x=>!bk||x[2]===bk);
-  round=sh([...sh(pool.filter(x=>tone(x[0])==='s')).slice(0,5),...sh(pool.filter(x=>tone(x[0])==='h')).slice(0,5)]);
-  res=[];i=0;first=0;cnt={s:0,h:0};dots();
+/* ---------- chọn tiếng cho lượt ---------- */
+const BW=[4,3,2,1,.5];
+const boxOf=w=>{const s=kd&&kd.words[w];return s?s.box:0};
+const wt=it=>BW[boxOf(it.w)]||4;
+function pickW(a,wf){const ws=a.map(wf),tot=ws.reduce((s,v)=>s+v,0);let r=Math.random()*tot;for(let k=0;k<a.length;k++){r-=ws[k];if(r<=0)return a[k]}return a[a.length-1]}
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function takeW(pool,n){const out=[],p=[...pool];while(out.length<n&&p.length){const x=pickW(p,wt);out.push(x);p.splice(p.indexOf(x),1)}return out}
+function buildSort(){
+  if(stage===0){
+    const pool=W.filter(x=>x.b<=3&&(!bk||x.b===bk));
+    return shuffle([...takeW(pool.filter(x=>x.t==='s'),5),...takeW(pool.filter(x=>x.t==='f'),5)]);
+  }
+  const en=enabled(),pool=W.filter(x=>x.b===4&&en.includes(x.t)),out=[],used=new Set();
+  while(out.length<10){
+    const cand=pool.filter(x=>!used.has(x.w));if(!cand.length)break;
+    const a=pickW(cand,wt);used.add(a.w);out.push(a);
+    if(out.length<10){const pt=pool.filter(x=>x.g===a.g&&x.t!==a.t&&!used.has(x.w));if(pt.length){const b=pickW(pt,wt);used.add(b.w);out.push(b)}}
+  }
+  for(const t of en){
+    if(out.some(x=>x.t===t))continue;
+    const c=pool.filter(x=>x.t===t&&!used.has(x.w));if(!c.length)continue;
+    const cnt={};out.forEach(x=>cnt[x.t]=(cnt[x.t]||0)+1);
+    const ks=out.map((x,k)=>cnt[x.t]>1?k:-1).filter(k=>k>=0);if(!ks.length)continue;
+    const n=pickW(c,wt);used.add(n.w);out[ks[Math.floor(Math.random()*ks.length)]]=n;
+  }
+  return shuffle(out);
 }
-function dots(){$('dots').innerHTML=round.map((_,k)=>`<i class="${k<i?(res[k]?'ok':'late'):k===i&&w?'cur':''}"></i>`).join('')}
-const speaker='<path d="M-24 -9h10l14-12v42l-14-12h-10z" fill="#2b1a0a"/><path d="M8 -10q8 10 0 20M16 -18q15 18 0 36" fill="none" stroke="#2b1a0a" stroke-width="5" stroke-linecap="round"/>';
-function renderBox(){
-  const bc=$('bc'),lis=level==='listen';
-  bc.innerHTML=lis?(pic?`<text y="19" text-anchor="middle" font-size="52">${esc(pic)}</text>`:speaker):`<text y="16" text-anchor="middle" class="bw">${mark(w,true)}</text>`;
-  let wd=120;
-  if(!lis){try{wd=Math.max(120,bc.querySelector('text').getComputedTextLength()+44)}catch(e){}}
-  const r=box.querySelectorAll('rect');
-  r[0].setAttribute('x',-wd/2);r[0].setAttribute('width',wd);r[1].setAttribute('x',-wd/2+2);r[1].setAttribute('width',wd-4);
+function confW(a,b){
+  let n=0;for(const d of lastDays(14)){const x=kd.days[d];if(!x)continue;n+=((x.conf||{})[a+b]||0)+((x.conf||{})[b+a]||0)+((x.sdc||{})[[a,b].sort().join('')]||0)}return 1+n;
 }
-function pchip(){const c=$('pc');c.hidden=!($('pm').checked&&level==='listen'&&w&&!busy);c.innerHTML='Bố mẹ đọc: <b>'+esc(w)+'</b>'}
+function buildSD(){
+  const en=enabled(),fams=FAMS.map(f=>f.filter(x=>en.includes(x.t))).filter(f=>f.length>=2);
+  return shuffle([1,1,1,1,1,0,0,0,0,0]).map(s=>{
+    const f=fams[Math.floor(Math.random()*fams.length)],a=f[Math.floor(Math.random()*f.length)];
+    const b=s?a:pickW(f.filter(x=>x.t!==a.t),x=>confW(a.t,x.t));
+    return Math.random()<.5?{a,b,ans:s?'eq':'ne'}:{a:b,b:a,ans:s?'eq':'ne'};
+  });
+}
 
-async function next(){
+/* ---------- ghi tiến bộ ---------- */
+function day(){const d=today();return kd.days[d]||(kd.days[d]={rounds:0,tone:{},conf:{},sd:[0,0],sdc:{}})}
+function saveKidCfg(){Object.assign(kid,{stage,level,mode,bo:bk});saveDB()}
+function recordWrong(ans,chosen){
+  const d=day();
+  if(mode==='sd'){const k=ans==='ne'?[cur.a.t,cur.b.t].sort().join(''):'=';d.sdc[k]=(d.sdc[k]||0)+1}
+  else d.conf[ans+chosen]=(d.conf[ans+chosen]||0)+1;
+  saveDB();
+}
+function recordDone(ok){
+  const d=day();
+  if(mode==='sd'){d.sd[0]++;if(ok)d.sd[1]++}
+  else{
+    const a=d.tone[cur.t]||(d.tone[cur.t]=[0,0]);a[0]++;if(ok)a[1]++;
+    const ws=kd.words[cur.w]||(kd.words[cur.w]={box:0,n:0,ok:0});
+    ws.n++;if(ok)ws.ok++;ws.box=ok?Math.min(4,ws.box+1):0;
+  }
+  saveDB();
+}
+
+/* ---------- vòng chơi ---------- */
+function toStart(){
+  gameTok++;sayTok++;busy=true;cur=null;round=[];i=0;first=0;streak=0;stopAudio();talk(false);robo('');
+  bo=0;place();aim(null);lookAt(356,120);chest();
+  $('rv').hidden=true;$('rv').classList.add('clear');$('end').hidden=true;$('start').hidden=false;
+  renderStart();renderBox();pchip();dots();
+}
+function start(){
+  unlock();ensureAC();glide(TONES.s.f,.38);
+  $('rv').hidden=true;$('rv').classList.add('clear');$('start').hidden=true;$('end').hidden=true;gameTok++;robo('');
+  round=mode==='sd'?buildSD():buildSort();res=[];i=0;first=0;streak=0;chest();
+  bubble('👋',1000);
+  next(gameTok);
+}
+async function next(tk){
+  if(tk!==gameTok)return;
   if(i>=round.length)return finish();
-  const r=run;
-  [w,pic]=round[i];tries=0;busy=true;pchip();dots();renderBox();flip('');look('');
+  cur=round[i];tries=0;busy=true;pchip();dots();renderBox();aim(null);
   bx=90;by=110;bs=.5;bo=0;place();
   await tw(90,125,200,.7,1);await tw(90,284,380,1,1);
+  if(tk!==gameTok)return;
   scene.classList.add('run');await tw(470,284,1300);scene.classList.remove('run');
-  if(r!==run)return;
-  busy=false;pchip();if(level!=='read')say(w);
+  if(tk!==gameTok)return;
+  busy=false;pchip();if(mode==='sd'||level!=='read')play();
 }
-async function answer(d){
-  if(busy)return;busy=true;const r=run;flip(d);look(d);beep(d);pchip();
-  if(d===tone(w)){
-    if(d==='s'){await tw(565,282,220);await tw(760,168,520);await tw(840,250,320,.6,0)}
-    else{await tw(565,300,220);await tw(760,370,520);await tw(840,470,320,.6,0)}
-    if(r!==run)return;
-    cnt[d]++;res[i]=tries===0;if(tries===0)first++;
+async function answer(id){
+  if(busy||!cur)return;
+  const b=bins.find(x=>x.id===id);if(!b)return;
+  const tk=gameTok,ans=mode==='sd'?cur.ans:cur.t;
+  busy=true;aim(b);beepBin(id);pchip();lookAt(800,b.cy);
+  if(id===ans){
+    const ok=tries===0,sc=clamp(b.h/105,.45,1);
+    if(ok){first++;streak++}else streak=0;
+    robo(streak>=3&&streak%3===0?'dance':'happy',streak>=3&&streak%3===0?1800:1100);chest();
+    bubble(streak>=3&&streak%3===0?'🎉':mode==='sort'&&cur.p?cur.p:ok?'⭐':'👍',1500);
+    await tw(565,284,220);await tw(748,b.cy-34*sc,520,sc);await tw(840,b.cy,320,sc*.6,0);
+    confetti(840,b.cy,b.c);
+    if(tk!==gameTok)return;
+    res[i]=ok;recordDone(ok);
     const rv=$('rv');
-    rv.innerHTML=`<div class="card">${pic?`<div class="pic">${pic}</div>`:''}<div class="word">${mark(w,false)}</div><div class="arr ${d}">${d==='s'?'↑':'↓'}</div></div>`;
-    rv.hidden=false;say(w);await wait(1800);rv.hidden=true;
-    if(r!==run)return;
-    i++;next();
+    rv.innerHTML=mode==='sd'
+      ?`<div class="card"><div class="word">${mark(cur.a.w)}<span class="op">${cur.ans==='eq'?'=':'≠'}</span>${mark(cur.b.w)}</div></div>`
+      :`<div class="card">${cur.p?`<div class="pic">${esc(cur.p)}</div>`:''}<div class="word">${mark(cur.w)}</div>${icon(cur.t,TONES[cur.t].c,6,'rvi')}</div>`;
+    rv.hidden=false;play();await wait(mode==='sd'?2600:1900);rv.hidden=true;
+    if(tk!==gameTok)return;
+    i++;next(tk);
   }else{
-    tries++;
-    await tw(535,d==='s'?262:302,220);beep('');
+    if(tries===0)recordWrong(ans,id);
+    tries++;streak=0;robo('sad',1100);bubble('🤔',1200);
+    await tw(535,284+clamp((b.cy-343)*.12,-22,22),220);buzz();
     scene.classList.add('shake');await tw(470,284,300);scene.classList.remove('shake');
-    flip('');look('');
-    if(level==='read')await hint(tone(w));
-    if(r!==run)return;
+    if(tk!==gameTok)return;
+    aim(null);
+    if(mode==='sort'&&level==='read')await hint(ans);
+    if(tk!==gameTok)return;
     busy=false;pchip();
-    if(level!=='read'){await wait(450);say(w)}
+    if(mode==='sd'||level!=='read'){await wait(450);if(tk===gameTok)play()}
   }
 }
 async function hint(t){
-  const rv=$('rv'),a=t==='s'?[160,40]:[40,160];
+  const rv=$('rv'),p=TONES[t].p;
   rv.classList.remove('clear');
-  rv.innerHTML=`<div class="card hint"><svg viewBox="0 0 200 200" aria-hidden="true"><line x1="50" y1="${a[0]}" x2="150" y2="${a[1]}" style="stroke:var(--ink)" stroke-width="18" stroke-linecap="round"/><circle r="15" fill="#ffd23f" stroke="#2b2f36" stroke-width="4" cx="50" cy="${a[0]}"><animate attributeName="cx" values="50;150" dur="1.3s" repeatCount="indefinite"/><animate attributeName="cy" values="${a[0]};${a[1]}" dur="1.3s" repeatCount="indefinite"/></circle></svg></div>`;
+  rv.innerHTML=`<div class="card hint"><svg viewBox="0 0 60 44" aria-hidden="true">${contour(t,'#1d1d1f',5)}<circle r="4" fill="#ffd23f" stroke="#2b2f36" stroke-width="1.5"><animateMotion dur="1.3s" repeatCount="indefinite" path="${p}"/></circle></svg></div>`;
   rv.hidden=false;await wait(2800);rv.hidden=true;rv.classList.add('clear');
 }
 function finish(){
-  w='';busy=true;pchip();dots();
+  cur=null;busy=true;pchip();dots();
   const L=round.length||1,st=first>=L-1?3:first>=L*.7?2:1;
   $('stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);
   $('endt').textContent=`Đúng ngay lần đầu: ${first}/${round.length}`;
-  $('end').hidden=false;
+  $('end').hidden=false;robo('dance');bubble(st===3?'🏆':'🎉',2500);
+  if(st===3){confetti(356,120,'#ffd23f');setTimeout(()=>confetti(600,200,'#e5392e'),250)}
+  day().rounds++;saveDB();renderStats();
 }
-function start(){run++;$('rv').hidden=true;$('rv').classList.add('clear');unlock();$('start').hidden=true;$('end').hidden=true;beep('s');newRound();next()}
 
-function setLevel(l){
-  level=l;store.level=l;save();document.body.classList.toggle('read',l==='read');
-  for(const b of $('lv').children){const on=b.dataset.l===l;b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on)}
-  if(w){renderBox();pchip();if(!busy&&l!=='read')say(w)}
+/* ---------- hồ sơ ---------- */
+function renderKids(){$('kids').innerHTML=DB.kids.map(k=>`<button data-k="${esc(k.id)}" class="${kid&&kid.id===k.id?'on':''}" aria-pressed="${kid&&kid.id===k.id}">${esc(k.name)}</button>`).join('')}
+function renderSeg(){
+  const tog=(el,f)=>{for(const b of el.children){const on=f(b);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}};
+  tog($('md'),b=>b.dataset.m===mode);
+  tog($('lv'),b=>b.dataset.l===level);for(const b of $('lv').children)b.disabled=mode==='sd';
+  tog($('sg'),b=>+b.dataset.s===stage);
+  tog($('bo'),b=>+b.dataset.b===bk);for(const b of $('bo').children)b.disabled=mode==='sd'||stage>0;
+  document.body.classList.toggle('read',mode==='sort'&&level==='read');
 }
-$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(b.dataset.l)});
-function setBo(b,go){
-  bk=b;store.bo=b;save();
-  for(const x of $('bo').children){const on=+x.dataset.b===b;x.setAttribute('aria-pressed',String(on));x.classList.toggle('on',on)}
-  if(go&&$('start').hidden)start();
+function applyUI(){renderSeg();bins=binsFor();renderScene();renderKeys()}
+function loadKid(id){
+  kid=DB.kids.find(k=>k.id===id)||DB.kids[0];DB.cur=kid.id;
+  kd=DB.d[kid.id]||(DB.d[kid.id]={words:{},days:{}});kd.words=kd.words||{};kd.days=kd.days||{};
+  stage=clamp(+kid.stage||0,0,STAGES.length-1);level=['listen','both','read'].includes(kid.level)?kid.level:(store.level||'listen');
+  mode=kid.mode==='sd'?'sd':'sort';bk=kid.bo===undefined?(store.bo===undefined?1:+store.bo):+kid.bo;
+  saveDB();renderKids();applyUI();toStart();renderStats();
 }
-$('bo').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setBo(+b.dataset.b,true)});
+function slug(n){return n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('be-'+Date.now())}
+
+/* ---------- bảng tiến bộ ---------- */
+function agg(n){
+  const a={tone:{},conf:{},sd:[0,0],sdc:{},rounds:0};
+  for(const k of lastDays(n)){const d=kd.days[k];if(!d)continue;a.rounds+=d.rounds||0;
+    for(const[t,v]of Object.entries(d.tone||{})){const x=a.tone[t]||(a.tone[t]=[0,0]);x[0]+=v[0];x[1]+=v[1]}
+    for(const[c,v]of Object.entries(d.conf||{}))a.conf[c]=(a.conf[c]||0)+v;
+    for(const[c,v]of Object.entries(d.sdc||{}))a.sdc[c]=(a.sdc[c]||0)+v;
+    a.sd[0]+=(d.sd||[0])[0]||0;a.sd[1]+=(d.sd||[0,0])[1]||0}
+  return a;
+}
+const tot=d=>Object.values(d.tone||{}).reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]);
+const row=(lb,p,col,tx)=>`<div class="r"><span class="lb">${lb}</span><span class="bar"><i style="width:${p}%;${col?'background:'+col:''}"></i></span><span class="tx">${tx}</span></div>`;
+function renderStats(){
+  if(!kd)return;$('kn').textContent=kid.name;
+  const td=kd.days[today()],t0=td?tot(td):[0,0],sd0=td&&td.sd?td.sd:[0,0];
+  let h=`<p>Hôm nay: <b>${td?td.rounds:0}</b> lượt, <b>${t0[0]}</b> hộp phân loại, đúng ngay lần đầu <b>${pct(t0[1],t0[0])}%</b>${sd0[0]?`; giống hay khác <b>${pct(sd0[1],sd0[0])}%</b> (${sd0[0]} câu)`:''}.</p>`;
+  const ds=lastDays(14).map(k=>[k,kd.days[k]]).filter(([,d])=>d&&(d.rounds||tot(d)[0]||(d.sd||[0])[0]));
+  h+='<h3>14 ngày gần đây (đúng ngay lần đầu)</h3>';
+  h+=ds.length?'<div class="rows">'+ds.map(([k,d])=>{const t=tot(d),sd=d.sd||[0,0],n=t[0]+sd[0],f=t[1]+sd[1],[,m,dd]=k.split('-');return row(`${dd}/${m}`,pct(f,n),'',`${d.rounds||0} lượt · ${n} câu · ${pct(f,n)}%`)}).join('')+'</div>':'<p>Chưa có lượt chơi nào.</p>';
+  const a7=agg(7),a14=agg(14),tr=ORDER.filter(t=>a7.tone[t]&&a7.tone[t][0]);
+  if(tr.length)h+='<h3>Theo từng thanh, 7 ngày</h3><div class="rows">'+tr.map(t=>{const[n,f]=a7.tone[t];return row(`${icon(t,TONES[t].c,6)}${tn(t)}`,pct(f,n),TONES[t].c,`${pct(f,n)}% · ${n} hộp`)}).join('')+'</div>';
+  const cf=Object.entries(a14.conf).filter(([k])=>TONES[k[0]]&&TONES[k[1]]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(cf.length)h+='<h3>Hay nhầm, 14 ngày</h3><ul>'+cf.map(([k,n])=>`<li>Nghe thanh <b>${tn(k[0])}</b> mà chọn <b>${tn(k[1])}</b>: ${n} lần</li>`).join('')+'</ul>';
+  if(a7.sd[0]){
+    h+=`<h3>Giống hay khác, 7 ngày</h3><p>Đúng ngay lần đầu ${pct(a7.sd[1],a7.sd[0])}% (${a7.sd[0]} câu).</p>`;
+    const sc=Object.entries(a14.sdc).filter(([k])=>k==='='||(TONES[k[0]]&&TONES[k[1]])).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    if(sc.length)h+='<ul>'+sc.map(([k,n])=>k==='='?`<li>Hai tiếng giống mà chọn khác: ${n} lần</li>`:`<li>Thanh <b>${tn(k[0])}</b> với <b>${tn(k[1])}</b> nghe thành giống: ${n} lần</li>`).join('')+'</ul>';
+  }
+  const rv=Object.entries(kd.words).filter(([,x])=>x.box===0&&x.n>x.ok).sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)).slice(0,16);
+  if(rv.length)h+='<h3>Tiếng cần ôn (sẽ gặp lại nhiều hơn)</h3><p class="chips">'+rv.map(([w])=>`<span class="wc"><span>${mark(w)}</span></span>`).join('')+'</p>';
+  const ms=Object.values(kd.words).filter(x=>x.box>=3).length;
+  if(ms)h+=`<p class="note">Đã vững (đúng ngay từ 3 lần liền trở lên): ${ms} tiếng.</p>`;
+  $('stats').innerHTML=h;
+  const en=enabled(),st=en.map(t=>a7.tone[t]||[0,0]),weak=en.filter((t,k)=>st[k][0]>=10&&pct(st[k][1],st[k][0])<60);
+  $('sug').textContent=weak.length?`Thanh ${weak.map(tn).join(', ')} còn khó (dưới 60% trong 7 ngày). Nên ở lại mức này, xen thêm màn Giống hay khác.`
+    :stage<STAGES.length-1&&st.every(v=>v[0]>=15&&pct(v[1],v[0])>=85)?`${kid.name} đã vững mức này (từ 85% mỗi thanh). Có thể chuyển sang ${STAGES[stage+1].n}.`:'';
+}
+function summaryText(){
+  const a7=agg(7),a14=agg(14),L=[`Robot phân loại thanh điệu — ${kid.name} — ${today()}`,`Mức: ${STAGES[stage].n}`];
+  for(const t of ORDER){const v=a7.tone[t];if(v&&v[0])L.push(`Thanh ${tn(t)}: đúng ngay ${pct(v[1],v[0])}% (${v[0]} hộp, 7 ngày)`)}
+  const cf=Object.entries(a14.conf).filter(([k])=>TONES[k[0]]&&TONES[k[1]]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(cf.length)L.push('Hay nhầm (14 ngày): '+cf.map(([k,n])=>`${tn(k[0])}→${tn(k[1])} ${n} lần`).join('; '));
+  if(a7.sd[0])L.push(`Giống hay khác: ${pct(a7.sd[1],a7.sd[0])}% (${a7.sd[0]} câu, 7 ngày)`);
+  const rv=Object.entries(kd.words).filter(([,x])=>x.box===0&&x.n>x.ok).map(([w])=>w);
+  if(rv.length)L.push('Tiếng cần ôn: '+rv.slice(0,20).join(', '));
+  L.push(`Số lượt 14 ngày: ${a14.rounds}`);
+  return L.join('\n');
+}
+
+/* ---------- giọng bố mẹ (IndexedDB) ---------- */
+const REC=new Map();let idb=null,PEND=null,mr=null,mrFi=-1;
+function openIDB(){return new Promise(r=>{try{const q=indexedDB.open('dsdh-voice',1);q.onupgradeneeded=()=>q.result.createObjectStore('clips');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+const tx=(m,f)=>new Promise((r,j)=>{const t=idb.transaction('clips',m),s=t.objectStore('clips'),q=f(s);t.oncomplete=()=>r(q&&q.result);t.onerror=()=>j(t.error)});
+function renderVoices(){
+  const all=FAMS.flat().length,n=FAMS.flat().filter(x=>REC.has(x.w)).length;
+  $('vsum').textContent=idb?`Đã thu ${n}/${all} tiếng.`:'Trình duyệt này không lưu được giọng thu (IndexedDB bị tắt).';
+  $('vl').innerHTML=FAMS.map((f,fi)=>{
+    const got=f.filter(x=>REC.has(x.w)).length;
+    return `<div class="fam"><div class="chips">${f.map(x=>`<button class="wc${REC.has(x.w)?' on':''}" data-pw="${esc(x.w)}" title="Nghe">${REC.has(x.w)?'▶ ':''}<span>${mark(x.w)}</span></button>`).join('')}</div>
+      <div class="chips"><button class="tb${mrFi===fi?' rec':''}" data-rc="${fi}">${mrFi===fi?'■ Dừng':'● Thu'}</button><label class="tb lt">Tải file<input type="file" accept="audio/*,video/*" data-fi="${fi}"></label>${got?`<button class="tb lt" data-del="${fi}">Xoá</button>`:''}</div>
+      <div class="vp" id="vp${fi}">${PEND&&PEND.fi===fi?pendHTML():''}</div></div>`;
+  }).join('');
+}
+function pendHTML(){
+  if(PEND.one)return `Đây là tiếng nào? <button class="wc" data-pv="-1">▶ nghe</button> `+FAMS[PEND.fi].map(x=>`<button class="wc" data-pk="${esc(x.w)}"><span>${mark(x.w)}</span></button>`).join(' ')+` <button class="tb lt" data-cx="1">Bỏ</button>`;
+  return `<span class="chips">Nghe lại từng tiếng: ${PEND.map.map(([w],k)=>`<button class="wc" data-pv="${k}">▶ <span>${mark(w)}</span></button>`).join('')}<button class="tb" data-sv="1">Lưu</button><button class="tb lt" data-cx="1">Bỏ</button></span>`;
+}
+function mix(ab){const n=ab.length,c=ab.numberOfChannels,x=new Float32Array(n);for(let ch=0;ch<c;ch++){const d=ab.getChannelData(ch);for(let k=0;k<n;k++)x[k]+=d[k]/c}return x}
+function splitSegs(x,sr,target){
+  const hop=Math.max(1,Math.round(sr*.01)),nf=Math.floor(x.length/hop),r=new Float32Array(nf);let pk=0;
+  for(let f=0;f<nf;f++){let s=0;for(let k=f*hop;k<(f+1)*hop;k++)s+=x[k]*x[k];r[f]=Math.sqrt(s/hop);if(r[f]>pk)pk=r[f]}
+  const seg=th=>{const out=[];let st=-1,last=-1;
+    for(let f=0;f<nf;f++)if(r[f]>th){if(st<0)st=f;else if(f-last>22){out.push([st,last+1]);st=f}last=f}
+    if(st>=0)out.push([st,last+1]);return out.filter(([a,b])=>b-a>=8)};
+  let best=[],bd=1e9;
+  if(pk>0)for(const k of [.03,.05,.07,.09,.12,.15,.2,.25,.3,.4]){const s=seg(pk*k);if(s.length===target){best=s;break}const dd=Math.abs(s.length-target);if(dd<bd){bd=dd;best=s}}
+  return best.map(([a,b])=>[a*hop,b*hop]);
+}
+function cut(x,sr,a,b){
+  const s=Math.max(0,a-Math.round(.06*sr)),e=Math.min(x.length,b+Math.round(.1*sr),s+Math.round(1.6*sr)),y=x.slice(s,e);
+  let pk=0;for(const v of y)pk=Math.max(pk,Math.abs(v));const g=pk>0?.9/pk:1,fd=Math.round(.01*sr);
+  for(let k=0;k<y.length;k++){let v=y[k]*g;if(k<fd)v*=k/fd;if(k>y.length-fd)v*=(y.length-k)/fd;y[k]=v}
+  return y;
+}
+async function toWav(clip,sr){
+  const R=16000,len=Math.max(1,Math.ceil(clip.length*R/sr)),oc=new OfflineAudioContext(1,len,R),b=oc.createBuffer(1,clip.length,sr);
+  b.copyToChannel(clip,0);const s=oc.createBufferSource();s.buffer=b;s.connect(oc.destination);s.start();
+  const d=(await oc.startRendering()).getChannelData(0),n=d.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  const ws=(o,t)=>{for(let k=0;k<t.length;k++)v.setUint8(o+k,t.charCodeAt(k))};
+  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+  for(let k=0;k<n;k++){const q=clamp(d[k],-1,1);v.setInt16(44+k*2,q<0?q*32768:q*32767,true)}
+  return new Blob([buf],{type:'audio/wav'});
+}
+function playClip(clip,sr){ensureAC();const b=ac.createBuffer(1,clip.length,sr);b.copyToChannel(clip,0);stopAudio();return playBuf(b)}
+async function processAudio(fi,arrayBuf){
+  const el=$('vp'+fi);el.textContent='Đang xử lý…';PEND=null;
+  let ab;
+  try{ensureAC();ab=await ac.decodeAudioData(arrayBuf)}catch(e){el.textContent='Không đọc được âm thanh này. Thử file .mp3, .wav hoặc .m4a.';return}
+  const sr=ab.sampleRate,x=mix(ab),words=FAMS[fi].map(it=>it.w),clips=splitSegs(x,sr,words.length).map(([a,b])=>cut(x,sr,a,b));
+  if(clips.length===words.length)PEND={fi,sr,map:words.map((w,k)=>[w,clips[k]])};
+  else if(clips.length===1)PEND={fi,sr,one:clips[0]};
+  else{el.textContent=`Nghe được ${clips.length} tiếng, nhóm này có ${words.length} tiếng (${words.join(', ')}). Thu lại, đọc đúng thứ tự và nghỉ khoảng 1 giây giữa hai tiếng.`;return}
+  el.innerHTML=pendHTML();
+}
+async function toggleRec(fi){
+  if(mr){const was=mrFi;mr.stop();if(was===fi)return}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('vp'+fi).textContent='Không mở được micro ở đây. Hãy thu bằng điện thoại rồi bấm Tải file.';return}
+  const chunks=[];mr=new MediaRecorder(stream);mrFi=fi;
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());mr=null;mrFi=-1;renderVoices();await processAudio(fi,await new Blob(chunks).arrayBuffer())};
+  mr.start();renderVoices();$('vp'+fi).textContent='Đang thu… đọc lần lượt: '+FAMS[fi].map(x=>x.w).join(', ');
+}
+async function savePend(){
+  const p=PEND,el=$('vp'+p.fi);el.textContent='Đang lưu…';
+  try{
+    for(const[w,clip]of p.map){const blob=await toWav(clip,p.sr);if(idb)await tx('readwrite',s=>s.put(blob,w));REC.set(w,blob);BUF.delete(w)}
+    PEND=null;renderVoices();bubble('💾',1200);
+  }catch(e){el.textContent='Không lưu được: '+(e.message||e)}
+}
+async function delFam(fi){
+  for(const x of FAMS[fi])if(REC.has(x.w)){try{if(idb)await tx('readwrite',s=>s.delete(x.w))}catch(e){}REC.delete(x.w);BUF.delete(x.w)}
+  renderVoices();
+}
+
+/* ---------- sự kiện ---------- */
+$('sg').innerHTML=STAGES.map((s,k)=>`<button data-s="${k}" title="${s.n}">${k+2}</button>`).join('');
+$('kids').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==kid.id)loadKid(b.dataset.k)});
+$('md').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;saveKidCfg();applyUI();toStart()});
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;level=b.dataset.l;store.level=level;saveStore();saveKidCfg();renderSeg();if(cur){renderBox();pchip();if(!busy&&level!=='read')play()}});
+$('sg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.s===stage)return;stage=+b.dataset.s;saveKidCfg();applyUI();toStart();renderStats()});
+$('bo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bk=+b.dataset.b;store.bo=bk;saveStore();saveKidCfg();renderSeg();if($('start').hidden)start()});
 $('go').addEventListener('click',start);
 $('re').addEventListener('click',start);
 $('again').addEventListener('click',start);
-$('bu').addEventListener('click',()=>answer('s'));
-$('bd').addEventListener('click',()=>answer('h'));
-$('ba').addEventListener('click',()=>say(w));
-$('pm').addEventListener('change',()=>{store.pm=$('pm').checked;save();pchip()});
-$('vs').addEventListener('change',()=>{const v=$('vs').value;if(v==='c'){useC=true;voice=null;store.voice='claude'}else{useC=false;voice=voices[+v]||null;if(voice)store.voice=voice.name}save();say(w||'cá')});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)play();else answer(b.dataset.b)});
+robot.addEventListener('click',()=>{unlock();robot.classList.remove('wig');void robot.getBBox();robot.classList.add('wig');setTimeout(()=>robot.classList.remove('wig'),520);if(cur&&!busy)play();else bubble(['👋','😄','🤖','♪'][Math.floor(Math.random()*4)],1000)});
+robot.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();robot.dispatchEvent(new Event('click'))}});
+$('ppb').addEventListener('click',()=>{const p=$('pp'),o=p.hidden;p.hidden=!o;$('ppb').setAttribute('aria-expanded',String(o));if(o){renderStats();renderVoices();p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
+$('pm').addEventListener('change',()=>{store.pm=$('pm').checked;saveStore();pchip()});
+$('ur').addEventListener('change',()=>{store.noRec=!$('ur').checked;saveStore()});
+$('vs').addEventListener('change',()=>{voice=voices[+$('vs').value]||null;if(voice)store.voice=voice.name;saveStore();speakTTS(cur?(cur.w||cur.a.w):'cá')});
 $('tl').addEventListener('click',()=>{
-  unlock();beep('s');setTimeout(()=>say('cá'),450);
-  setTimeout(()=>status(`Âm báo: ${ac?ac.state:'không có'} · Giọng đang dùng: ${useC?'Claude':voice?voice.name:'không có'} · Giọng tiếng Việt của trình duyệt: ${voices.length} · Ghi sẵn: ${nRec()}/${W.length} từ`),300);
+  unlock();glide(TONES.s.f,.38);setTimeout(()=>say(['cá']),450);
+  setTimeout(()=>status(`Âm báo: ${ac?ac.state:'không có'} · Giọng máy: ${voice?voice.name:'không có'} · Giọng tiếng Việt của trình duyệt: ${voices.length} · HoaiMy ghi sẵn: ${W.filter(x=>hasClip(x.w)).length}/${W.length} · Giọng bố mẹ: ${REC.size}`),300);
+});
+$('rk').addEventListener('click',()=>{const n=$('rn').value.trim();if(!n)return;kid.name=n;$('rn').value='';saveDB();renderKids();renderStats()});
+$('ak').addEventListener('click',()=>{
+  const n=$('nk').value.trim();if(!n)return;
+  let id=slug(n);while(DB.kids.some(k=>k.id===id))id+='-2';
+  DB.kids.push({id,name:n,stage:0,level:'listen',mode:'sort',bo:1});$('nk').value='';loadKid(id);
+});
+$('cp').addEventListener('click',()=>{
+  const t=summaryText(),show=()=>{$('cpf').innerHTML='<pre class="cp"></pre>';$('cpf').firstChild.textContent=t};
+  try{navigator.clipboard.writeText(t).then(()=>{$('cpm').textContent='Đã chép.';$('cpf').innerHTML=''},show)}catch(e){show()}
+});
+$('vl').addEventListener('change',async e=>{const f=e.target;if(f.dataset&&f.dataset.fi!=null&&f.files&&f.files[0]){const fi=+f.dataset.fi,buf=await f.files[0].arrayBuffer();f.value='';processAudio(fi,buf)}});
+$('vl').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pw!=null){stopAudio();if(REC.has(d.pw))playRec(d.pw);else say([d.pw])}
+  else if(d.rc!=null)toggleRec(+d.rc);
+  else if(d.pv!=null&&PEND)playClip(+d.pv<0?PEND.one:PEND.map[+d.pv][1],PEND.sr);
+  else if(d.pk!=null&&PEND){PEND.map=[[d.pk,PEND.one]];delete PEND.one;$('vp'+PEND.fi).innerHTML=pendHTML()}
+  else if(d.sv&&PEND)savePend();
+  else if(d.cx){const fi=PEND&&PEND.fi;PEND=null;if(fi!=null)$('vp'+fi).innerHTML=''}
+  else if(d.del!=null)delFam(+d.del);
 });
 addEventListener('keydown',e=>{
-  if(e.target.tagName==='SELECT')return;
-  if(e.key==='ArrowUp'){e.preventDefault();answer('s')}
-  else if(e.key==='ArrowDown'){e.preventDefault();answer('h')}
-  else if(e.key===' '){e.preventDefault();if(!$('start').hidden||!$('end').hidden)start();else say(w)}
+  if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.target===robot)return;
+  if(e.key===' '){e.preventDefault();if(!$('start').hidden||!$('end').hidden)start();else play();return}
+  const b=bins.find(x=>x.keys.includes(e.key));
+  if(b&&cur){e.preventDefault();answer(b.id)}
 });
 
-setLevel(level);
-setBo(bk,false);
-newRound();
+/* ---------- khởi động ---------- */
+$('ur').checked=!store.noRec;
+loadKid(DB.cur);
 loadVoices();
 if(hasTTS)speechSynthesis.addEventListener('voiceschanged',loadVoices);
+openIDB().then(async d=>{
+  idb=d;if(!d)return renderVoices();
+  try{await new Promise((r,j)=>{const t=d.transaction('clips'),s=t.objectStore('clips'),q=s.openCursor();q.onsuccess=()=>{const c=q.result;if(c){REC.set(c.key,c.value);c.continue()}};t.oncomplete=r;t.onerror=()=>j(t.error)})}catch(e){}
+  renderVoices();loadVoices();
+});
 }
 </script>
 <script src="../assets/back.js"></script>
