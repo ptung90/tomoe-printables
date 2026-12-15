@@ -1,20 +1,20 @@
-# Ghi âm các từ mới của trò chơi dấu sắc / dấu huyền bằng giọng Microsoft HoaiMy (edge-tts),
-# rồi commit file mp3 và voice/clips.js. Chạy khi words.js đổi, hoặc bấm "Run workflow".
-name: Ghi âm dấu thanh
+# Ghi âm các từ mới của các trò chơi có tiếng (mọi thư mục có words.js) bằng giọng Microsoft HoaiMy (edge-tts),
+# rồi commit file mp3 và voice/clips.js. Chạy khi một words.js đổi, hoặc bấm "Run workflow".
+name: Ghi âm
 
 on:
   push:
     branches: [main]
     paths:
-      - dau-sac-dau-huyen/words.js
-      - scripts/ghi-am-dau-thanh.py
+      - "*/words.js"
+      - scripts/ghi-am.py
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: ghi-am-dau-thanh
+  group: ghi-am
   cancel-in-progress: false
 
 jobs:
@@ -26,12 +26,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install edge-tts
-      - run: python scripts/ghi-am-dau-thanh.py
+      - run: python scripts/ghi-am.py
       - name: Commit
         run: |
-          git add dau-sac-dau-huyen/voice
+          git add */voice
           if git diff --cached --quiet; then echo "Không có gì mới"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Ghi âm dấu thanh (tự động)"
+          git commit -m "Ghi âm (tự động)"
           git push

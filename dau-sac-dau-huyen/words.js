@@ -1,7 +1,7 @@
 // Kho từ của trò chơi. Mỗi mục: ["từ", "hình (emoji)", bộ]
 // Bộ 1: một tiếng, vần đơn giản · Bộ 2: một tiếng, vần khó · Bộ 3: từ hai tiếng (tiếng còn lại có thể mang dấu hỏi, ngã, nặng)
 // Mỗi từ chỉ mang dấu sắc hoặc chỉ dấu huyền, không lẫn cả hai.
-// Sửa xong thì chạy: python scripts/ghi-am-dau-thanh.py để ghi âm các từ mới.
+// Sửa xong thì chạy: python scripts/ghi-am.py (hoặc đẩy lên, GitHub Action tự ghi âm).
 window.WORDS = [
   ["cá", "🐟", 1], ["bé", "👶", 1], ["bó", "💐", 1], ["lá", "🍃", 1], ["gió", "🌬️", 1],
   ["cú", "🦉", 1], ["cáo", "🦊", 1], ["vé", "🎫", 1], ["trống", "🥁", 1], ["chó", "🐕", 1],

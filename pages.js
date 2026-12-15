@@ -140,6 +140,15 @@ window.PAGES = [
     icon: "🤖",
     updated: "2026-12-15"
   },
+  {
+    path: "van-ai-ay/",
+    title: "Robot phân loại vần ai, ay",
+    desc: "Trò chơi luyện viết đúng vần ai / ay: máy đọc từ, trẻ bấm phím I hoặc Y để điền vào chỗ trống. 67 mục có hình, 3 bộ: một tiếng, từ hai tiếng, câu ngắn. Bấm sai sẽ hiện cách viết đúng và từ đó quay lại sau. Giọng Microsoft HoaiMy ghi sẵn.",
+    subject: "Ngôn ngữ",
+    tags: ["vần", "ai", "ay", "chính tả", "tiếng Việt", "lớp 1", "trò chơi", "tương tác", "viết"],
+    icon: "✍️",
+    updated: "2026-12-15"
+  },
   // ---- Tiếng Anh ----
   {
     path: "tim-so/",

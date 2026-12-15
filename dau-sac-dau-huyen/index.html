@@ -242,7 +242,7 @@ function tw(x,y,ms,s=bs,o=bo){
 const flip=d=>{$('flip').style.transform=d==='s'?'rotate(-28deg)':d==='h'?'rotate(28deg)':''};
 const look=d=>{$('eyes').style.transform=d==='s'?'translateY(-8px)':d==='h'?'translateY(8px)':''};
 
-let round=[],res=[],i=0,first=0,tries=0,busy=true,w='',pic='',cnt={s:0,h:0},tt;
+let run=0,round=[],res=[],i=0,first=0,tries=0,busy=true,w='',pic='',cnt={s:0,h:0},tt;
 function newRound(){
   const sh=a=>a.sort(()=>Math.random()-.5),pool=W.filter(x=>!bk||x[2]===bk);
   round=sh([...sh(pool.filter(x=>tone(x[0])==='s')).slice(0,5),...sh(pool.filter(x=>tone(x[0])==='h')).slice(0,5)]);
@@ -262,21 +262,25 @@ function pchip(){const c=$('pc');c.hidden=!($('pm').checked&&level==='listen'&&w
 
 async function next(){
   if(i>=round.length)return finish();
+  const r=run;
   [w,pic]=round[i];tries=0;busy=true;pchip();dots();renderBox();flip('');look('');
   bx=90;by=110;bs=.5;bo=0;place();
   await tw(90,125,200,.7,1);await tw(90,284,380,1,1);
   scene.classList.add('run');await tw(470,284,1300);scene.classList.remove('run');
+  if(r!==run)return;
   busy=false;pchip();if(level!=='read')say(w);
 }
 async function answer(d){
-  if(busy)return;busy=true;flip(d);look(d);beep(d);pchip();
+  if(busy)return;busy=true;const r=run;flip(d);look(d);beep(d);pchip();
   if(d===tone(w)){
     if(d==='s'){await tw(565,282,220);await tw(760,168,520);await tw(840,250,320,.6,0)}
     else{await tw(565,300,220);await tw(760,370,520);await tw(840,470,320,.6,0)}
+    if(r!==run)return;
     cnt[d]++;res[i]=tries===0;if(tries===0)first++;
     const rv=$('rv');
     rv.innerHTML=`<div class="card">${pic?`<div class="pic">${pic}</div>`:''}<div class="word">${mark(w,false)}</div><div class="arr ${d}">${d==='s'?'↑':'↓'}</div></div>`;
     rv.hidden=false;say(w);await wait(1800);rv.hidden=true;
+    if(r!==run)return;
     i++;next();
   }else{
     tries++;
@@ -284,6 +288,7 @@ async function answer(d){
     scene.classList.add('shake');await tw(470,284,300);scene.classList.remove('shake');
     flip('');look('');
     if(level==='read')await hint(tone(w));
+    if(r!==run)return;
     busy=false;pchip();
     if(level!=='read'){await wait(450);say(w)}
   }
@@ -301,7 +306,7 @@ function finish(){
   $('endt').textContent=`Đúng ngay lần đầu: ${first}/${round.length}`;
   $('end').hidden=false;
 }
-function start(){unlock();$('start').hidden=true;$('end').hidden=true;beep('s');newRound();next()}
+function start(){run++;$('rv').hidden=true;$('rv').classList.add('clear');unlock();$('start').hidden=true;$('end').hidden=true;beep('s');newRound();next()}
 
 function setLevel(l){
   level=l;store.level=l;save();document.body.classList.toggle('read',l==='read');
