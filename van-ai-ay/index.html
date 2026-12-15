@@ -87,7 +87,7 @@ body.read .keys{grid-template-columns:1fr 1fr}
   <h1><img src="../assets/logo-tomoe-t.svg" alt="">Robot phân loại vần ai, ay</h1>
   <details class="info"><summary aria-label="Hướng dẫn">i</summary><p>
     Trò chơi luyện <b>viết đúng vần ai / ay</b>. Máy đọc một từ, hộp hiện từ đó với chỗ trống ở cuối vần; trẻ bấm phím <b>I</b> (hoặc ↑) để điền <b>ai</b>, phím <b>Y</b> (hoặc ↓) để điền <b>ay</b>. Mỗi lượt 10 hộp (5 ai, 5 ay).
-    <span class="note">Bấm sai: trò hiện cách viết đúng, đọc lại, rồi đưa từ đó quay lại sau vài hộp để trẻ viết lại. Cấp <b>Nghe</b> chỉ hiện hình, không hiện chữ. <b>Bộ 1</b>: một tiếng (tai, tay). <b>Bộ 2</b>: từ hai tiếng (máy bay, bé gái). <b>Bộ 3</b>: câu ngắn. Mẹo: vần <b>ai</b> đọc kéo dài được (taaai), vần <b>ay</b> ngắn, bị chặn lại (tay).</span>
+    <span class="note">Bấm sai: trò hiện cách viết đúng, đọc lại, rồi đưa từ đó quay lại sau vài hộp để trẻ viết lại. Cấp <b>Nghe</b> chỉ hiện hình, không hiện chữ. <b>Bộ 1</b>: một tiếng (tai, tay). <b>Bộ 2</b>: từ hai tiếng (máy bay, bé gái). <b>Bộ 3</b>: câu ngắn. Mẹo: vần <b>ai</b> đọc kéo dài được (taaaiii), vần <b>ay</b> ngắn, bị chặn lại (tay). Bật <b>Kéo dài vần</b>: sau mỗi từ, robot đọc riêng tiếng cần điền, vần ai được kéo dài ra, vần ay giữ ngắn. Bấm sai thì luôn nghe phần kéo dài này.</span>
     <label>Giọng đọc <select id="vs"></select></label><br>
     <label><input type="checkbox" id="pm"> Bố mẹ / cô đọc (hiện chữ nhỏ ở góc)</label><br>
     <button type="button" class="tb" id="tl">Thử loa</button>
@@ -95,6 +95,7 @@ body.read .keys{grid-template-columns:1fr 1fr}
     <span class="note" id="st"></span>
   </p></details>
   <div class="ctl"><span class="seg" id="lv" role="group" aria-label="Cấp độ"><button data-l="listen">Nghe</button><button data-l="write">Viết vần</button></span></div>
+  <div class="ctl"><span class="seg" id="kd"><button data-v="1" title="Đọc từ rồi đọc kéo dài tiếng có vần cần điền: taaaiii / tay">Kéo dài vần</button></span></div>
   <div class="ctl"><span class="seg" id="bo" role="group" aria-label="Bộ từ"><button data-b="1" title="Bộ 1: một tiếng">Bộ 1</button><button data-b="2" title="Bộ 2: từ hai tiếng">Bộ 2</button><button data-b="3" title="Bộ 3: câu ngắn">Bộ 3</button><button data-b="0" title="Trộn cả ba bộ">Bộ 1–3</button></span></div>
   <div class="ctl"><span class="dots" id="dots" aria-label="Tiến độ lượt chơi"></span></div>
   <span class="spacer"></span>
@@ -170,6 +171,8 @@ const scene=$('scene'),box=$('box');
 const plain=w=>w.replace(/[\[\]]/g,'');
 const van=w=>/\[i\]/.test(w)?'s':'h';
 const VN={s:'ai',h:'ay'};
+const LONG='~1:';
+const syl=w=>(w.split(/\s+/).find(x=>x.includes('['))||'').replace(/[\[\].,!?;:]/g,'').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const show=(w,svg,full)=>{const t=van(w),e=esc(w);return full?e.replace(/(.)\[([iy])\]/g,(m,a,l)=>svg?`<tspan class="m${t}">${a}${l}</tspan>`:`<span class="${t}">${a}${l}</span>`):e.replace(/\[[iy]\]/g,svg?'<tspan class="slot">_</tspan>':'<span class="slot">_</span>')};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -177,6 +180,7 @@ let store={};try{store=JSON.parse(localStorage.getItem('vaiay')||'{}')}catch(e){
 const save=()=>{try{localStorage.setItem('vaiay',JSON.stringify(store))}catch(e){}};
 let level=store.level||'write';
 let bk=store.bo===undefined?1:+store.bo;
+let longOn=store.long!==false;
 
 $('rolls').innerHTML=Array.from({length:10},(_,k)=>{const x=65+k*50;return `<g class="roll"><circle cx="${x}" cy="346" r="13" class="st"/><rect x="${x-2}" y="335" width="4" height="22" class="dk"/></g>`}).join('');
 
@@ -211,6 +215,15 @@ const nRec=()=>W.filter(x=>CL.has(clipId(plain(x[0])))).length;
 const au=new Audio();au.preload='auto';let unlocked=false;
 const SILENT='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 function playClip(id){try{au.pause();au.src='voice/'+id+'.mp3';au.play().catch(e=>{if(e&&e.name==='NotAllowedError')status('Trình duyệt chặn âm thanh: bấm vào trang một lần rồi thử lại.')})}catch(e){}}
+let q=[];
+au.addEventListener('ended',()=>{if(q.length){const id=q.shift();setTimeout(()=>playClip(id),120)}});
+function speak(w,long){
+  if(!w)return;
+  const a=clipId(plain(w)),b=clipId(LONG+syl(w));
+  q=[];
+  if(CL.has(a)){if(hasTTS)try{speechSynthesis.cancel()}catch(e){}if(long&&CL.has(b))q=[b];playClip(a);return}
+  say(w);
+}
 function unlock(){if(unlocked||!CL.size)return;try{au.src=SILENT;au.play().then(()=>{unlocked=true},()=>{})}catch(e){}}
 function say(w){
   if(!w)return;w=plain(w);
@@ -272,7 +285,7 @@ async function next(){
   await tw(90,125,200,.7,1);await tw(90,284,380,1,1);
   scene.classList.add('run');await tw(470,284,1300);scene.classList.remove('run');
   if(r!==run)return;
-  busy=false;pchip();say(w);
+  busy=false;pchip();speak(w,longOn);
 }
 async function answer(d){
   if(busy)return;busy=true;const r=run;flip(d);look(d);beep(d);pchip();
@@ -295,8 +308,8 @@ async function answer(d){
 async function card(fix){
   const rv=$('rv'),t=van(w);
   if(fix)rv.classList.remove('clear');
-  rv.innerHTML=`<div class="card">${pic?`<div class="pic">${esc(pic)}</div>`:''}<div class="word${plain(w).length>12?' long':''}">${show(w,false,true)}</div><div class="arr ${t}">${fix?'viết vần ':''}${VN[t]}</div></div>`;
-  rv.hidden=false;say(w);await wait(fix?2600:1700);rv.hidden=true;rv.classList.add('clear');
+  rv.innerHTML=`<div class="card">${pic?`<div class="pic">${esc(pic)}</div>`:''}<div class="word${plain(w).length>12?' long':''}">${show(w,false,true)}</div><div class="arr ${t}">${fix?'viết vần ':''}${VN[t]}</div>${fix?`<div class="tag">${t==='s'?'ai kéo dài được':'ay ngắn, bị chặn lại'}</div>`:''}</div>`;
+  rv.hidden=false;speak(w,fix);await wait(fix?3600:1700);rv.hidden=true;rv.classList.add('clear');
 }
 function finish(){
   w='';busy=true;pchip();dots();
@@ -310,7 +323,7 @@ function start(){run++;$('rv').hidden=true;$('rv').classList.add('clear');unlock
 function setLevel(l){
   level=l;store.level=l;save();
   for(const b of $('lv').children){const on=b.dataset.l===l;b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on)}
-  if(w){renderBox();pchip();if(!busy)say(w)}
+  if(w){renderBox();pchip();if(!busy)speak(w,longOn)}
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(b.dataset.l)});
 function setBo(b,go){
@@ -324,11 +337,13 @@ $('re').addEventListener('click',start);
 $('again').addEventListener('click',start);
 $('bu').addEventListener('click',()=>answer('s'));
 $('bd').addEventListener('click',()=>answer('h'));
-$('ba').addEventListener('click',()=>say(w));
+$('ba').addEventListener('click',()=>speak(w,longOn));
+function setLong(v){longOn=v;store.long=v;save();const b=$('kd').firstElementChild;b.classList.toggle('on',v);b.setAttribute('aria-pressed',String(v))}
+$('kd').addEventListener('click',()=>{setLong(!longOn);if(w&&!busy)speak(w,longOn)});
 $('pm').addEventListener('change',()=>{store.pm=$('pm').checked;save();pchip()});
 $('vs').addEventListener('change',()=>{const v=$('vs').value;if(v==='c'){useC=true;voice=null;store.voice='claude'}else{useC=false;voice=voices[+v]||null;if(voice)store.voice=voice.name}save();say(w||'tay')});
 $('tl').addEventListener('click',()=>{
-  unlock();beep('s');setTimeout(()=>say('tay'),450);
+  unlock();beep('s');setTimeout(()=>speak('ta[i]',true),450);
   setTimeout(()=>status(`Âm báo: ${ac?ac.state:'không có'} · Giọng đang dùng: ${useC?'Claude':voice?voice.name:'không có'} · Giọng tiếng Việt của trình duyệt: ${voices.length} · Ghi sẵn: ${nRec()}/${W.length} từ`),300);
 });
 addEventListener('keydown',e=>{
@@ -336,11 +351,12 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='ArrowUp'||e.key==='i'||e.key==='I'){e.preventDefault();answer('s')}
   else if(e.key==='ArrowDown'||e.key==='y'||e.key==='Y'){e.preventDefault();answer('h')}
-  else if(e.key===' '){e.preventDefault();if(!$('start').hidden||!$('end').hidden)start();else say(w)}
+  else if(e.key===' '){e.preventDefault();if(!$('start').hidden||!$('end').hidden)start();else speak(w,longOn)}
 });
 
 setLevel(level);
 setBo(bk,false);
+setLong(longOn);
 newRound();
 loadVoices();
 if(hasTTS)speechSynthesis.addEventListener('voiceschanged',loadVoices);
