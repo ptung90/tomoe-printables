@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot phân loại thanh điệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Trò chơi phân biệt dấu sắc / dấu huyền. Màn chơi cố ý không có chữ "sắc", "huyền" nào (chính chúng là mẫu dấu). */
+:root{--wall:#fffaf0;--ink:#1d1d1f;--dark:#2b2f36;--steel:#8d97a5;--floor:#eadcbc;--s:#e5392e;--h:#2463d6;--brand:#2b2f36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dk{fill:var(--dark)}.st{fill:var(--steel)}.sdk{stroke:var(--dark)}
+body.read .ref{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* thanh: hàng ngang (kiểu chung ở ui.css), chỉ màu nhấn là riêng */
+.controls .inner{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctl{display:flex;align-items:center;gap:6px}
+.seg{display:inline-flex;border:1px solid #D6E1DB;border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;cursor:pointer}
+.seg button+button{border-left:1px solid #D6E1DB}
+.seg button.on{background:var(--brand);color:#fff}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;cursor:pointer;font-weight:600}
+.spacer{flex:1}
+.dots{display:flex;gap:5px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#d9e2de}
+.dots i.ok{background:var(--ink)}
+.dots i.late{background:#8a9894}
+.dots i.cur{background:transparent;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.info p label{display:inline-flex;align-items:center;gap:6px;margin:6px 0}
+.info p select{font-size:13px;max-width:100%}
+.info p .tb{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.info p .note{display:block;color:#566C69;margin-top:6px}
+/* màn chơi: vừa một màn hình 1366×768 */
+.wrap{--w:min(1100px,calc((100dvh - 200px) * 16 / 9),100vw - 32px);width:var(--w);margin:12px auto 0}
+.stage{position:relative}
+.scene{display:block;width:100%;height:auto;background:var(--wall);border-radius:20px;border:4px solid var(--dark);box-shadow:0 2px 10px rgba(16,24,40,.08)}
+.roll{transform-box:fill-box;transform-origin:center}
+.run .roll{animation:spin .5s linear infinite}
+.run .belt-top{animation:slide .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slide{to{stroke-dashoffset:-24}}
+.ramp{stroke:var(--steel);stroke-width:14;stroke-linecap:round}
+#flip{transform-box:view-box;transform-origin:555px 343px;transition:transform .2s}
+#eyes{transition:transform .2s}
+.bw{font:800 36px "Baloo 2",sans-serif;fill:#2b1a0a}
+.ms{fill:var(--s)}.mh{fill:var(--h)}
+.shake{animation:shake .3s}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+.over{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;background:rgba(255,250,240,.86);text-align:center;padding:16px;overflow:auto}
+.over.clear{background:none;pointer-events:none}
+.over[hidden],.parent[hidden]{display:none}
+.card{background:var(--wall);border:4px solid var(--dark);border-radius:22px;padding:16px 26px;max-width:540px}
+.card p{margin:0 0 12px}
+.bt{font-size:clamp(28px,4.5vw,44px);font-weight:800;line-height:1.05}
+.pic{font-size:clamp(56px,9vw,92px);line-height:1.1}
+.word{font-size:clamp(52px,8.5vw,88px);font-weight:800;line-height:1.05}
+.word .s{color:var(--s)}.word .h{color:var(--h)}
+.tag{font-size:19px;font-weight:700}
+.arr{font-size:64px;font-weight:800;line-height:1}.arr.s{color:var(--s)}.arr.h{color:var(--h)}
+.go{border:0;background:var(--dark);color:#fff;border-radius:16px;min-height:56px;padding:0 34px;font-size:24px;font-weight:800;cursor:pointer}
+.stars{font-size:56px;line-height:1;color:#e5a800;letter-spacing:6px}
+.parent{position:absolute;top:12px;left:16px;background:var(--dark);color:#fff;border-radius:12px;padding:4px 12px;font-size:15px}
+.parent b{font-size:20px}
+.hint svg{width:180px;height:180px;display:block;margin:0 auto}
+.keys{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;margin-top:12px}
+.big{border:4px solid var(--dark);border-radius:18px;min-height:64px;font-size:28px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 14px}
+.big:active{translate:0 3px}
+.up{background:var(--s)}.dn{background:var(--h)}
+.big kbd{font:inherit;font-size:1.4em;line-height:1}
+.again{background:#fff;color:var(--ink);font-size:17px}
+body.read .keys{grid-template-columns:1fr 1fr}
+@media(max-width:600px){.keys{grid-template-columns:1fr 1fr}.again{grid-column:1/-1;order:3;min-height:52px}}
+@media print{.controls,.keys{display:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/ui.css">
+</head>
+<body>
+<div class="controls"><div class="inner">
+  <h1><img src="../assets/logo-tomoe-t.svg" alt="">Robot phân loại thanh điệu</h1>
+  <details class="info"><summary aria-label="Hướng dẫn">i</summary><p>
+    Trò chơi phân biệt <b>dấu sắc</b> và <b>dấu huyền</b> cho lớp 1. Máy đọc một tiếng, trẻ bấm <b>↑</b> (dấu sắc, giọng đi lên) hoặc <b>↓</b> (dấu huyền, giọng đi xuống) trên bàn phím hay nút to để đẩy hộp vào đúng thùng. Mỗi lượt 10 hộp, 5 cặp tiếng chỉ khác nhau ở dấu.
+    <span class="note">Cấp <b>Chỉ chữ</b>: không đọc, giấu cả nét dấu vẽ trên thùng; trẻ tự nhìn nét dấu đi lên hay đi xuống khi đọc từ trái sang phải. Bấm sai sẽ hiện chấm chạy dọc theo nét dấu. Màn chơi cố ý không có chữ "sắc", "huyền" nào vì chính hai chữ đó là mẫu dấu.</span>
+    <label>Giọng đọc <select id="vs"></select></label><br>
+    <label><input type="checkbox" id="pm"> Bố mẹ / cô đọc (hiện chữ nhỏ ở góc)</label><br>
+    <button type="button" class="tb" id="tl">Thử loa</button>
+    <span class="note" id="vn"></span>
+    <span class="note" id="st"></span>
+  </p></details>
+  <div class="ctl"><span class="seg" id="lv" role="group" aria-label="Cấp độ"><button data-l="listen">Nghe</button><button data-l="both">Nghe + chữ</button><button data-l="read">Chỉ chữ</button></span></div>
+  <div class="ctl"><span class="dots" id="dots" aria-label="Tiến độ lượt chơi"></span></div>
+  <span class="spacer"></span>
+  <button class="btn" id="again">↻ Chơi lại</button>
+</div></div>
+
+<div class="wrap">
+<div class="stage">
+  <svg class="scene" id="scene" viewBox="0 0 960 540" role="img" aria-label="Băng chuyền đưa hộp tới chỗ rẽ: đi lên là thùng dấu sắc, đi xuống là thùng dấu huyền">
+    <rect y="505" width="960" height="35" style="fill:var(--floor)"/>
+    <path d="M30 20h120l-25 70h-70z" class="dk"/>
+    <rect x="55" y="90" width="70" height="14" rx="4" class="st"/>
+    <g transform="translate(250 70)">
+      <line x1="60" y1="0" x2="60" y2="-22" class="sdk" stroke-width="5"/>
+      <circle cx="60" cy="-26" r="9" style="fill:var(--s)"/>
+      <rect width="120" height="90" rx="22" fill="#ffd23f" class="sdk" stroke-width="5"/>
+      <rect x="16" y="18" width="88" height="46" rx="14" class="dk"/>
+      <g id="eyes"><circle cx="42" cy="41" r="9" fill="#fff"/><circle cx="78" cy="41" r="9" fill="#fff"/></g>
+      <path d="M44 76q16 9 32 0" class="sdk" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+    <rect x="80" y="364" width="18" height="141" class="dk"/>
+    <rect x="470" y="364" width="18" height="141" class="dk"/>
+    <rect x="40" y="326" width="525" height="40" rx="20" class="dk"/>
+    <g id="rolls"></g>
+    <line class="belt-top" x1="46" y1="328" x2="558" y2="328" stroke-width="6" stroke-dasharray="14 10" style="stroke:var(--steel)"/>
+    <line x1="565" y1="326" x2="775" y2="205" class="ramp"/>
+    <line x1="565" y1="360" x2="775" y2="420" class="ramp"/>
+    <g id="flip"><path d="M550 335l72 4v8l-72 4z" class="dk"/><circle cx="555" cy="343" r="13" class="st"/></g>
+    <rect x="792" y="315" width="14" height="190" class="dk"/><rect x="874" y="315" width="14" height="190" class="dk"/>
+    <rect x="770" y="215" width="140" height="100" rx="12" style="fill:var(--s)"/>
+    <line class="ref" x1="798" y1="295" x2="828" y2="240" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M872 298V238M852 260l20-22 20 22" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="770" y="425" width="140" height="80" rx="12" style="fill:var(--h)"/>
+    <line class="ref" x1="798" y1="442" x2="828" y2="490" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M872 436V492M852 470l20 22 20-22" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="box" style="opacity:0">
+      <rect x="-60" y="-42" width="120" height="84" rx="8" fill="#d89b5b" class="sdk" stroke-width="4"/>
+      <rect x="-58" y="-40" width="116" height="12" fill="#f0d29a" opacity=".8"/>
+      <g id="bc"></g>
+    </g>
+  </svg>
+  <div class="parent" id="pc" hidden></div>
+  <div class="over clear" id="rv" hidden></div>
+  <div class="over" id="start">
+    <div class="card">
+      <p class="bt">Sắc lên, huyền xuống</p>
+      <p>Máy đọc một tiếng. Giọng đi <b>lên</b> thì bấm <b>↑</b>, hộp lên thùng đỏ. Giọng đi <b>xuống</b> thì bấm <b>↓</b>, hộp xuống thùng xanh.</p>
+      <button class="go" id="go">Bắt đầu</button>
+    </div>
+  </div>
+  <div class="over" id="end" hidden>
+    <div class="card">
+      <p class="bt">Xong 10 hộp!</p>
+      <p class="stars" id="stars"></p>
+      <p class="tag" id="endt"></p>
+      <button class="go" id="re">Chơi lượt mới</button>
+    </div>
+  </div>
+</div>
+<div class="keys">
+  <button class="big up" id="bu" aria-label="Lên"><kbd>↑</kbd></button>
+  <button class="big again ref" id="ba">Nghe lại (phím cách)</button>
+  <button class="big dn" id="bd" aria-label="Xuống"><kbd>↓</kbd></button>
+</div>
+</div>
+
+<script>
+{
+const P=[[['cá','🐟'],['cà','🍆']],[['bé','👶'],['bè','']],[['bó','💐'],['bò','🐄']],[['lá','🍃'],['là','']],[['gió','🌬️'],['giò','']],[['cú','🦉'],['cù','']],[['cáo','🦊'],['cào','']],[['quá',''],['quà','🎁']],[['méo',''],['mèo','🐈']],[['trống','🥁'],['trồng','🌱']],[['ngó',''],['ngò','🌿']],[['vé','🎫'],['vè','']],[['hố',''],['hồ','🏞️']],[['có',''],['cò','']]];
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene=$('scene'),box=$('box');
+const tone=w=>{const d=w.normalize('NFD');return d.includes('́')?'s':d.includes('̀')?'h':''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mark=(w,svg)=>{const t=tone(w);return [...w.normalize('NFC')].map(c=>/[̀́]/.test(c.normalize('NFD'))?(svg?`<tspan class="m${t}">${c}</tspan>`:`<span class="${t}">${c}</span>`):esc(c)).join('')};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let store={};try{store=JSON.parse(localStorage.getItem('bcdt')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('bcdt',JSON.stringify(store))}catch(e){}};
+let level=store.level||'listen';
+
+$('rolls').innerHTML=Array.from({length:10},(_,k)=>{const x=65+k*50;return `<g class="roll"><circle cx="${x}" cy="346" r="13" class="st"/><rect x="${x-2}" y="335" width="4" height="22" class="dk"/></g>`}).join('');
+
+let voices=[],voice=null,ct=null,useC=false,uRef;
+const hasTTS='speechSynthesis' in window;
+const rank=v=>(/microsoft/i.test(v.name)?4:0)+(/natural|online/i.test(v.name)?2:0)+(/google/i.test(v.name)?1:0);
+const status=m=>{$('st').textContent=m};
+function loadVoices(){
+  voices=hasTTS?speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a)):[];
+  const vs=$('vs');
+  const opts=(ct?['<option value="c">Giọng Claude</option>']:[]).concat(voices.map((v,k)=>`<option value="${k}">${esc(v.name)}</option>`));
+  vs.innerHTML=opts.length?opts.join(''):'<option>Không có giọng tiếng Việt</option>';
+  vs.disabled=!opts.length;
+  const k=voices.findIndex(v=>v.name===store.voice);
+  let pick;
+  if(k>=0)pick=k;
+  else pick=voices.length?0:null;
+  useC=pick==='c';voice=typeof pick==='number'?voices[pick]:null;
+  if(pick!==null)vs.value=String(pick);
+  if(!useC&&!voice){
+    $('vn').textContent='Chưa tìm thấy giọng đọc tiếng Việt, nên chữ sẽ hiện nhỏ ở góc để bố mẹ đọc to. Hãy mở file này bằng Microsoft Edge (cần mạng) để có giọng Microsoft HoaiMy hoặc NamMinh, hoặc cài gói giọng nói Tiếng Việt trong Cài đặt Windows › Thời gian & ngôn ngữ › Giọng nói.';
+    $('pm').checked=true;
+  }else{
+    $('vn').textContent='Máy đọc chậm từng tiếng. Ben bấm phím ↑ hoặc ↓ trên bàn phím, hoặc bấm nút to. Phím cách để nghe lại.';
+    $('pm').checked=!!store.pm;
+  }
+  pchip();
+}
+function say(w){
+  if(!w)return;
+  if(useC&&ct){
+    ct.speak(w,{language:'vi',rate:.8}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){ct=null;loadVoices()}if(c&&!/interrupt|replace|stopped/.test(c))status('Giọng Claude báo lỗi: '+c)});
+    return;
+  }
+  if(!voice||!hasTTS)return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(w);uRef=u;
+    u.voice=voice;u.lang=voice.lang;u.rate=.75;
+    u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')status('Giọng máy báo lỗi: '+e.error)};
+    setTimeout(()=>speechSynthesis.speak(u),80);
+  }catch(e){status('Không đọc được: '+e.message)}
+}
+
+let ac;
+function beep(d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;const f=d==='s'?[440,880]:d==='h'?[700,350]:[170,150];o.type=d?'sine':'square';o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.35);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(d?.18:.08,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.42)}catch(e){}}
+
+let bx=90,by=120,bs=1,bo=0;
+function place(){box.setAttribute('transform',`translate(${bx} ${by}) scale(${bs})`);box.style.opacity=bo}
+function tw(x,y,ms,s=bs,o=bo){
+  const x0=bx,y0=by,s0=bs,o0=bo;if(RM)ms=1;
+  return new Promise(r=>{const t0=performance.now();
+    function f(t){const k=Math.min(1,(t-t0)/ms);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+      bx=x0+(x-x0)*e;by=y0+(y-y0)*e;bs=s0+(s-s0)*e;bo=o0+(o-o0)*e;place();
+      if(k<1)requestAnimationFrame(f);else r()}
+    requestAnimationFrame(f)})
+}
+const flip=d=>{$('flip').style.transform=d==='s'?'rotate(-28deg)':d==='h'?'rotate(28deg)':''};
+const look=d=>{$('eyes').style.transform=d==='s'?'translateY(-8px)':d==='h'?'translateY(8px)':''};
+
+let round=[],res=[],i=0,first=0,tries=0,busy=true,w='',pic='',cnt={s:0,h:0},tt;
+function newRound(){
+  const ps=[...P].sort(()=>Math.random()-.5).slice(0,5);
+  round=ps.flat().sort(()=>Math.random()-.5);
+  res=[];i=0;first=0;cnt={s:0,h:0};dots();
+}
+function dots(){$('dots').innerHTML=round.map((_,k)=>`<i class="${k<i?(res[k]?'ok':'late'):k===i&&w?'cur':''}"></i>`).join('')}
+const speaker='<path d="M-24 -9h10l14-12v42l-14-12h-10z" fill="#2b1a0a"/><path d="M8 -10q8 10 0 20M16 -18q15 18 0 36" fill="none" stroke="#2b1a0a" stroke-width="5" stroke-linecap="round"/>';
+function renderBox(){$('bc').innerHTML=level==='listen'?speaker:`<text y="16" text-anchor="middle" class="bw">${mark(w,true)}</text>`}
+function pchip(){const c=$('pc');c.hidden=!($('pm').checked&&level==='listen'&&w&&!busy);c.innerHTML='Bố mẹ đọc: <b>'+esc(w)+'</b>'}
+
+async function next(){
+  if(i>=round.length)return finish();
+  [w,pic]=round[i];tries=0;busy=true;pchip();dots();renderBox();flip('');look('');
+  bx=90;by=110;bs=.5;bo=0;place();
+  await tw(90,125,200,.7,1);await tw(90,284,380,1,1);
+  scene.classList.add('run');await tw(470,284,1300);scene.classList.remove('run');
+  busy=false;pchip();if(level!=='read')say(w);
+}
+async function answer(d){
+  if(busy)return;busy=true;flip(d);look(d);beep(d);pchip();
+  if(d===tone(w)){
+    if(d==='s'){await tw(565,282,220);await tw(760,168,520);await tw(840,250,320,.6,0)}
+    else{await tw(565,300,220);await tw(760,370,520);await tw(840,470,320,.6,0)}
+    cnt[d]++;res[i]=tries===0;if(tries===0)first++;
+    const rv=$('rv');
+    rv.innerHTML=`<div class="card">${pic?`<div class="pic">${pic}</div>`:''}<div class="word">${mark(w,false)}</div><div class="arr ${d}">${d==='s'?'↑':'↓'}</div></div>`;
+    rv.hidden=false;say(w);await wait(1800);rv.hidden=true;
+    i++;next();
+  }else{
+    tries++;
+    await tw(535,d==='s'?262:302,220);beep('');
+    scene.classList.add('shake');await tw(470,284,300);scene.classList.remove('shake');
+    flip('');look('');
+    if(level==='read')await hint(tone(w));
+    busy=false;pchip();
+    if(level!=='read'){await wait(450);say(w)}
+  }
+}
+async function hint(t){
+  const rv=$('rv'),a=t==='s'?[160,40]:[40,160];
+  rv.classList.remove('clear');
+  rv.innerHTML=`<div class="card hint"><svg viewBox="0 0 200 200" aria-hidden="true"><line x1="50" y1="${a[0]}" x2="150" y2="${a[1]}" style="stroke:var(--ink)" stroke-width="18" stroke-linecap="round"/><circle r="15" fill="#ffd23f" stroke="#2b2f36" stroke-width="4" cx="50" cy="${a[0]}"><animate attributeName="cx" values="50;150" dur="1.3s" repeatCount="indefinite"/><animate attributeName="cy" values="${a[0]};${a[1]}" dur="1.3s" repeatCount="indefinite"/></circle></svg></div>`;
+  rv.hidden=false;await wait(2800);rv.hidden=true;rv.classList.add('clear');
+}
+function finish(){
+  w='';busy=true;pchip();dots();
+  const st=first>=9?3:first>=7?2:1;
+  $('stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);
+  $('endt').textContent=`Đúng ngay lần đầu: ${first}/10`;
+  $('end').hidden=false;
+}
+function start(){$('start').hidden=true;$('end').hidden=true;beep('s');newRound();next()}
+
+function setLevel(l){
+  level=l;store.level=l;save();document.body.classList.toggle('read',l==='read');
+  for(const b of $('lv').children){const on=b.dataset.l===l;b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on)}
+  if(w){renderBox();pchip();if(!busy&&l!=='read')say(w)}
+}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(b.dataset.l)});
+$('go').addEventListener('click',start);
+$('re').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('bu').addEventListener('click',()=>answer('s'));
+$('bd').addEventListener('click',()=>answer('h'));
+$('ba').addEventListener('click',()=>say(w));
+$('pm').addEventListener('change',()=>{store.pm=$('pm').checked;save();pchip()});
+$('vs').addEventListener('change',()=>{const v=$('vs').value;if(v==='c'){useC=true;voice=null;store.voice='claude'}else{useC=false;voice=voices[+v]||null;if(voice)store.voice=voice.name}save();say(w||'cá')});
+$('tl').addEventListener('click',()=>{
+  beep('s');setTimeout(()=>say('cá, cà'),450);
+  setTimeout(()=>status(`Âm báo: ${ac?ac.state:'không có'} · Giọng đang dùng: ${useC?'Claude':voice?voice.name:'không có'} · Giọng tiếng Việt của trình duyệt: ${voices.length}`),300);
+});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.key==='ArrowUp'){e.preventDefault();answer('s')}
+  else if(e.key==='ArrowDown'){e.preventDefault();answer('h')}
+  else if(e.key===' '){e.preventDefault();if(!$('start').hidden||!$('end').hidden)start();else say(w)}
+});
+
+setLevel(level);
+newRound();
+loadVoices();
+if(hasTTS)speechSynthesis.addEventListener('voiceschanged',loadVoices);
+}
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

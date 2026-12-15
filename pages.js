@@ -131,6 +131,15 @@ window.PAGES = [
     icon: "📜",
     updated: "2026-11-27"
   },
+  {
+    path: "dau-sac-dau-huyen/",
+    title: "Robot phân loại dấu sắc, dấu huyền",
+    desc: "Trò chơi trên máy tính cho lớp 1: máy đọc một tiếng, trẻ bấm ↑ (dấu sắc) hoặc ↓ (dấu huyền) để đẩy hộp vào đúng thùng. Ba cấp: nghe, nghe + chữ, chỉ chữ (giấu mọi mẫu dấu, gợi ý dò nét dấu từ trái sang phải). Dùng giọng đọc Microsoft tiếng Việt, mở bằng Edge.",
+    subject: "Ngôn ngữ",
+    tags: ["dấu thanh", "dấu sắc", "dấu huyền", "thanh điệu", "tiếng Việt", "lớp 1", "trò chơi", "tương tác", "đọc"],
+    icon: "🤖",
+    updated: "2026-12-15"
+  },
   // ---- Tiếng Anh ----
   {
     path: "tim-so/",
