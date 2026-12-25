@@ -141,6 +141,15 @@ window.PAGES = [
     updated: "2026-12-15"
   },
   {
+    path: "tau-ngam-doc-chu/",
+    title: "Tàu ngầm đọc chữ",
+    desc: "Trò chơi 3D tập đọc cho lớp 1, chơi trên iPad hoặc máy tính. Tự lái: nhìn hình, bắn đúng tảng băng mang chữ đó giữa các chữ gần giống (dứa, dừa, đứa), trúng mới có điểm. Chơi cùng người lớn: đọc từng phần để nạp đạn. 8 mức từ một chữ đến câu dài, có sổ ghi lỗi. Giọng Microsoft HoaiMy ghi sẵn.",
+    subject: "Ngôn ngữ",
+    tags: ["tập đọc", "ghép vần", "dấu thanh", "nh th", "tiếng Việt", "lớp 1", "trò chơi", "tương tác", "đọc"],
+    icon: "🌊",
+    updated: "2026-12-25"
+  },
+  {
     path: "van-ai-ay/",
     title: "Robot phân loại vần ai, ay",
     desc: "Trò chơi luyện viết đúng vần ai / ay: máy đọc từ, trẻ bấm phím I hoặc Y để điền vào chỗ trống. 67 mục có hình, 3 bộ: một tiếng, từ hai tiếng, câu ngắn. Bấm sai sẽ hiện cách viết đúng và từ đó quay lại sau. Giọng Microsoft HoaiMy ghi sẵn.",
