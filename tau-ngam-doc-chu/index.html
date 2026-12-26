@@ -535,6 +535,8 @@ function soloHit(x,y,t,px){
     const my=sid,n=solo.n;setTimeout(()=>{if(my!==sid||n!==solo.n||solo.ok)return;$('cap').textContent='';const w=mix(SB.map(b=>b.w));SB.forEach((b,j)=>b.w=w[j]);if(solo.bad>1)say(solo.t,250)},ms-300);
   }
 }
+// tạm tắt giới hạn lượt tự lái mỗi ngày để kiểm tra; đổi thành true để bật lại
+const LIMIT_ON=false;
 const today=()=>new Date().toLocaleDateString('vi-VN'),used=()=>S.sd[0]===today()?S.sd[1]:0;
 function soloOff(){sid++;solo=null;SB=[];$('tags').innerHTML='';$('score').hidden=true;$('cap').textContent=''}
 function soloEnd(){const p=solo.pts,ck=endClock('s');S.pts+=p;S.sd=[today(),used()+1];S.done++;save();soloOff();home(true,p,ck)}
@@ -689,7 +691,7 @@ function shop(){
 let tryT;function openShop(on){clearTimeout(tryT);document.body.classList.toggle('shop',on);$('home').classList.toggle('open',on);$('shop').hidden=!on;$('tune').textContent=on?'Xong':'Nâng cấp tàu'}
 function home(done,p,ck=''){
   yard();shop();$('ht').textContent=done?`Hoàn thành! +${p} điểm${ck}`:'Tàu ngầm của em';
-  const out=used()>=S.lim;$('solo').hidden=!G1;$('solo').disabled=out;$('solo').style.opacity=out?.55:1;$('solo').textContent=out?'Mai tự lái tiếp nhé':'Tự lái';show('home');openShop(false);
+  const out=LIMIT_ON&&used()>=S.lim;$('solo').hidden=!G1;$('solo').disabled=out;$('solo').style.opacity=out?.55:1;$('solo').textContent=out?'Mai tự lái tiếp nhé':'Tự lái';show('home');openShop(false);
   const can=UP.some(([k,,,c])=>c[lvl(k)]<=S.pts);$('tune').classList.toggle('glow',can);if(done){party(60);G2&&(G2.spin=performance.now());sfx('done',.55,0)}
 }
 $('tune').onclick=()=>{openShop($('shop').hidden);$('tune').classList.remove('glow')};
@@ -753,7 +755,7 @@ function seaOn(on){if(on&&!sea&&S.snd){sea=sfx('sea',.0001,0,{loop:1});if(sea)se
 // ---- góc người lớn
 function panel(){
   $('lv').innerHTML=L.map((l,j)=>`<label><input type="radio" name="lv" id="lv${j}" value="${j}" ${j===S.lv?'checked':''}>${j+1}. ${l[0]}</label>`).join('');
-  $('pack').value=S.pack;$('gun').value=S.gun;$('gfx').value=S.gfx;$('ckm').value=S.clock;ckNote();$('lim').value=S.lim;$('voice').checked=S.voice;$('rate').value=S.rate;voiceNote();$('own').value=S.own;$('snd').checked=S.snd;stat();errs();
+  $('pack').value=S.pack;$('gun').value=S.gun;$('gfx').value=S.gfx;$('ckm').value=S.clock;ckNote();$('lim').value=S.lim;$('lim').hidden=!LIMIT_ON;$('voice').checked=S.voice;$('rate').value=S.rate;voiceNote();$('own').value=S.own;$('snd').checked=S.snd;stat();errs();
 }
 function stat(){
   const r=S.run.filter(x=>x[0]===S.lv).slice(-5),a=r.reduce((s,x)=>s+x[1],0),b=r.reduce((s,x)=>s+x[2],0);
