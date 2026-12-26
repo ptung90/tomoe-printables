@@ -104,9 +104,9 @@ body{font-family:var(--body);color:var(--ink)}
   <h1><img src="../assets/logo-tomoe-t.svg" alt="">Nhật kí hoạt động</h1>
   <details class="info" name="pop"><summary aria-label="Hướng dẫn">i</summary><p>Sổ A5 cho trẻ lớn ghi hoạt động mỗi ngày: bảng hoạt động, phần trẻ quan sát và phần cô quan sát. Mỗi trang là một ngày. Mỗi tờ ruột A4 ngang in 2 mặt, gập đôi thành 4 trang, tức 4 ngày.</p></details>
   <div class="ctl"><span class="lbl">In</span><span class="seg" data-k="in"><button type="button" data-v="bia">Bìa</button><button type="button" data-v="ruot">Ruột</button><button type="button" data-v="ca">Cả hai</button><button type="button" data-v="thu">Trang thử</button></span></div>
-  <div class="ctl"><label class="lbl" for="bia">Bìa</label><select id="bia"><option value="av">Trước Anh, sau Việt</option><option value="va">Trước Việt, sau Anh</option><option value="v">Chỉ tiếng Việt</option><option value="a">Chỉ tiếng Anh</option></select></div>
+  <div class="ctl"><label class="lbl" for="bia">Bìa</label><select id="bia"><option value="v">Tiếng Việt</option><option value="a">Tiếng Anh</option></select></div>
   <div class="ctl"><label class="lbl" for="thang">Tháng</label><select id="thang"><option value="">để trống</option></select><input type="number" id="nam" min="2020" max="2099" aria-label="Năm"></div>
-  <div class="ctl"><label class="lbl" for="to">Ruột</label><select id="to"></select></div>
+  <div class="ctl"><label class="lbl" for="ruot">Ruột</label><select id="ruot"><option value="v">Tiếng Việt</option><option value="a">Tiếng Anh</option></select><select id="to" aria-label="Số tờ ruột"></select></div>
   <div class="ctl"><label class="lbl" for="dong">Số dòng</label><select id="dong"><option>8</option><option>10</option><option>12</option></select></div>
   <span class="lbl count" id="count"></span>
   <details class="hint" name="pop"><summary id="tenSum">Tên các bé</summary><div><label for="ten">Mỗi dòng một bé, mỗi bé ra một tờ bìa có sẵn tên. Để trống thì in 1 bìa có dòng kẻ.</label><textarea id="ten"></textarea></div></details>
@@ -130,7 +130,11 @@ body{font-family:var(--body);color:var(--ink)}
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={v:{title:"Nhật kí hoạt động",month:"Tháng",name:"Tên"},a:{title:"Class diary",month:"Month",name:"Name"}};
+const T={
+  v:{title:"Nhật kí hoạt động",month:"Tháng",name:"Tên",date:["Ngày","Tháng","Năm"],cols:["STT","Hoạt động","Bắt đầu","Kết thúc"],
+    child:"Trẻ quan sát & ghi nhận",like:"Hôm nay con thích hoạt động nào nhất?",feel:"Hôm nay con cảm thấy",teacher:"Cô quan sát & ghi nhận"},
+  a:{title:"Class diary",month:"Month",name:"Name",date:["Day","Month","Year"],cols:["No.","Activity","Start","End"],
+    child:"Child’s observations & notes",like:"Which activity did you like best today?",feel:"Today I feel",teacher:"Teacher’s observations & notes"}};
 let part="ca";
 
 for(let i=1;i<=12;i++)$("#thang").add(new Option(i,i));
@@ -143,13 +147,13 @@ const pick=(sel,v,def)=>{const e=$(sel);e.value=v??def;if(e.selectedIndex<0)e.va
 (function(){
   const q=new URLSearchParams(location.search);
   if(["bia","ruot","ca","thu"].includes(q.get("in")))part=q.get("in");
-  pick("#bia",q.get("bia"),"av");pick("#thang",q.get("thang"),"");pick("#to",q.get("to"),"5");pick("#dong",q.get("dong"),"10");
+  pick("#bia",q.get("bia"),"v");pick("#ruot",q.get("ruot"),"v");pick("#thang",q.get("thang"),"");pick("#to",q.get("to"),"5");pick("#dong",q.get("dong"),"10");
   // cuối tháng thường in sổ cho tháng sau: lấy năm của 14 ngày tới
   $("#nam").value=q.has("nam")?q.get("nam"):new Date(Date.now()+14*864e5).getFullYear();
   if(q.has("ten"))$("#ten").value=q.get("ten").split("|").join("\n");
 })();
 function writeURL(){
-  const q=new URLSearchParams({in:part,bia:$("#bia").value,to:$("#to").value,dong:$("#dong").value,nam:$("#nam").value});
+  const q=new URLSearchParams({in:part,bia:$("#bia").value,ruot:$("#ruot").value,to:$("#to").value,dong:$("#dong").value,nam:$("#nam").value});
   if($("#thang").value)q.set("thang",$("#thang").value);
   if(names().length)q.set("ten",names().join("|"));
   try{history.replaceState(null,"","?"+q)}catch(e){}
@@ -162,14 +166,14 @@ const cover=(k,name)=>{const t=T[k];return `<div class="pg cover"><img src="../a
   <div class="who"><p class="month">${t.month}:<span>${$("#thang").value}</span>/<span class="y">${esc($("#nam").value)}</span></p>
   <p>${t.name}:<span>${esc(name)}</span></p></div></div>`};
 const line='<div class="ln"><i class="fill"></i></div>';
-const day=()=>`<div class="pg day"><div class="date"><i class="fill" style="flex:1.5"></i>Ngày:<i class="fill"></i>Tháng:<i class="fill"></i>Năm:<i class="fill"></i></div>
+const day=()=>{const t=T[$("#ruot").value];return `<div class="pg day"><div class="date"><i class="fill" style="flex:1.5"></i>${t.date.map(d=>d+':<i class="fill"></i>').join("")}</div>
   <table><colgroup><col class="c1"><col><col class="c3"><col class="c4"></colgroup>
-  <thead><tr><th>STT</th><th>Hoạt động</th><th>Bắt đầu</th><th>Kết thúc</th></tr></thead>
+  <thead><tr>${t.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead>
   <tbody>${"<tr><td></td><td></td><td></td><td></td></tr>".repeat(+$("#dong").value)}</tbody></table>
-  <h3>Trẻ quan sát &amp; ghi nhận</h3>
-  <div class="ln">Hôm nay con thích hoạt động nào nhất?<i class="fill"></i></div>${line}
-  <div class="ln">Hôm nay con cảm thấy<i class="fill"></i></div>
-  <h3>Cô quan sát &amp; ghi nhận</h3>${line.repeat(3)}</div>`;
+  <h3>${esc(t.child)}</h3>
+  <div class="ln">${t.like}<i class="fill"></i></div>${line}
+  <div class="ln">${t.feel}<i class="fill"></i></div>
+  <h3>${esc(t.teacher)}</h3>${line.repeat(3)}</div>`};
 const test=s=>`<div class="test"><div class="frame"></div><div class="cx"></div><div class="cy"></div><div class="ar">▲ cạnh trên</div>
   <div class="msg"><span class="big">Mặt ${s}</span>Khung đen phải cách mép giấy đúng <b>10 mm</b> ở cả 4 cạnh.<br>Đo từ mép giấy tới khung: trái (T), phải (P), trên (Tr), dưới (D).<br>Ô “Sang phải”: nhập <b>(P − T) ÷ 2</b>.<br>Ô “Xuống dưới”: nhập <b>(D − Tr) ÷ 2</b>.<br><small>Ví dụ trái 13, phải 7 → nhập −3.</small></div></div>`;
 
@@ -181,10 +185,10 @@ function render(){
   const add=(...a)=>{out+=sheet(...a);sides++};
   if(part==="thu"){[1,2].forEach(s=>add(test(s),`Trang thử – mặt ${s}`,"in 2 mặt, lật cạnh ngắn",s));info.push("1 tờ thử")}
   if(part==="bia"||part==="ca"){
-    const b=$("#bia").value, front=b[0], back=b[1];
+    const k=$("#bia").value;
     (names().length?names():[""]).forEach(n=>{
       const who=n?" · "+esc(n):"";
-      add((back?cover(back,n):blank)+cover(front,n),`Bìa${who}${part==="ca"?" – mặt 1":""}`,"bìa sau | bìa trước",1,true);
+      add(blank+cover(k,n),`Bìa${who}${part==="ca"?" – mặt 1":""}`,"bìa sau, để trống | bìa trước",1,true);
       if(part==="ca")add(blank+blank,`Bìa${who} – mặt 2`,"mặt trong bìa, để trống",2,true);   // giữ đúng cặp mặt khi in 2 mặt cả cuốn
     });
     info.push(`${nb} tờ bìa`);

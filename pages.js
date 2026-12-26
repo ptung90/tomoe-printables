@@ -265,7 +265,7 @@ window.PAGES = [
   {
     path: "nhat-ky-hoat-dong/",
     title: "Nhật kí hoạt động (trẻ lớn)",
-    desc: "Sổ A5 ghi hoạt động mỗi ngày một trang: bảng hoạt động có giờ bắt đầu / kết thúc, phần trẻ quan sát và phần cô quan sát. Bìa Việt / Anh có tháng và tên từng bé. In 2 mặt A4 ngang, gập đôi; có trang thử để chỉnh lệch.",
+    desc: "Sổ A5 ghi hoạt động mỗi ngày một trang: bảng hoạt động có giờ bắt đầu / kết thúc, phần trẻ quan sát và phần cô quan sát. Bìa có tháng và tên từng bé; chọn tiếng Việt hoặc tiếng Anh riêng cho bìa và ruột. In 2 mặt A4 ngang, gập đôi; có trang thử để chỉnh lệch.",
     subject: "Kỹ năng sống",
     tags: ["nhật kí", "nhật ký", "NKHT", "class diary", "hoạt động", "quan sát", "sổ tay", "bìa", "trẻ lớn", "A5"],
     icon: "📔",
