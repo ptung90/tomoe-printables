@@ -1,5 +1,5 @@
 // Mọi chữ trò chơi cần đọc to: chữ đúng và cả chữ gây nhiễu (bắn sai cũng đọc). Chỉ dùng để thu âm.
-// Đổi kho chữ (D, X) trong index.html thì thêm chữ mới vào đây (chữ thường); GitHub Action "Ghi âm" tự thu.
+// Sinh bởi scripts/tau-ngam/words.mjs — không sửa tay. GitHub Action "Ghi âm" tự thu chữ mới.
 window.WORDS = [
   ["ba nô"],
   ["ba nô rẽ sóng."],
