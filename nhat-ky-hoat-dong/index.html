@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật kí hoạt động (trẻ lớn)</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo-tomoe-t.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Quicksand:wght@500;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#356854; --mint:#5CB29D; --zebra:#F6F8F9; --ink:#1d2623; --line:#cfd8d4; --rule:#7d8a85;
+  --head:"Quicksand","Nunito","Segoe UI",sans-serif;
+  --body:"Roboto","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink)}
+
+/* ---------- phần trong thanh tuỳ chọn (khung thanh do assets/ui.css lo) ---------- */
+.controls .inner{display:flex;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;align-items:center;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--green);color:#fff}
+.ctl select,.ctl input{font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.ctl input[type=number]{width:62px}
+.spacer{flex:1}
+.btn{font:inherit;font-weight:600;border:1px solid var(--green);border-radius:999px;background:var(--green);color:#fff;cursor:pointer}
+.controls :focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.hint textarea{display:block;width:100%;min-height:96px;font:inherit;margin:4px 0 6px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;color:var(--ink)}
+.hint ol{margin:0;padding-left:18px}
+.nudge{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px 8px;align-items:center;margin-bottom:6px}
+.nudge input{width:100%;font:inherit;padding:3px 7px;border:1px solid var(--line);border-radius:7px}
+.reset{background:none;border:0;padding:0;font:inherit;text-decoration:underline;color:inherit;cursor:pointer}
+
+.preview{padding:14px 18px 60px}
+.sheet-wrap{margin:0 auto 26px;width:fit-content}
+.sheet-cap{font-size:13px;color:#5f6b66;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+.sheet-cap b{color:var(--ink);font-weight:500}
+
+/* ---------- tờ in: A4 ngang = 2 trang A5 ---------- */
+.sheet{width:297mm;height:210mm;background:#fff;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px rgba(30,50,40,.12),0 6px 18px rgba(30,50,40,.08);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper-blue .sheet{background:#dcebf7}
+.in{position:absolute;inset:0;display:flex;transform:translate(var(--dx,0mm),var(--dy,0mm))}
+.in::before,.in::after{content:"";position:absolute;left:50%;height:5mm;border-left:.3mm solid #b9c4bf}
+.in::before{top:0}.in::after{bottom:0}
+.pg{width:148.5mm;height:210mm;padding:12mm 12mm 11mm;display:flex;flex-direction:column;position:relative}
+
+/* bìa */
+.cover{align-items:center;text-align:center;justify-content:center;padding-bottom:34mm}
+.cover img{width:66mm;height:auto}
+.cover .title{font-family:var(--head);font-weight:700;font-size:26pt;line-height:1.2;color:var(--mint);margin:20mm 0 14mm;text-transform:uppercase;white-space:nowrap}
+.cover .who{width:94mm;font-size:15pt;font-weight:700;font-style:italic;text-align:left}
+.cover .who p{display:flex;align-items:flex-end;gap:2mm;margin:0 0 7mm}
+.cover .who span{flex:1;min-height:8mm;border-bottom:.35mm dotted #333;padding:0 1mm;text-align:center;
+  font-family:var(--head);font-style:normal;font-size:16pt;line-height:1.2;color:var(--green)}
+.cover .who .month{justify-content:center}
+.cover .who .month span{flex:0 0 20mm}
+.cover .who .month span.y{flex-basis:24mm}
+
+/* trang nhật kí: mỗi ngày một trang */
+.fill{flex:1;border-bottom:.35mm dotted var(--rule)}
+.date{display:flex;align-items:flex-end;gap:1.5mm;font-size:12pt;height:8mm;margin-bottom:4mm}
+.date .fill{height:7mm}
+.day table{flex:1;width:100%;border-collapse:collapse;table-layout:fixed}
+.day th{background:var(--green);color:#fff;border:.25mm solid var(--green);font-size:11pt;font-weight:500;height:8.5mm;padding:0 1.5mm;text-align:left}
+.day th:not(:nth-child(2)){text-align:center}
+.day td{border:.25mm solid #9fada7}
+.day tr:nth-child(even) td{background:var(--zebra)}
+.day .c1{width:11%}.day .c3,.day .c4{width:18%}
+.day h3{font-family:var(--head);font-size:12pt;font-weight:700;color:var(--green);margin:5mm 0 0;text-transform:uppercase}
+.day h3+.ln{margin-top:0}
+.ln{display:flex;align-items:flex-end;gap:2mm;height:8.6mm;font-size:12pt;font-style:italic;flex:none}
+
+/* trang thử */
+.test{position:absolute;inset:0}
+.test .frame{position:absolute;inset:10mm;border:.4mm solid #000}
+.test .cx{position:absolute;left:50%;top:10mm;bottom:10mm;border-left:.3mm dashed #000}
+.test .cy{position:absolute;top:50%;left:10mm;right:10mm;border-top:.3mm dashed #000}
+.test .ar{position:absolute;top:14mm;left:50%;transform:translateX(-50%);background:#fff;padding:0 2mm;font-size:10pt;font-weight:700}
+.test .msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150mm;background:#fff;padding:5mm 7mm;text-align:center;font-size:11pt;line-height:1.5}
+.test .big{display:block;font-family:var(--head);font-size:22pt;font-weight:700;color:var(--green)}
+
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fff}
+  .controls,.sheet-cap{display:none!important}
+  .preview{padding:0}
+  .sheet-wrap{margin:0;zoom:1!important}
+  .sheet{box-shadow:none;background:#fff!important;break-after:page}
+  .sheet-wrap:last-child .sheet{break-after:auto}
+}
+</style>
+<link rel="stylesheet" href="../assets/ui.css">
+</head>
+<body>
+<div class="controls"><div class="inner">
+  <h1><img src="../assets/logo-tomoe-t.svg" alt="">Nhật kí hoạt động</h1>
+  <details class="info" name="pop"><summary aria-label="Hướng dẫn">i</summary><p>Sổ A5 cho trẻ lớn ghi hoạt động mỗi ngày: bảng hoạt động, phần trẻ quan sát và phần cô quan sát. Mỗi trang là một ngày. Mỗi tờ ruột A4 ngang in 2 mặt, gập đôi thành 4 trang, tức 4 ngày.</p></details>
+  <div class="ctl"><span class="lbl">In</span><span class="seg" data-k="in"><button type="button" data-v="bia">Bìa</button><button type="button" data-v="ruot">Ruột</button><button type="button" data-v="ca">Cả hai</button><button type="button" data-v="thu">Trang thử</button></span></div>
+  <div class="ctl"><label class="lbl" for="bia">Bìa</label><select id="bia"><option value="av">Trước Anh, sau Việt</option><option value="va">Trước Việt, sau Anh</option><option value="v">Chỉ tiếng Việt</option><option value="a">Chỉ tiếng Anh</option></select></div>
+  <div class="ctl"><label class="lbl" for="thang">Tháng</label><select id="thang"><option value="">để trống</option></select><input type="number" id="nam" min="2020" max="2099" aria-label="Năm"></div>
+  <div class="ctl"><label class="lbl" for="to">Ruột</label><select id="to"></select></div>
+  <div class="ctl"><label class="lbl" for="dong">Số dòng</label><select id="dong"><option>8</option><option>10</option><option>12</option></select></div>
+  <span class="lbl count" id="count"></span>
+  <details class="hint" name="pop"><summary id="tenSum">Tên các bé</summary><div><label for="ten">Mỗi dòng một bé, mỗi bé ra một tờ bìa có sẵn tên. Để trống thì in 1 bìa có dòng kẻ.</label><textarea id="ten"></textarea></div></details>
+  <details class="hint" name="pop"><summary>Chỉnh lệch</summary><div>
+    <div class="nudge"><span>mm</span><span>Sang phải (+)</span><span>Xuống dưới (+)</span>
+      <span>Mặt 1</span><input type="number" id="dx1" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 1 dịch sang phải"><input type="number" id="dy1" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 1 dịch xuống dưới">
+      <span>Mặt 2</span><input type="number" id="dx2" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 2 dịch sang phải"><input type="number" id="dy2" step="0.5" min="-20" max="20" value="0" aria-label="Mặt 2 dịch xuống dưới"></div>
+    Số âm là sang trái / lên trên. Chưa biết lệch bao nhiêu thì in <b>Trang thử</b> trước. Máy tự nhớ và dùng chung số này với Sổ tay tài chính. <button class="reset" id="reset" type="button">Đặt lại về 0</button></div></details>
+  <details class="hint" name="pop"><summary>⚠ Lưu ý khi in</summary><div><ol>
+    <li>Khổ giấy <b>A4</b>, hướng <b>Ngang</b>, lề <b>Không</b>, tỷ lệ <b>100%</b>. Máy in đang để Letter thì đổi sang A4.</li>
+    <li>Ruột: in <b>hai mặt</b>, <b>lật theo cạnh ngắn</b>, số bản = số bé. Gập đôi, ghim giữa.</li>
+    <li>Bìa: in lên giấy bìa xanh. Chọn riêng “Bìa” thì chỉ in một mặt.</li>
+    <li>Bật <b>Đồ họa nền</b> để in màu đầu bảng.</li></ol></div></details>
+  <span class="spacer"></span>
+  <button class="btn" type="button" onclick="window.print()">In / Lưu PDF</button>
+</div></div>
+<main class="preview" id="preview" aria-label="Xem trước"></main>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T={v:{title:"Nhật kí hoạt động",month:"Tháng",name:"Tên"},a:{title:"Class diary",month:"Month",name:"Name"}};
+let part="ca";
+
+for(let i=1;i<=12;i++)$("#thang").add(new Option(i,i));
+for(let i=1;i<=8;i++)$("#to").add(new Option(`${i} tờ (${4*i} ngày)`,i));
+
+const names=()=>$("#ten").value.split("\n").map(s=>s.trim()).filter(Boolean);
+const pick=(sel,v,def)=>{const e=$(sel);e.value=v??def;if(e.selectedIndex<0)e.value=def};
+
+/* ---- đọc / ghi tuỳ chọn trên đường dẫn ---- */
+(function(){
+  const q=new URLSearchParams(location.search);
+  if(["bia","ruot","ca","thu"].includes(q.get("in")))part=q.get("in");
+  pick("#bia",q.get("bia"),"av");pick("#thang",q.get("thang"),"");pick("#to",q.get("to"),"5");pick("#dong",q.get("dong"),"10");
+  // cuối tháng thường in sổ cho tháng sau: lấy năm của 14 ngày tới
+  $("#nam").value=q.has("nam")?q.get("nam"):new Date(Date.now()+14*864e5).getFullYear();
+  if(q.has("ten"))$("#ten").value=q.get("ten").split("|").join("\n");
+})();
+function writeURL(){
+  const q=new URLSearchParams({in:part,bia:$("#bia").value,to:$("#to").value,dong:$("#dong").value,nam:$("#nam").value});
+  if($("#thang").value)q.set("thang",$("#thang").value);
+  if(names().length)q.set("ten",names().join("|"));
+  try{history.replaceState(null,"","?"+q)}catch(e){}
+}
+
+/* ---- từng trang A5 ---- */
+const blank='<div class="pg"></div>';
+const cover=(k,name)=>{const t=T[k];return `<div class="pg cover"><img src="../assets/logo-tomoe.svg" alt="Tomoe Montessori Elementary">
+  <div class="title">${t.title}</div>
+  <div class="who"><p class="month">${t.month}:<span>${$("#thang").value}</span>/<span class="y">${esc($("#nam").value)}</span></p>
+  <p>${t.name}:<span>${esc(name)}</span></p></div></div>`};
+const line='<div class="ln"><i class="fill"></i></div>';
+const day=()=>`<div class="pg day"><div class="date"><i class="fill" style="flex:1.5"></i>Ngày:<i class="fill"></i>Tháng:<i class="fill"></i>Năm:<i class="fill"></i></div>
+  <table><colgroup><col class="c1"><col><col class="c3"><col class="c4"></colgroup>
+  <thead><tr><th>STT</th><th>Hoạt động</th><th>Bắt đầu</th><th>Kết thúc</th></tr></thead>
+  <tbody>${"<tr><td></td><td></td><td></td><td></td></tr>".repeat(+$("#dong").value)}</tbody></table>
+  <h3>Trẻ quan sát &amp; ghi nhận</h3>
+  <div class="ln">Hôm nay con thích hoạt động nào nhất?<i class="fill"></i></div>${line}
+  <div class="ln">Hôm nay con cảm thấy<i class="fill"></i></div>
+  <h3>Cô quan sát &amp; ghi nhận</h3>${line.repeat(3)}</div>`;
+const test=s=>`<div class="test"><div class="frame"></div><div class="cx"></div><div class="cy"></div><div class="ar">▲ cạnh trên</div>
+  <div class="msg"><span class="big">Mặt ${s}</span>Khung đen phải cách mép giấy đúng <b>10 mm</b> ở cả 4 cạnh.<br>Đo từ mép giấy tới khung: trái (T), phải (P), trên (Tr), dưới (D).<br>Ô “Sang phải”: nhập <b>(P − T) ÷ 2</b>.<br>Ô “Xuống dưới”: nhập <b>(D − Tr) ÷ 2</b>.<br><small>Ví dụ trái 13, phải 7 → nhập −3.</small></div></div>`;
+
+const sheet=(body,cap,note,side,blue)=>`<div class="sheet-wrap${blue?" paper-blue":""}"><div class="sheet-cap"><b>${cap}</b><span>${note}</span></div><div class="sheet s${side}"><div class="in">${body}</div></div></div>`;
+
+/* ---- xếp trang ---- */
+function render(){
+  let out="", sides=0;const nb=names().length||1, S=+$("#to").value, info=[];
+  const add=(...a)=>{out+=sheet(...a);sides++};
+  if(part==="thu"){[1,2].forEach(s=>add(test(s),`Trang thử – mặt ${s}`,"in 2 mặt, lật cạnh ngắn",s));info.push("1 tờ thử")}
+  if(part==="bia"||part==="ca"){
+    const b=$("#bia").value, front=b[0], back=b[1];
+    (names().length?names():[""]).forEach(n=>{
+      const who=n?" · "+esc(n):"";
+      add((back?cover(back,n):blank)+cover(front,n),`Bìa${who}${part==="ca"?" – mặt 1":""}`,"bìa sau | bìa trước",1,true);
+      if(part==="ca")add(blank+blank,`Bìa${who} – mặt 2`,"mặt trong bìa, để trống",2,true);   // giữ đúng cặp mặt khi in 2 mặt cả cuốn
+    });
+    info.push(`${nb} tờ bìa`);
+  }
+  if(part==="ruot"||part==="ca"){
+    for(let k=0;k<S;k++){const n=4*S;
+      add(day()+day(),`Ruột tờ ${k+1} – mặt 1`,`trang ${n-2*k} | trang ${2*k+1}`,1);
+      add(day()+day(),`Ruột tờ ${k+1} – mặt 2`,`trang ${2*k+2} | trang ${n-2*k-1}`,2);}
+    info.push(`${S} tờ ruột`);
+  }
+  $("#preview").innerHTML=out;
+  $("#count").textContent=info.join(" + ")+` · ${sides} mặt A4`;
+  $("#tenSum").textContent="Tên các bé"+(names().length?` (${names().length})`:"");
+  $$(".seg button").forEach(b=>{const on=b.dataset.v===part;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  nudge();fit();writeURL();
+}
+function fit(){const z=Math.min(1,($("#preview").clientWidth-36)/(297*96/25.4));$$(".sheet-wrap").forEach(e=>e.style.zoom=z)}
+
+/* ---- chỉnh lệch: dùng chung với Sổ tay tài chính vì cùng máy in ---- */
+const NK=["dx1","dy1","dx2","dy2"], KEY="so-tay-tai-chinh:nudge", st=document.head.appendChild(document.createElement("style"));
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)NK.forEach(k=>{if(isFinite(v[k]))$("#"+k).value=v[k]})}catch(e){}
+function nudge(){
+  const v={};NK.forEach(k=>{const n=parseFloat($("#"+k).value);v[k]=isFinite(n)?Math.max(-20,Math.min(20,n)):0});
+  st.textContent=[1,2].map(s=>`.sheet.s${s}{--dx:${v["dx"+s]}mm;--dy:${v["dy"+s]}mm}`).join("");
+  try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+}
+$("#reset").onclick=()=>{NK.forEach(k=>$("#"+k).value=0);nudge()};
+$$(".seg button").forEach(b=>b.onclick=()=>{part=b.dataset.v;render()});
+$$("select,textarea,#nam").forEach(e=>e.addEventListener("input",render));
+$$(".nudge input").forEach(e=>e.addEventListener("input",nudge));
+document.addEventListener("click",e=>$$("details[open]").forEach(d=>{if(!d.contains(e.target))d.open=false}));
+// bảng nhỏ của các nút trên thanh: nút nằm nửa trái màn hình thì mở bảng sang phải, để không tràn mép
+$$("details.hint>summary").forEach(b=>b.addEventListener("click",()=>{const r=b.getBoundingClientRect(),d=b.nextElementSibling;
+  const left=r.left<innerWidth/2;d.style.left=left?"0":"auto";d.style.right=left?"auto":"0"}));
+addEventListener("resize",fit);
+render();
+})();
+</script>
+<script src="../assets/back.js"></script>
+</body>
+</html>

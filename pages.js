@@ -261,5 +261,14 @@ window.PAGES = [
     tags: ["tài chính", "tiền", "dự án", "kiếm tiền", "nhật ký thu chi", "sổ tay", "tô màu", "A5"],
     icon: "💰",
     updated: "2026-11-27"
+  },
+  {
+    path: "nhat-ky-hoat-dong/",
+    title: "Nhật kí hoạt động (trẻ lớn)",
+    desc: "Sổ A5 ghi hoạt động mỗi ngày một trang: bảng hoạt động có giờ bắt đầu / kết thúc, phần trẻ quan sát và phần cô quan sát. Bìa Việt / Anh có tháng và tên từng bé. In 2 mặt A4 ngang, gập đôi; có trang thử để chỉnh lệch.",
+    subject: "Kỹ năng sống",
+    tags: ["nhật kí", "nhật ký", "NKHT", "class diary", "hoạt động", "quan sát", "sổ tay", "bìa", "trẻ lớn", "A5"],
+    icon: "📔",
+    updated: "2026-12-26"
   }
 ];
